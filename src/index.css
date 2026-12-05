@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bosque: #1e3a2f;
+  --color-bosque-claro: #2a4d3e;
+  --color-ambar: #d99a3d;
+  --color-crema: #f7f1e3;
+  --color-tierra: #6b4a2f;
+  --color-oxido: #a44a2a;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+body {
+  background-color: var(--color-bosque);
+  color: var(--color-crema);
+}

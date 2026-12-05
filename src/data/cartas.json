@@ -1,0 +1,1333 @@
+{
+ "mazo": "Tarot of the Unknown",
+ "autor": "Chris Smith (Quarter Press)",
+ "total": 78,
+ "cartas": [
+  {
+   "id": "T00_TheFool",
+   "numero": "0",
+   "nombre": "El Loco",
+   "personaje": "The Greg",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T00_TheFool.jpg",
+   "palabras_clave": [
+    "nuevos comienzos",
+    "espontaneidad",
+    "aventura"
+   ],
+   "al_derecho": "Nuevos comienzos, espontaneidad y una mirada despreocupada ante la vida. Símbolo de exploración, viaje y crecimiento personal. Aunque parezca no ver los peligros que tiene enfrente, encarna el espíritu de aventura y recuerda abrazar las oportunidades con alegría y el corazón ligero.",
+   "invertida": "Puede indicar ignorancia y descuido: un llamado de atención para despertar y estar alerta."
+  },
+  {
+   "id": "T01_TheMagician",
+   "numero": "I",
+   "nombre": "El Mago",
+   "personaje": "The Wirt",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T01_TheMagician.jpg",
+   "palabras_clave": [
+    "acción",
+    "confianza",
+    "manifestar"
+   ],
+   "al_derecho": "Acción, confianza en uno mismo y la capacidad de manifestar los deseos con poder personal y conciencia. Rodeado de las herramientas de la magia, recuerda que la verdadera magia viene de dentro y que dominar los elementos es dominar las propias habilidades. Anima al amor propio y a la confianza, y da nueva vida a lo que emprendes.",
+   "invertida": "Mal uso del poder y fallas éticas."
+  },
+  {
+   "id": "T02_TheHighPriestess",
+   "numero": "II",
+   "nombre": "La Sacerdotisa",
+   "personaje": "The High Beatrice",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T02_TheHighPriestess.jpg",
+   "palabras_clave": [
+    "intuición",
+    "misterio",
+    "sabiduría"
+   ],
+   "al_derecho": "Intuición, misterio y profundidad emocional. Invita a mirar más hondo y a hacer preguntas con sentido. Encarna calma y sabiduría, y guía a quien busca claridad y autenticidad.",
+   "invertida": "Superficialidad y manipulación; advierte contra las interacciones vacías y el engaño."
+  },
+  {
+   "id": "T03_TheEmpress",
+   "numero": "III",
+   "nombre": "La Emperatriz",
+   "personaje": "Empress Marguerite",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T03_TheEmpress.jpg",
+   "palabras_clave": [
+    "nutrición",
+    "abundancia",
+    "creatividad"
+   ],
+   "al_derecho": "Energía amorosa y nutritiva: consuelo, crecimiento y fertilidad. Encarna lo femenino divino y refleja el amor en todas sus formas: familiar, sexual y creativo. Invita a la abundancia y a la creatividad.",
+   "invertida": "Apego excesivo o celos."
+  },
+  {
+   "id": "T04_TheEmperor",
+   "numero": "IV",
+   "nombre": "El Emperador",
+   "personaje": "Emperor Endicott",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T04_TheEmperor.jpg",
+   "palabras_clave": [
+    "autoridad",
+    "estabilidad",
+    "decisión"
+   ],
+   "al_derecho": "Autoridad, estabilidad y capacidad para tomar decisiones difíciles. Un líder competente y profesional, aunque también puede mostrarse dominante. La emoción está presente, pero hace falta deliberación para lograr lo que se busca.",
+   "invertida": "Imprudencia, ruptura de reglas y matones sin sustancia."
+  },
+  {
+   "id": "T05_TheHierophant",
+   "numero": "V",
+   "nombre": "El Hierofante",
+   "personaje": "Adelaide the Hierophant",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T05_TheHierophant.jpg",
+   "palabras_clave": [
+    "tradición",
+    "enseñanza",
+    "sabiduría"
+   ],
+   "al_derecho": "Conformidad social, tradición y transmisión del conocimiento. Es el maestro o mentor que comparte sabiduría sagrada y anima a seguir prácticas espirituales. Habla de la importancia de la educación y de la búsqueda de la verdad: la comprensión profunda exige esfuerzo y dedicación.",
+   "invertida": "Inflexibilidad y abuso de la autoridad."
+  },
+  {
+   "id": "T06_TheLovers",
+   "numero": "VI",
+   "nombre": "Los Enamorados",
+   "personaje": "The Lovers",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T06_TheLovers.jpg",
+   "palabras_clave": [
+    "amor",
+    "conexión",
+    "compromiso"
+   ],
+   "al_derecho": "Conexiones profundas, atracción y el poder del amor. Representa vulnerabilidad, confianza y esa atracción magnética hacia los demás, no solo en lo romántico. Reta a amarte a ti mismo antes de buscar el amor en otros, y plantea preguntas profundas sobre compromiso y aceptación.",
+   "invertida": "Amor no correspondido y el dolor que surge cuando falta el amor propio."
+  },
+  {
+   "id": "T07_TheChariot",
+   "numero": "VII",
+   "nombre": "El Carro",
+   "personaje": "The Chariot",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T07_TheChariot.jpg",
+   "palabras_clave": [
+    "control",
+    "voluntad",
+    "determinación"
+   ],
+   "al_derecho": "Control, fuerza de voluntad y determinación para lograr metas. Confianza e ingenio, con ganas de abrazar retos y perseguir ambiciones con pasión. Indica que estás listo para nuevos emprendimientos e inspira a otros a seguirte.",
+   "invertida": "Caos y falta de dirección; imprudencia y desprecio por las consecuencias."
+  },
+  {
+   "id": "T08_Strength",
+   "numero": "VIII",
+   "nombre": "La Fuerza",
+   "personaje": "Auntie Whispers",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T08_Strength.jpg",
+   "palabras_clave": [
+    "valor",
+    "paciencia",
+    "gentileza"
+   ],
+   "al_derecho": "Fuerza a través de la gentileza y el valor interior. La verdadera fuerza nace de la confianza y la paciencia, no de la fuerza bruta. Anima a la persistencia y a la compostura en situaciones difíciles.",
+   "invertida": "Falta de fuerza mental o emocional, evasión del conflicto o terquedad irreflexiva."
+  },
+  {
+   "id": "T09_TheHermit",
+   "numero": "IX",
+   "nombre": "El Ermitaño",
+   "personaje": "The Woodsman",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T09_TheHermit.jpg",
+   "palabras_clave": [
+    "introspección",
+    "soledad",
+    "búsqueda interior"
+   ],
+   "al_derecho": "La importancia de la soledad y la introspección. Buscar respuestas dentro de uno mismo en vez de buscar validación afuera. No es soledad como castigo: es el tiempo a solas necesario para juntar pensamientos e ideas.",
+   "invertida": "Aislamiento y negatividad."
+  },
+  {
+   "id": "T10_WheelOfFortune",
+   "numero": "X",
+   "nombre": "La Rueda de la Fortuna",
+   "personaje": "Wheel of Fortune",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T10_WheelOfFortune.jpg",
+   "palabras_clave": [
+    "cambio",
+    "ciclos",
+    "fortuna"
+   ],
+   "al_derecho": "Cambio y la naturaleza cíclica de la vida, con sus subidas y bajadas. La ley del retorno: la buena fortuna puede llegar, pero también hay que prepararse para los retos.",
+   "invertida": "Apatía y falta de acción para cambiar las circunstancias; recuerda que cada quien debe tomar responsabilidad de su propio destino."
+  },
+  {
+   "id": "T11_Justice",
+   "numero": "XI",
+   "nombre": "La Justicia",
+   "personaje": "Justice",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T11_Justice.jpg",
+   "palabras_clave": [
+    "equilibrio",
+    "verdad",
+    "imparcialidad"
+   ],
+   "al_derecho": "Equilibrio, imparcialidad y pensamiento crítico. Quitar el sesgo emocional al decidir y mirar las situaciones con lógica y justicia. Su imagen, sin agua, simboliza la falta de emoción y refuerza el juicio objetivo.",
+   "invertida": "Injusticia e irracionalidad emocional; pérdida de equilibrio y razón."
+  },
+  {
+   "id": "T12_TheHangedMan",
+   "numero": "XII",
+   "nombre": "El Colgado",
+   "personaje": "The Highwayman",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T12_TheHangedMan.jpg",
+   "palabras_clave": [
+    "pausa",
+    "entrega",
+    "nueva perspectiva"
+   ],
+   "al_derecho": "Suspensión, sacrificio y entrega. Soltar el control percibido y abrazar la quietud para juntar recursos y prepararse para actuar. A veces el mejor camino es parar y reflexionar antes de decidir.",
+   "invertida": "Tomar responsabilidad de la propia vida y entender que el cambio significativo exige esfuerzo."
+  },
+  {
+   "id": "T13_Death",
+   "numero": "XIII",
+   "nombre": "La Muerte",
+   "personaje": "Lorna",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T13_Death.jpg",
+   "palabras_clave": [
+    "transformación",
+    "fin de ciclo",
+    "renacimiento"
+   ],
+   "al_derecho": "Cambio inevitable y transformación. El fin de una etapa y el comienzo de otra: soltar lo viejo para abrir paso a nuevas oportunidades. Puede dar miedo, pero abrazar el cambio abre la puerta al renacimiento y al crecimiento. El estancamiento debe evitarse; seguir adelante es esencial.",
+   "invertida": "El mismo cambio, pero resistido: aferrarse a lo que ya terminó solo alarga el duelo."
+  },
+  {
+   "id": "T14_Temperance",
+   "numero": "XIV",
+   "nombre": "La Templanza",
+   "personaje": "Temperance",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T14_Temperance.jpg",
+   "palabras_clave": [
+    "equilibrio",
+    "moderación",
+    "paciencia"
+   ],
+   "al_derecho": "Equilibrio y armonía, mezclar opuestos y mantener la calma en la vida diaria. Moderación en todo, incluidas las emociones, como el ángel que vierte agua entre dos copas. Gracia, sabiduría e integración.",
+   "invertida": "Exceso y pérdida de equilibrio; cuidado con entregarse a algo en exceso hasta caer en el caos."
+  },
+  {
+   "id": "T15_TheDevil",
+   "numero": "XV",
+   "nombre": "El Diablo",
+   "personaje": "The Beast",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T15_TheDevil.jpg",
+   "palabras_clave": [
+    "ataduras",
+    "miedo",
+    "tentación"
+   ],
+   "al_derecho": "Las decisiones que nos atan a influencias negativas y conductas dañinas. Aunque dé miedo, su verdadero mensaje es que muchas veces somos nuestros peores enemigos y nos encadenamos con miedo y duda. Urge reconocer esas cadenas y asumir la responsabilidad de romper los ciclos que nos atan.",
+   "invertida": "Esperanza y liberación inminente de esos patrones negativos."
+  },
+  {
+   "id": "T16_TheTower",
+   "numero": "XVI",
+   "nombre": "La Torre",
+   "personaje": "The Enoch",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T16_TheTower.jpg",
+   "palabras_clave": [
+    "sacudida",
+    "revelación",
+    "reconstrucción"
+   ],
+   "al_derecho": "Una sacudida importante: cambio repentino, caos y pérdida que obligan a reconstruir la identidad y los cimientos. Encapsula creación, destrucción y la posibilidad de reconstruir desde las ruinas. Aunque es duro, subraya la fe y la honestidad en las transiciones difíciles, que al final traen mayor claridad y oportunidad.",
+   "invertida": "Premoniciones de desastre o apariencias engañosas que ocultan problemas que hay que enfrentar."
+  },
+  {
+   "id": "T17_TheStar",
+   "numero": "XVII",
+   "nombre": "La Estrella",
+   "personaje": "The S(t)ar(a)",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T17_TheStar.jpg",
+   "palabras_clave": [
+    "esperanza",
+    "sanación",
+    "fe"
+   ],
+   "al_derecho": "Esperanza, belleza y fe restaurada después de tiempos difíciles. Un bálsamo que sana, renueva y equilibra; anima a aceptar la amabilidad y volver a mirar la belleza después del dolor. Señala el inicio de un rejuvenecimiento emocional y recuerda que, aunque no todo sea perfecto, hay potencial de sanación y positividad.",
+   "invertida": "Desesperanza y soledad; el aislamiento que sigue a la desesperación."
+  },
+  {
+   "id": "T18_TheMoon",
+   "numero": "XVIII",
+   "nombre": "La Luna",
+   "personaje": "The Moon",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T18_TheMoon.jpg",
+   "palabras_clave": [
+    "intuición",
+    "miedo",
+    "ilusión"
+   ],
+   "al_derecho": "Intuición y emociones profundas, a menudo incómodas. Lo inevitable del miedo y la ansiedad, con advertencia de peligro y la necesidad de cautela. Representa los instintos primarios que alertan de amenazas y subraya la importancia de escuchar esos sentimientos.",
+   "invertida": "Problemas de salud mental y pérdida total de claridad por el miedo; sugiere buscar ayuda profesional o reevaluar el estado mental."
+  },
+  {
+   "id": "T19_TheSun",
+   "numero": "XIX",
+   "nombre": "El Sol",
+   "personaje": "Ja'sun' Funderberker",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T19_TheSun.jpg",
+   "palabras_clave": [
+    "alegría",
+    "claridad",
+    "vitalidad"
+   ],
+   "al_derecho": "Felicidad, calidez e iluminación. La alegría que viene de las amistades y el poder sanador de la luz para revelar verdad y belleza. Anima a enfrentar las sombras y reconocer la belleza que nos rodea, lo que lleva a crecimiento y claridad personal.",
+   "invertida": "Retrasos o expectativas no cumplidas, aunque todo saldrá bien al final."
+  },
+  {
+   "id": "T20_Judgement",
+   "numero": "XX",
+   "nombre": "El Juicio",
+   "personaje": "Judgement",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T20_Judgement.jpg",
+   "palabras_clave": [
+    "reflexión",
+    "renacimiento",
+    "llamado"
+   ],
+   "al_derecho": "Un momento poderoso de reflexión y autoaceptación. Reta a confrontar errores y defectos del pasado, reconociendo que esas experiencias contribuyen al crecimiento y a la autenticidad. Una encrucijada: crecer o quedarse complaciente.",
+   "invertida": "Juzgarse a uno mismo y proyectar negatividad en otros; advierte contra el juicio propio."
+  },
+  {
+   "id": "T21_TheWorld",
+   "numero": "XXI",
+   "nombre": "El Mundo",
+   "personaje": "The World",
+   "palo": "Arcanos Mayores",
+   "palo_id": "arcanos-mayores",
+   "elemento": null,
+   "imagen": "cartas-web/T21_TheWorld.jpg",
+   "palabras_clave": [
+    "culminación",
+    "logro",
+    "plenitud"
+   ],
+   "al_derecho": "Transformación, logro y culminación del trabajo duro. Estabilidad y persistencia, con la alegría de llegar a un hito y el inicio de un nuevo viaje.",
+   "invertida": "Incertidumbres y transformaciones posiblemente negativas; recuerda la importancia del viaje en sí."
+  },
+  {
+   "id": "T22_AceOfWands",
+   "numero": "As",
+   "nombre": "As de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T22_AceOfWands.jpg",
+   "palabras_clave": [
+    "inspiración",
+    "oportunidad",
+    "impulso"
+   ],
+   "al_derecho": "Nuevos comienzos, creatividad e inspiración. El universo ofrece una oportunidad de aprovechar el poder interior y actuar con valentía hacia las metas. Conlleva responsabilidad: cómo uses ese poder puede traer fortuna o consecuencias no deseadas.",
+   "invertida": "Energía inquieta y autodestructiva por no enfocar ese impulso creativo."
+  },
+  {
+   "id": "T23_TwoOfWands",
+   "numero": "2",
+   "nombre": "Dos de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T23_TwoOfWands.jpg",
+   "palabras_clave": [
+    "planeación",
+    "decisión",
+    "horizonte"
+   ],
+   "al_derecho": "Anhelo de aventura y exploración, pero también duda e indecisión. La figura es deliberativa: el deseo existe, pero las circunstancias actuales lo frenan.",
+   "invertida": "Confusión y desorganización; hay que pausar y reconsiderar los planes para evitar errores por exceso de confianza o indecisión."
+  },
+  {
+   "id": "T24_ThreeOfWands",
+   "numero": "3",
+   "nombre": "Tres de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T24_ThreeOfWands.jpg",
+   "palabras_clave": [
+    "visión",
+    "expansión",
+    "espera"
+   ],
+   "al_derecho": "Preparación para el futuro: alejarse del pasado y abrazar nuevas oportunidades. Optimismo, visión y anticipación del éxito, a menudo cuando hay deseo de cambio y aventura.",
+   "invertida": "Estancamiento y obstáculos que impiden avanzar; hay que reevaluar la situación o los planes."
+  },
+  {
+   "id": "T25_FourOfWands",
+   "numero": "4",
+   "nombre": "Cuatro de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T25_FourOfWands.jpg",
+   "palabras_clave": [
+    "celebración",
+    "hogar",
+    "logro"
+   ],
+   "al_derecho": "Celebración, alegría y la emoción de completar algo y unirse con familia y amigos. La felicidad de los momentos compartidos y un recordatorio de disfrutar el presente.",
+   "invertida": "Retrasos y falsos comienzos; agotamiento por planes frustrados y contratiempos inesperados."
+  },
+  {
+   "id": "T26_FiveOfWands",
+   "numero": "5",
+   "nombre": "Cinco de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T26_FiveOfWands.jpg",
+   "palabras_clave": [
+    "conflicto",
+    "competencia",
+    "tensión"
+   ],
+   "al_derecho": "Frustración y competencia. Una lucha donde todos están rodeados de obstáculos y no logran comunicarse ni colaborar. En competencia, todos están igualados y el éxito depende del esfuerzo y la estrategia.",
+   "invertida": "Decisión de alejarse del conflicto y buscar la paz."
+  },
+  {
+   "id": "T27_SixOfWands",
+   "numero": "6",
+   "nombre": "Seis de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T27_SixOfWands.jpg",
+   "palabras_clave": [
+    "victoria",
+    "reconocimiento",
+    "orgullo"
+   ],
+   "al_derecho": "Victoria, reconocimiento y confianza en uno mismo. Reconocimiento público de los logros, como una celebración triunfal. También recuerda mantener la humildad y seguir hacia nuevas metas: el viaje no termina.",
+   "invertida": "Exceso de confianza; hay que enfocarse en el bien mayor y no en uno mismo."
+  },
+  {
+   "id": "T28_SevenOfWands",
+   "numero": "7",
+   "nombre": "Siete de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T28_SevenOfWands.jpg",
+   "palabras_clave": [
+    "defensa",
+    "límites",
+    "valor"
+   ],
+   "al_derecho": "Defender tu posición frente a retos externos. Tenacidad, valor y la necesidad de poner límites contra la negatividad y la interferencia. Subraya la importancia de mantenerse firme en las convicciones y las consecuencias de dejar entrar influencias tóxicas.",
+   "invertida": "Vulnerabilidad y ser blanco de los retos del mundo."
+  },
+  {
+   "id": "T29_EightOfWands",
+   "numero": "8",
+   "nombre": "Ocho de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T29_EightOfWands.jpg",
+   "palabras_clave": [
+    "movimiento",
+    "rapidez",
+    "noticias"
+   ],
+   "al_derecho": "Un momento de liberación y potencial de crecimiento. El inicio de nuevos comienzos y el valor de actuar a pesar de la posibilidad de fracasar. Esperanza y posibilidad de transformación a través del cambio.",
+   "invertida": "Obstáculos y la necesidad de ajustar los planes."
+  },
+  {
+   "id": "T30_NineOfWands",
+   "numero": "9",
+   "nombre": "Nueve de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T30_NineOfWands.jpg",
+   "palabras_clave": [
+    "resistencia",
+    "cautela",
+    "perseverancia"
+   ],
+   "al_derecho": "Autoprotección y resiliencia después de enfrentar retos. Sanación y reevaluación de la confianza, con el apoyo de los amigos. Perseverancia ante la adversidad: uno puede sentirse agotado y aun así mantenerse firme.",
+   "invertida": "Paranoia y defensiva excesiva que impiden vivir plenamente."
+  },
+  {
+   "id": "T31_TenOfWands",
+   "numero": "10",
+   "nombre": "Diez de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T31_TenOfWands.jpg",
+   "palabras_clave": [
+    "carga",
+    "agobio",
+    "responsabilidad"
+   ],
+   "al_derecho": "Cargas y estrés que uno lleva, con sensación de agobio y fatiga. Reconocer los propios límites y soltar obligaciones innecesarias y peso emocional. Advierte del peligro de priorizar las expectativas de otros sobre el bienestar y la alegría propios.",
+   "invertida": "Disposición a soltar viejas heridas y resentimientos; el potencial transformador de reconocer y dejar ir esas cargas."
+  },
+  {
+   "id": "T32_PageOfWands",
+   "numero": "Paje",
+   "nombre": "Paje de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T32_PageOfWands.jpg",
+   "palabras_clave": [
+    "entusiasmo",
+    "curiosidad",
+    "novedad"
+   ],
+   "al_derecho": "Oportunidad, aventura y optimismo. Espíritu juvenil lleno de creatividad y entusiasmo, pero también una fase de novato en la que aún no se sabe cómo aprovechar todo el potencial.",
+   "invertida": "Pérdida de autoestima y un giro hacia la negatividad y la agresión."
+  },
+  {
+   "id": "T33_KnightOfWands",
+   "numero": "Caballero",
+   "nombre": "Caballero de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T33_KnightOfWands.jpg",
+   "palabras_clave": [
+    "impulso",
+    "pasión",
+    "aventura"
+   ],
+   "al_derecho": "Confianza, entusiasmo y un fuerte deseo de crecer. Encantador y apasionado, avanza incluso en la incertidumbre. Su impulsividad, sin embargo, puede llevar a la imprudencia y a consecuencias no deseadas.",
+   "invertida": "Impulsividad y falta de dirección; actuar por impulsos básicos sin considerar las repercusiones."
+  },
+  {
+   "id": "T34_QueenOfWands",
+   "numero": "Reina",
+   "nombre": "Reina de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T34_QueenOfWands.jpg",
+   "palabras_clave": [
+    "carisma",
+    "confianza",
+    "calidez"
+   ],
+   "al_derecho": "Calidez, humor y crecimiento: energía vibrante llena de confianza y oportunidades de alegría. Fuerte y capaz, inspira respeto y guía a otros en momentos difíciles, pero no tolera tonterías.",
+   "invertida": "Egoísmo y agresión; una actitud feroz que exige reconocimiento y respeto."
+  },
+  {
+   "id": "T35_KingOfWands",
+   "numero": "Rey",
+   "nombre": "Rey de Bastos",
+   "personaje": "",
+   "palo": "Bastos",
+   "palo_id": "bastos",
+   "elemento": "fuego",
+   "imagen": "cartas-web/T35_KingOfWands.jpg",
+   "palabras_clave": [
+    "liderazgo",
+    "visión",
+    "autoridad"
+   ],
+   "al_derecho": "Control, influencia y capacidad de manejar retos con confianza y pasión. Un líder que inicia la acción e inspira a otros, con creatividad y asertividad. Sugiere ser un agente de cambio y superar obstáculos con facilidad.",
+   "invertida": "Tendencias narcisistas y falta de empatía; alguien egocéntrico que descarta los sentimientos de otros."
+  },
+  {
+   "id": "T36_AceOfCups",
+   "numero": "As",
+   "nombre": "As de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T36_AceOfCups.jpg",
+   "palabras_clave": [
+    "amor nuevo",
+    "emociones",
+    "potencial"
+   ],
+   "al_derecho": "La esencia de la emoción: nuevos comienzos llenos de abundancia y bendiciones. Potencial, amor nuevo y energía emocional positiva.",
+   "invertida": "Caos en las emociones y la necesidad de enfocarse en la propia vida en vez de meterse en dramas o chismes."
+  },
+  {
+   "id": "T37_TwoOfCups",
+   "numero": "2",
+   "nombre": "Dos de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T37_TwoOfCups.jpg",
+   "palabras_clave": [
+    "unión",
+    "confianza",
+    "pareja"
+   ],
+   "al_derecho": "Alianza, confianza y apoyo mutuo; una carta positiva para las relaciones. Una conexión fuerte entre personas que se apoyan y trabajan como un verdadero equipo.",
+   "invertida": "Discordia y posible desconexión; dolor y asuntos sin resolver en las relaciones."
+  },
+  {
+   "id": "T38_ThreeOfCups",
+   "numero": "3",
+   "nombre": "Tres de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T38_ThreeOfCups.jpg",
+   "palabras_clave": [
+    "amistad",
+    "celebración",
+    "comunidad"
+   ],
+   "al_derecho": "Amistad, comunidad y celebración. Lazos fuertes y amor dentro de un grupo: una reunión alegre o un sistema de apoyo.",
+   "invertida": "Relaciones tensas y dinámicas sociales incómodas en grupo."
+  },
+  {
+   "id": "T39_FourOfCups",
+   "numero": "4",
+   "nombre": "Cuatro de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T39_FourOfCups.jpg",
+   "palabras_clave": [
+    "apatía",
+    "reflexión",
+    "descontento"
+   ],
+   "al_derecho": "Contemplación y descontento: un periodo de introspección en el que se espera la oportunidad o la pareja adecuada. Importa alinearse con lo que resuena personalmente; reconoce el aburrimiento y la apatía ante opciones insatisfactorias.",
+   "invertida": "Superar la complacencia y actuar para remodelar la propia vida."
+  },
+  {
+   "id": "T40_FiveOfCups",
+   "numero": "5",
+   "nombre": "Cinco de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T40_FiveOfCups.jpg",
+   "palabras_clave": [
+    "pérdida",
+    "duelo",
+    "arrepentimiento"
+   ],
+   "al_derecho": "Arrepentimiento, dolor, pérdida y el peso emocional de las posibilidades no cumplidas. El duelo por lo que pudo haber sido, a menudo en relaciones pasadas y oportunidades perdidas. Pero también invita a cambiar de perspectiva, reconocer lo que queda y el potencial de un nuevo comienzo: abrazar el presente y avanzar hacia un futuro con más esperanza.",
+   "invertida": "Empezar a ver lo que queda en pie y dar el primer paso fuera del duelo."
+  },
+  {
+   "id": "T41_SixOfCups",
+   "numero": "6",
+   "nombre": "Seis de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T41_SixOfCups.jpg",
+   "palabras_clave": [
+    "nostalgia",
+    "infancia",
+    "recuerdos"
+   ],
+   "al_derecho": "Nostalgia, alegría y la magia de la infancia. Atesorar los placeres inocentes de la vida y el consuelo de los recuerdos felices. Mantener el asombro ante los retos de la vida.",
+   "invertida": "Aferrarse al pasado e inmadurez; urge crecer y seguir adelante."
+  },
+  {
+   "id": "T42_SevenOfCups",
+   "numero": "7",
+   "nombre": "Siete de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T42_SevenOfCups.jpg",
+   "palabras_clave": [
+    "ilusión",
+    "opciones",
+    "fantasía"
+   ],
+   "al_derecho": "La tensión entre fantasía y realidad: hay que actuar para convertir los sueños en realidad. Advierte contra quedarse atrapado en ilusiones y anima a salir de la complacencia para perseguir lo que se desea.",
+   "invertida": "La tentación de buscar atajos o medios deshonestos para lograr metas; los riesgos de esa conducta."
+  },
+  {
+   "id": "T43_EightOfCups",
+   "numero": "8",
+   "nombre": "Ocho de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T43_EightOfCups.jpg",
+   "palabras_clave": [
+    "alejarse",
+    "búsqueda",
+    "soltar"
+   ],
+   "al_derecho": "La necesidad de moderación y el riesgo del exceso, ya sea en vicios o responsabilidades. Un llamado a reconectar con verdades importantes antes de buscar redención.",
+   "invertida": "Sensación de ir a la deriva y falta de dirección tras cambios o tragedias importantes; desesperanza."
+  },
+  {
+   "id": "T44_NineOfCups",
+   "numero": "9",
+   "nombre": "Nueve de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T44_NineOfCups.jpg",
+   "palabras_clave": [
+    "satisfacción",
+    "gratitud",
+    "deseos"
+   ],
+   "al_derecho": "Satisfacción y contento con la vida y las bendiciones propias. Gratitud por lo que se tiene, más que riqueza material. La alegría de sentirse pleno y el recordatorio de apreciar lo que hay.",
+   "invertida": "Avaricia y enfoque superficial en las posesiones en vez de la plenitud emocional."
+  },
+  {
+   "id": "T45_TenOfCups",
+   "numero": "10",
+   "nombre": "Diez de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T45_TenOfCups.jpg",
+   "palabras_clave": [
+    "felicidad",
+    "familia",
+    "armonía"
+   ],
+   "al_derecho": "Bendiciones, celebraciones y cumplimiento de deseos: un momento de felicidad idílica. También invita a reflexionar sobre el futuro y las metas personales. Tiempo de logro, pero advierte contra la complacencia y subraya la comunicación y la conexión en las relaciones.",
+   "invertida": "Casi-felicidad: asuntos sin resolver y oportunidades perdidas de una plenitud más profunda."
+  },
+  {
+   "id": "T46_PageOfCups",
+   "numero": "Paje",
+   "nombre": "Paje de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T46_PageOfCups.jpg",
+   "palabras_clave": [
+    "sensibilidad",
+    "inspiración",
+    "mensaje"
+   ],
+   "al_derecho": "Arte, inspiración, amor, deseo y pasión. Espíritu de sorpresa y creatividad que anima a abrazar las emociones y expresarlas en varios aspectos de la vida.",
+   "invertida": "Amor intenso que puede llevar a problemas de autoestima y agotamiento, a menudo asociado con bloqueo creativo y agitación emocional."
+  },
+  {
+   "id": "T47_KnightOfCups",
+   "numero": "Caballero",
+   "nombre": "Caballero de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T47_KnightOfCups.jpg",
+   "palabras_clave": [
+    "romance",
+    "idealismo",
+    "encanto"
+   ],
+   "al_derecho": "Una persona romántica, sensible y apasionada. Puede mostrarse triste y dejar una impresión duradera en otros.",
+   "invertida": "Mal humor e inestabilidad emocional; alguien que pasa del entusiasmo a la introspección rápidamente. A pesar de la agitación, hay genuinidad y lealtad en sus sentimientos."
+  },
+  {
+   "id": "T48_QueenOfCups",
+   "numero": "Reina",
+   "nombre": "Reina de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T48_QueenOfCups.jpg",
+   "palabras_clave": [
+    "empatía",
+    "intuición",
+    "cuidado"
+   ],
+   "al_derecho": "Profundidad emocional, amabilidad y empatía. Está en contacto con sus sentimientos pero mantiene un límite para no verse abrumada por las emociones de otros. Puede luchar con la inseguridad y guardar rencores, con un lado tierno y vulnerable al dolor emocional.",
+   "invertida": "Descuido de las propias emociones o dependencia emocional: el límite se pierde y el cuidado se vuelve agotamiento."
+  },
+  {
+   "id": "T49_KingOfCups",
+   "numero": "Rey",
+   "nombre": "Rey de Copas",
+   "personaje": "",
+   "palo": "Copas",
+   "palo_id": "copas",
+   "elemento": "agua",
+   "imagen": "cartas-web/T49_KingOfCups.jpg",
+   "palabras_clave": [
+    "madurez",
+    "compasión",
+    "calma"
+   ],
+   "al_derecho": "Madurez emocional, compasión y amabilidad. Capaz de navegar las emociones sin verse abrumado e invierte profundamente en las relaciones.",
+   "invertida": "Puede volverse emocionalmente manipulador, dejando que los sentimientos nublen su juicio y actuando con tendencias cambiantes o hirientes."
+  },
+  {
+   "id": "T50_AceOfSwords",
+   "numero": "As",
+   "nombre": "As de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T50_AceOfSwords.jpg",
+   "palabras_clave": [
+    "claridad",
+    "verdad",
+    "decisión"
+   ],
+   "al_derecho": "Claridad de pensamiento, decisiones rápidas y cortar ilusiones para revelar la verdad. Intelecto y capacidad de navegar situaciones complejas con certeza.",
+   "invertida": "Accidentes, oportunidades perdidas o errores de comunicación; cautela al manejar ideas y palabras."
+  },
+  {
+   "id": "T51_TwoOfSwords",
+   "numero": "2",
+   "nombre": "Dos de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T51_TwoOfSwords.jpg",
+   "palabras_clave": [
+    "indecisión",
+    "pausa",
+    "introspección"
+   ],
+   "al_derecho": "Soledad y la importancia de la introspección. Hay diferencia entre estar solo y sentirse solo: la soledad puede llevar al autodescubrimiento y la claridad.",
+   "invertida": "Desequilibrio mental y el impacto de la negatividad externa en los pensamientos."
+  },
+  {
+   "id": "T52_ThreeOfSwords",
+   "numero": "3",
+   "nombre": "Tres de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T52_ThreeOfSwords.jpg",
+   "palabras_clave": [
+    "desamor",
+    "dolor",
+    "traición"
+   ],
+   "al_derecho": "Dolor emocional profundo y pérdida: desamor, traición o tragedia. Una transición significativa y dolorosa que impacta el alma.",
+   "invertida": "Un proceso de sanación en el que el duelo empieza a disminuir, pero advierte contra quedarse atascado en el dolor. Hay que reconocer el dolor y empezar el camino hacia la recuperación."
+  },
+  {
+   "id": "T53_FourOfSwords",
+   "numero": "4",
+   "nombre": "Cuatro de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T53_FourOfSwords.jpg",
+   "palabras_clave": [
+    "descanso",
+    "recuperación",
+    "pausa"
+   ],
+   "al_derecho": "Descanso y reflexión después de la dificultad. Tómate un respiro del exceso de pensamiento y date espacio para sanar.",
+   "invertida": "Exceso de trabajo e ignorar las necesidades del cuerpo; hace falta un cambio para recuperar el equilibrio."
+  },
+  {
+   "id": "T54_FiveOfSwords",
+   "numero": "5",
+   "nombre": "Cinco de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T54_FiveOfSwords.jpg",
+   "palabras_clave": [
+    "derrota",
+    "egoísmo",
+    "conflicto"
+   ],
+   "al_derecho": "Pensamientos egocéntricos que nublan la percepción de otros y del bien común. La intención importa: a veces la conducta astuta es necesaria para defenderse.",
+   "invertida": "Soltar el resentimiento persistente, que solo pesa y no sirve a tus intereses."
+  },
+  {
+   "id": "T55_SixOfSwords",
+   "numero": "6",
+   "nombre": "Seis de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T55_SixOfSwords.jpg",
+   "palabras_clave": [
+    "transición",
+    "alejarse",
+    "calma"
+   ],
+   "al_derecho": "Un viaje de aguas turbulentas a un lugar de paz y calma. La decisión consciente de alejarse de lo que ya no sirve, con aceptación y potencial de cambio.",
+   "invertida": "Estar atascado por el equipaje del pasado que impide avanzar; urge soltar cargas para abrazar nuevas posibilidades."
+  },
+  {
+   "id": "T56_SevenOfSwords",
+   "numero": "7",
+   "nombre": "Siete de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T56_SevenOfSwords.jpg",
+   "palabras_clave": [
+    "engaño",
+    "estrategia",
+    "autoengaño"
+   ],
+   "al_derecho": "Engaño y las consecuencias de la deshonestidad, sobre todo las mentiras que nos contamos a nosotros mismos. Corroen la autoestima y frenan el crecimiento. La verdad saldrá a la luz, por más que se intente ocultar.",
+   "invertida": "Deshonestidad interna y autodesprecio que crean restricciones emocionales y mentales e impiden el verdadero progreso."
+  },
+  {
+   "id": "T57_EightOfSwords",
+   "numero": "8",
+   "nombre": "Ocho de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T57_EightOfSwords.jpg",
+   "palabras_clave": [
+    "atrapado",
+    "miedo",
+    "limitación"
+   ],
+   "al_derecho": "Sentirse atrapado por los propios miedos y ansiedades. Una mujer atada y con los ojos vendados, rodeada de espadas: las luchas internas pueden paralizar.",
+   "invertida": "Liberación de esas restricciones autoimpuestas; un camino hacia la autoaceptación y la salida de relaciones o situaciones tóxicas."
+  },
+  {
+   "id": "T58_NineOfSwords",
+   "numero": "9",
+   "nombre": "Nueve de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T58_NineOfSwords.jpg",
+   "palabras_clave": [
+    "ansiedad",
+    "insomnio",
+    "preocupación"
+   ],
+   "al_derecho": "Ansiedad intensa e insomnio: una mente abrumada por preocupaciones y miedos sobre el futuro. La lucha con resultados incontrolables y el agotamiento que acompaña esos pensamientos.",
+   "invertida": "Un estado de depresión más que de simple tristeza, donde la desesperanza y el dolor emocional toman el centro."
+  },
+  {
+   "id": "T59_TenOfSwords",
+   "numero": "10",
+   "nombre": "Diez de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T59_TenOfSwords.jpg",
+   "palabras_clave": [
+    "final",
+    "derrota",
+    "tocar fondo"
+   ],
+   "al_derecho": "Tocar fondo: dolor, derrota y agotamiento. Aunque representa un final doloroso, también guarda potencial de cambio y sanación. Invita a la autorreflexión, a reconocer la validez de los sentimientos y a dar espacio a la sanación antes de levantarse de nuevo. Hay que entender y confrontar la negatividad interna en vez de descartarla.",
+   "invertida": "Lo peor ya pasó: empieza la recuperación y uno se levanta de nuevo, aunque queden cicatrices."
+  },
+  {
+   "id": "T60_PageOfSwords",
+   "numero": "Paje",
+   "nombre": "Paje de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T60_PageOfSwords.jpg",
+   "palabras_clave": [
+    "curiosidad",
+    "vigilancia",
+    "ideas"
+   ],
+   "al_derecho": "Una explosión de energía con curiosidad y falta de dirección. Iniciativa e intelecto agudo, pero también advertencia contra la irreflexión y las palabras apresuradas.",
+   "invertida": "Los peligros del habla hiriente y el daño propio por la comunicación descuidada."
+  },
+  {
+   "id": "T61_KnightOfSwords",
+   "numero": "Caballero",
+   "nombre": "Caballero de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T61_KnightOfSwords.jpg",
+   "palabras_clave": [
+    "prisa",
+    "intelecto",
+    "impulso"
+   ],
+   "al_derecho": "Personalidad dinámica e intelectual, siempre en movimiento y ansiosa por retarse a sí misma y a otros. Falta de previsión e impulsividad que puede llevar a la imprudencia.",
+   "invertida": "Impaciencia y dificultad para usar bien los recursos; tendencia al descuido y la distracción."
+  },
+  {
+   "id": "T62_QueenOfSwords",
+   "numero": "Reina",
+   "nombre": "Reina de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T62_QueenOfSwords.jpg",
+   "palabras_clave": [
+    "claridad",
+    "independencia",
+    "verdad"
+   ],
+   "al_derecho": "Inteligencia, independencia y claridad: corta las emociones para enfocarse en la verdad. Fuerza y justicia, con lengua afilada usada con precisión y autoridad.",
+   "invertida": "Duda sobre uno mismo, falta de claridad y el daño potencial de las palabras negativas. Advertencia de cuidar el impacto de lo que se dice y hace."
+  },
+  {
+   "id": "T63_KingOfSwords",
+   "numero": "Rey",
+   "nombre": "Rey de Hachas",
+   "personaje": "",
+   "palo": "Hachas",
+   "palo_id": "hachas",
+   "elemento": "aire",
+   "imagen": "cartas-web/T63_KingOfSwords.jpg",
+   "palabras_clave": [
+    "autoridad",
+    "justicia",
+    "intelecto"
+   ],
+   "al_derecho": "Un líder fuerte y justo que gobierna con equidad y se apoya en la inteligencia más que en las emociones. Equilibrio y responsabilidad con mano firme.",
+   "invertida": "Un lado oscuro: manipulación y abuso que convierten al líder en una figura de miedo e intimidación."
+  },
+  {
+   "id": "T64_AceOfPentacles",
+   "numero": "As",
+   "nombre": "As de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T64_AceOfPentacles.jpg",
+   "palabras_clave": [
+    "prosperidad",
+    "oportunidad",
+    "estabilidad"
+   ],
+   "al_derecho": "Conexión con la tierra, estabilidad y prosperidad. La esencia del elemento tierra y una herramienta mágica de protección y abundancia. Seguridad financiera y bienvenida al crecimiento y la buena fortuna.",
+   "invertida": "Ansiedad y pérdida de seguridad o de conexiones; el estrés que acompaña la inestabilidad financiera."
+  },
+  {
+   "id": "T65_TwoOfPentacles",
+   "numero": "2",
+   "nombre": "Dos de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T65_TwoOfPentacles.jpg",
+   "palabras_clave": [
+    "equilibrio",
+    "adaptación",
+    "malabarismo"
+   ],
+   "al_derecho": "Malabarear con alegría: manejar responsabilidades, finanzas y relaciones con destreza pese al caos. Equilibrio y saber qué sostener fuerte y qué soltar.",
+   "invertida": "Pérdida de control e inestabilidad en varios aspectos de la vida; hace falta un reinicio."
+  },
+  {
+   "id": "T66_ThreeOfPentacles",
+   "numero": "3",
+   "nombre": "Tres de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T66_ThreeOfPentacles.jpg",
+   "palabras_clave": [
+    "colaboración",
+    "oficio",
+    "equipo"
+   ],
+   "al_derecho": "Trabajo en equipo y colaboración: la importancia de trabajar juntos hacia una meta común. Apoyo en negocios, amistades y familia, y los logros que vienen del esfuerzo colectivo.",
+   "invertida": "Competencia y falta de cooperación en un grupo; dramas de oficina o estancamiento profesional."
+  },
+  {
+   "id": "T67_FourOfPentacles",
+   "numero": "4",
+   "nombre": "Cuatro de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T67_FourOfPentacles.jpg",
+   "palabras_clave": [
+    "control",
+    "apego",
+    "seguridad"
+   ],
+   "al_derecho": "Proteger los propios recursos y el bienestar antes de poder ayudar a otros. La tensión entre las posesiones y el autocuidado: aferrarse a lo material puede nacer del miedo y la ansiedad.",
+   "invertida": "Egoísmo, acumulación y resistencia al cambio. Lucha con la pérdida y el miedo que se manifiesta en apegos poco sanos a las pertenencias."
+  },
+  {
+   "id": "T68_FiveOfPentacles",
+   "numero": "5",
+   "nombre": "Cinco de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T68_FiveOfPentacles.jpg",
+   "palabras_clave": [
+    "dificultad",
+    "carencia",
+    "apoyo"
+   ],
+   "al_derecho": "Dificultad, lucha y sensación de estar perdido o desconectado. Tiempos difíciles como la pérdida de trabajo o la agitación emocional, pero el alivio y el apoyo están al alcance.",
+   "invertida": "Un cambio positivo en el horizonte: por fin se puede empezar a salir de los momentos bajos. La oración y la intención son importantes para guiar la recuperación."
+  },
+  {
+   "id": "T69_SixOfPentacles",
+   "numero": "6",
+   "nombre": "Seis de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T69_SixOfPentacles.jpg",
+   "palabras_clave": [
+    "generosidad",
+    "dar y recibir",
+    "equilibrio"
+   ],
+   "al_derecho": "Generosidad espiritual y financiera: dar sin juzgar y recibir sin humillación. El flujo de ida y vuelta del apoyo comunitario; la verdadera generosidad es más que ayuda monetaria.",
+   "invertida": "Riesgos de la deuda y el daño de disminuir a otros; quitarse a uno mismo o a otros puede llevar a un futuro más difícil y menos luz."
+  },
+  {
+   "id": "T70_SevenOfPentacles",
+   "numero": "7",
+   "nombre": "Siete de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T70_SevenOfPentacles.jpg",
+   "palabras_clave": [
+    "paciencia",
+    "esfuerzo",
+    "cosecha"
+   ],
+   "al_derecho": "Trabajo duro, paciencia y las recompensas de la diligencia. La satisfacción de esforzarse y esperar los resultados, frente a la frustración de la impaciencia.",
+   "invertida": "Buscar gratificación inmediata sin aportar al proceso; importa el pensamiento a largo plazo sobre las recompensas a corto plazo."
+  },
+  {
+   "id": "T71_EightOfPentacles",
+   "numero": "8",
+   "nombre": "Ocho de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T71_EightOfPentacles.jpg",
+   "palabras_clave": [
+    "oficio",
+    "práctica",
+    "dedicación"
+   ],
+   "al_derecho": "Dedicación, desarrollo de habilidades y trabajo duro por una meta. Un periodo de enfoque, sobre todo para quienes empiezan nuevos proyectos como trabajos o estudios. Afinar el oficio y ser exigente con la calidad del trabajo.",
+   "invertida": "Falta de dirección y esfuerzo; estancamiento y falta de rumbo."
+  },
+  {
+   "id": "T72_NineOfPentacles",
+   "numero": "9",
+   "nombre": "Nueve de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T72_NineOfPentacles.jpg",
+   "palabras_clave": [
+    "independencia",
+    "logro",
+    "disfrute"
+   ],
+   "al_derecho": "Gratitud, confianza y autoaprecio: las recompensas del trabajo duro y la perseverancia. Una mujer en paz en su jardín, una vida de lujo sin avaricia ni inseguridad.",
+   "invertida": "Exceso de trabajo y perder de vista las relaciones personales y el bienestar por el éxito financiero."
+  },
+  {
+   "id": "T73_TenOfPentacles",
+   "numero": "10",
+   "nombre": "Diez de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T73_TenOfPentacles.jpg",
+   "palabras_clave": [
+    "legado",
+    "familia",
+    "abundancia"
+   ],
+   "al_derecho": "Abundancia y compartir la riqueza, emocional, espiritual o financiera. El legado familiar y la herencia, pero advierte contra perderse en las expectativas y necesidades de otros.",
+   "invertida": "Pérdida, soledad y estrés financiero; la fragilidad de la seguridad y las relaciones."
+  },
+  {
+   "id": "T74_PageOfPentacles",
+   "numero": "Paje",
+   "nombre": "Paje de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T74_PageOfPentacles.jpg",
+   "palabras_clave": [
+    "aprendizaje",
+    "curiosidad",
+    "potencial"
+   ],
+   "al_derecho": "Una persona reflexiva e introspectiva que aprende a abrazar su verdadero yo. Conexión con la tierra, inocencia y energía juguetona, pero también advierte de los peligros de la inmadurez cuando esa inocencia se explota.",
+   "invertida": "Falta de enfoque y de conexión con la tierra; conducta descuidada y distracciones."
+  },
+  {
+   "id": "T75_KnightOfPentacles",
+   "numero": "Caballero",
+   "nombre": "Caballero de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T75_KnightOfPentacles.jpg",
+   "palabras_clave": [
+    "constancia",
+    "fiabilidad",
+    "paciencia"
+   ],
+   "al_derecho": "Una persona centrada, confiable y trabajadora, aunque tímida y poco expresiva. Valora el honor y la acción reflexiva, pero puede batallar con la motivación y el cambio.",
+   "invertida": "Estancamiento y conflictos internos como celos y mal humor; los retos de la inacción."
+  },
+  {
+   "id": "T76_QueenOfPentacles",
+   "numero": "Reina",
+   "nombre": "Reina de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T76_QueenOfPentacles.jpg",
+   "palabras_clave": [
+    "cuidado",
+    "hogar",
+    "abundancia"
+   ],
+   "al_derecho": "La esencia del cuidado y la nutrición: riqueza espiritual y material. Un espíritu cálido y amoroso que conecta con el hogar, la familia y la honestidad.",
+   "invertida": "Desconexión y descuido de los seres queridos por distracciones o exceso de trabajo."
+  },
+  {
+   "id": "T77_KingOfPentacles",
+   "numero": "Rey",
+   "nombre": "Rey de Oros",
+   "personaje": "",
+   "palo": "Oros",
+   "palo_id": "oros",
+   "elemento": "tierra",
+   "imagen": "cartas-web/T77_KingOfPentacles.jpg",
+   "palabras_clave": [
+    "estabilidad",
+    "éxito",
+    "seguridad"
+   ],
+   "al_derecho": "Energía centrada y conservadora, con presencia intensa y ética de trabajo fuerte que gana respeto. Estabilidad, seguridad y conexión con el mundo material.",
+   "invertida": "Enfoque excesivo en lo material, con falta de conciencia y comprensión de la situación general."
+  }
+ ]
+}
