@@ -88,16 +88,17 @@ dirección de conexión cada 10 minutos para contener consumo accidental.
   Celta incluye mapa de posiciones y lista de cartas. El guardado ocurre una
   sola vez al revelar toda una tirada fija; la libre se guarda al terminar.
 - **Escanear:** cámara trasera bajo permiso explícito o archivo de hasta 20 MB.
-  dHash 64 bits e histograma RGB de 64 bins en un Worker comparan las firmas de
-  las 78 cartas al derecho e invertidas. Se muestran tres candidatas; siempre
-  debes confirmar carta y orientación antes de interpretar. También hay
-  selección manual con la misma búsqueda y filtros de la guía.
+  Encuadre con esquinas, captura automática opcional al mantener la carta estable,
+  foto previa y reintento. El Worker compara giro, luz, perspectiva y detalle por
+  bandas; muestra tres candidatas cuando el parecido es suficiente. Siempre se
+  confirma carta y orientación. La selección manual sigue disponible.
 - **Guía:** búsqueda sin distinción de acentos o mayúsculas; filtros por palo,
   fichas con ambos significados y giro visual.
 - **Historial:** diario local, reapertura completa, respuestas IA asociadas y
   eliminación individual o total con confirmación accesible.
 - **Aprende:** seis secciones introductorias, incluida la tirada libre;
-  acceso en la cabecera junto al tema.
+  acceso en la cabecera junto al tema. **Créditos**, desde Aprende y el pie de todas
+  las pantallas, reconoce el mazo, sus fuentes, la tradición y la autoría.
 
 Los modos offline Clásica, Sombra y Consejo reutilizan los textos literales del
 JSON. Las preguntas reflexivas se construyen a partir de esas palabras clave,
@@ -169,6 +170,14 @@ Revelar o identificar cartas no guarda lecturas parciales. Solo terminar guarda
 el tipo `libre`, la pregunta, el orden y las orientaciones. El Historial muestra
 **Tirada libre (N cartas)** y **Mazo físico** cuando corresponda, y reabre todo.
 
+Desde la interpretación o una lectura reabierta en Historial, **Añadir otra carta**
+vuelve al editor conservando la secuencia. En físico abre el identificador de la
+siguiente carta; en digital permite seguir sacando del mazo restante. Al volver a
+interpretar se actualiza el mismo ID y fecha original, sin otra entrada en el diario.
+Las respuestas IA de la secuencia anterior se retiran cuando cambian las cartas.
+Con diez cartas el botón queda deshabilitado. Cancelar la ampliación conserva la
+versión guardada anteriormente.
+
 La interpretación conjunta sigue la secuencia como una historia: palabras clave
 de la primera a la última, elementos, Mayores/Menores e invertidas. Los modos
 Clásica, Sombra y Consejo conservan los textos del JSON. La IA opcional recibe
@@ -181,6 +190,59 @@ Para probar: `npm install && npm run dev` y abre
 flujo físico sin permiso de cámara. Tras una primera carga completa, ambos modos
 y su interpretación local funcionan sin conexión. Los resultados están en
 [VERIFICACION-TIRADA-LIBRE.md](VERIFICACION-TIRADA-LIBRE.md).
+
+## Escáner: captura y reconocimiento local
+
+1. Pulsa **Activar cámara**: no se solicita permiso antes de esa acción. Alinea la
+   carta con las esquinas del marco; la guía tiene la proporción del mazo y no
+   aparece en la foto. La cámara trasera se prefiere cuando está disponible.
+2. **Captura automática**, activada inicialmente, espera aproximadamente un
+   segundo de estabilidad, contraste y nitidez en el encuadre. Su progreso es
+   visible; se puede apagar y la preferencia se recuerda. **Capturar foto** permite
+   tomarla manualmente. Un destello y vibración breve, si está disponible, confirman
+   la captura.
+3. Revisa la foto y pulsa **Usar esta foto** o **Volver a tomar**. Una muestra
+   oscura o borrosa muestra una advertencia y permite **Analizarla de todos modos**.
+   Subir un archivo conserva el análisis directo y no requiere permiso de cámara.
+4. Durante **Analizando tu carta…** se deshabilita el envío. Al terminar, la app
+   desplaza y enfoca las candidatas; respeta movimiento reducido. **Ninguna es mi
+   carta** vuelve al visor, y **Prefiero elegir mi carta** abre la selección manual.
+   Si el parecido es bajo, ofrece reescanear sin dar por identificada una carta.
+   Los porcentajes indican parecido visual, no probabilidades calibradas.
+5. En una tirada, la confirmación nombra la carta y su posición. Con cámara activa
+   el mismo diálogo continúa en la siguiente posición y conserva el stream;
+   **Cerrar**, apagar la cámara, completar la tirada o salir detiene sus pistas.
+   En manual, el diálogo se cierra y se enfoca la siguiente ranura pendiente.
+
+Todo el reconocimiento corre en el Worker, sin subir fotos. Utiliza el encuadre
+capturado; en archivos busca un contorno claro del papel y rectifica el cuadrilátero
+si resulta fiable. Siempre compara también el recorte central como respaldo.
+Prueba −15°, 0° y +15°, balance de blancos basado en los bordes, contraste y color.
+Una segunda pasada refina las diez mejores mediante firmas a 144×252, dHash fino
+y bandas de numeral, arte y título. Las referencias incluyen brillo, contraste y
+desenfoque leves, en ambas orientaciones.
+
+Al confirmar una carta distinta a la primera sugerencia, se guarda solo su firma
+como referencia personal: hasta tres por carta en `totu:v1:scanner-personales`.
+No se conserva la foto ni se envía esa referencia al servidor. El aprendizaje se
+limita a ese navegador y se borra al eliminar sus datos. Confirmar sigue siendo
+necesario incluso con una referencia personal.
+
+El banco reproducible se ejecuta con `npm run benchmark:scanner`; sus resultados
+están en `reports/scanner-benchmark.json`. Son variaciones **sintéticas** de las
+78 imágenes aportadas (frente, ángulo, luz, giro, reflejo y desenfoque), no fotos
+reales de cartas sobre una mesa. No se puede acreditar el objetivo de 90 % top-3
+con fotos reales hasta disponer de un conjunto real etiquetado. El reporte de
+esta entrega detalla los números y errores observados.
+
+Resultados y límites de esta entrega: [VERIFICACION-ESCANER-Y-CREDITOS.md](VERIFICACION-ESCANER-Y-CREDITOS.md).
+
+## Créditos
+
+Abre `/creditos` desde el pie o Aprende. Incluye Chris Smith / Quarter Press y la
+guía oficial, Over the Garden Wall (Cartoon Network), Elvi Tarot, Rider-Waite-Smith
+y Samuel Pech Ek, con los enlaces proporcionados y aviso de app no oficial.
+La firma de autoría permanece en todas las pantallas.
 
 ## PWA y privacidad
 
@@ -200,7 +262,7 @@ No hay cuentas ni base de datos externa. La cámara y las fotos se procesan
 localmente. Historial, preferencias y respuestas IA cacheadas usan el espacio
 `totu:v1:*` de localStorage. Borrar los datos del sitio elimina este diario.
 Solo una consulta IA explícita comparte la pregunta y cartas con el servidor y
-Google. El almacenamiento offline ocupa aproximadamente 6 MB con las imágenes
+Google. El almacenamiento offline ocupa aproximadamente 7 MB con las imágenes
 aportadas; el tamaño cambia si se descargan imágenes de otra resolución.
 
 ## Pruebas y calidad

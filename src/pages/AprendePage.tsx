@@ -40,6 +40,10 @@ export default function AprendePage() {
         </div>
       </div>
       <p className="attribution">
+        <Link to="/creditos" className="text-link">
+          Créditos y atribuciones <ArrowRight size={17} />
+        </Link>
+        <br />
         Tarot of the Unknown · Chris Smith / Quarter Press.
         <br />
         Inspirado en Over the Garden Wall. Proyecto personal sin afiliación.

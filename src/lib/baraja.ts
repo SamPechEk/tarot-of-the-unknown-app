@@ -44,6 +44,10 @@ export type BarajaLibre = { restantes: Carta[]; cartas: CartaLectura[] }
 export function iniciarBarajaLibre(azar = Math.random): BarajaLibre {
   return { restantes: mezclar(azar), cartas: [] }
 }
+export function reanudarBarajaLibre(seleccion: CartaLectura[], azar = Math.random): BarajaLibre {
+  const usadas = new Set(seleccion.map((c) => c.cartaId))
+  return { cartas: [...seleccion], restantes: mezclar(azar).filter((c) => !usadas.has(c.id)) }
+}
 export function sacarCartaLibre(
   estado: BarajaLibre,
   invertidas: boolean,

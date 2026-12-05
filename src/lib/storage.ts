@@ -55,10 +55,11 @@ export function historial(): Lectura[] {
 export function guardarLectura(lectura: Lectura): boolean {
   const actual = historial()
   const previa = actual.find((l) => l.id === lectura.id)
+  const mismaSecuencia = previa && JSON.stringify(previa.cartas) === JSON.stringify(lectura.cartas)
   return guardar(
     'historial',
     [
-      { ...lectura, ia: { ...previa?.ia, ...lectura.ia } },
+      { ...lectura, ia: { ...(mismaSecuencia ? previa?.ia : {}), ...lectura.ia } },
       ...actual.filter((l) => l.id !== lectura.id),
     ].sort((a, b) => b.fechaISO.localeCompare(a.fechaISO)),
   )

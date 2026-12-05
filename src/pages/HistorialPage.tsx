@@ -113,7 +113,10 @@ export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void
         </EmptyState>
       )}
       {abierta && (
-        <Sheet title={tituloLectura(abierta)} onClose={() => setAbierta(null)}>
+        <Sheet
+          title={tituloLectura(lecturas.find((l) => l.id === abierta.id) || abierta)}
+          onClose={() => setAbierta(null)}
+        >
           <p className="muted">{new Date(abierta.fechaISO).toLocaleString('es-MX')}</p>
           {abierta.origen === 'fisico' && (
             <div className="keywords">

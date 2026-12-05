@@ -61,7 +61,7 @@ for (const width of [360, 430])
         `0 de ${n} cartas identificadas`,
       )
       await elegir(page, 1, 0, true)
-      await expect(page.locator('.physical-slot').first()).toBeFocused()
+      await expect(page.locator('.physical-slot').nth(1)).toBeFocused()
       await page.getByRole('button', { name: /^Identificar carta en posición 2:/ }).click()
       await page
         .getByRole('dialog')
@@ -245,7 +245,7 @@ test('la cámara no se solicita hasta activarla y se detiene al cerrar la ranura
   ).toBe(0)
   await page.getByRole('dialog').getByRole('button', { name: 'Activar cámara' }).click()
   await expect(
-    page.getByRole('dialog').getByRole('button', { name: 'Capturar carta' }),
+    page.getByRole('dialog').getByRole('button', { name: 'Capturar foto' }),
   ).toBeVisible()
   await page.getByRole('dialog').getByRole('button', { name: 'Cerrar', exact: true }).click()
   expect(

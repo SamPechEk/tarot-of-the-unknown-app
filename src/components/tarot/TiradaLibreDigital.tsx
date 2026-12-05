@@ -23,6 +23,7 @@ export default function TiradaLibreDigital({
   onCompletar,
   onCancelar,
   onFicha,
+  continuacion,
 }: {
   id: string
   pregunta: string
@@ -31,9 +32,12 @@ export default function TiradaLibreDigital({
   onCompletar: (lectura: Lectura) => void
   onCancelar: () => void
   onFicha: (c: Carta) => void
+  continuacion?: Lectura
 }) {
   const [baraja, setBaraja] = useState(inicial)
-  const [reveladas, setReveladas] = useState<string[]>([])
+  const [reveladas, setReveladas] = useState<string[]>(
+    continuacion?.cartas.map((c) => c.cartaId) || [],
+  )
   const [busy, setBusy] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const finalizando = useRef(false)
@@ -52,9 +56,16 @@ export default function TiradaLibreDigital({
     [id],
   )
   useEffect(() => {
+    if (continuacion) {
+      requestAnimationFrame(() => {
+        enfocar(acciones.current)
+        acciones.current?.scrollIntoView({ block: 'center', behavior: 'instant' })
+      })
+      return
+    }
     const ultima = inicial.cartas.at(-1)
     if (ultima) enfocarCarta(ultima.cartaId)
-  }, [enfocarCarta, inicial])
+  }, [enfocarCarta, inicial, continuacion])
   function sacar() {
     if (busy || maximo) return
     setBusy(true)
@@ -81,12 +92,15 @@ export default function TiradaLibreDigital({
     finalizando.current = true
     onCompletar({
       id,
-      fechaISO: new Date().toISOString(),
+      fechaISO: continuacion?.fechaISO || new Date().toISOString(),
       tipo: 'libre',
       origen: 'digital',
       pregunta,
       cartas: baraja.cartas,
-      ia: {},
+      ia:
+        continuacion && JSON.stringify(continuacion.cartas) === JSON.stringify(baraja.cartas)
+          ? continuacion.ia
+          : {},
     })
   }
   return (
@@ -167,7 +181,11 @@ export default function TiradaLibreDigital({
         La lectura se guarda cuando eliges «Terminar lectura». Las cartas pendientes de revelar se
         descubren al terminar.
       </p>
-      <ConfirmarAbandono accion={abandono.salida} onClose={abandono.cerrarSalida} />
+      <ConfirmarAbandono
+        accion={abandono.salida}
+        onClose={abandono.cerrarSalida}
+        ampliacion={!!continuacion}
+      />
     </section>
   )
 }

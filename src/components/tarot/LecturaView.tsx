@@ -1,22 +1,99 @@
 import { useEffect, useRef, useState } from 'react'
 import { Eye } from 'lucide-react'
 import { cartaPorId, type Carta, type Lectura } from '../../data/types'
-import { guardarLectura } from '../../lib/storage'
+import { guardarLectura, leer } from '../../lib/storage'
 import { avisar, enfocar } from '../../lib/uiContract'
 import { Badge, Button } from '../ui'
 import CartaVisual from './CartaVisual'
 import PanelInterpretacion from './PanelInterpretacion'
-export default function LecturaView({
-  lectura,
-  bocaAbajo = false,
-  guardarAlCompletar = false,
-  onFicha,
-}: {
+import MazoFisico from './MazoFisico'
+import TiradaLibreDigital from './TiradaLibreDigital'
+import { MAX_LIBRE, LIMITE_LIBRE, reanudarBarajaLibre, type BarajaLibre } from '../../lib/baraja'
+type Props = {
   lectura: Lectura
   bocaAbajo?: boolean
   guardarAlCompletar?: boolean
   onFicha: (c: Carta) => void
-}) {
+  onEditingChange?: (editando: boolean) => void
+}
+export default function LecturaView(props: Props) {
+  const [actual, setActual] = useState(props.lectura)
+  const [editor, setEditor] = useState(false)
+  const [revision, setRevision] = useState(0)
+  const [iaOcupada, setIaOcupada] = useState(false)
+  const [baraja, setBaraja] = useState<BarajaLibre | null>(null)
+  const invertidas = leer<boolean>('invertidas', false) === true
+  function editar(valor: boolean) {
+    setEditor(valor)
+    props.onEditingChange?.(valor)
+  }
+  function completar(nueva: Lectura) {
+    setActual(nueva)
+    editar(false)
+    setRevision((r) => r + 1)
+  }
+  if (editor)
+    return actual.origen === 'fisico' ? (
+      <MazoFisico
+        id={actual.id}
+        tipo="libre"
+        pregunta={actual.pregunta}
+        invertidas={invertidas}
+        continuacion={actual}
+        onCancelar={() => editar(false)}
+        onCompletar={completar}
+      />
+    ) : (
+      <TiradaLibreDigital
+        id={actual.id}
+        pregunta={actual.pregunta}
+        invertidas={invertidas}
+        inicial={baraja!}
+        continuacion={actual}
+        onCancelar={() => editar(false)}
+        onCompletar={completar}
+        onFicha={props.onFicha}
+      />
+    )
+  return (
+    <>
+      <LecturaContenido
+        {...props}
+        lectura={actual}
+        key={revision}
+        guardarAlCompletar={revision > 0 || props.guardarAlCompletar}
+        onIaBusy={setIaOcupada}
+        onActualizar={setActual}
+      />
+      {actual.tipo === 'libre' && (
+        <div className="extend-reading">
+          <Button
+            disabled={actual.cartas.length >= MAX_LIBRE || iaOcupada}
+            onClick={() => {
+              setBaraja(reanudarBarajaLibre(actual.cartas))
+              editar(true)
+            }}
+          >
+            Añadir otra carta
+          </Button>
+          {actual.cartas.length >= MAX_LIBRE && (
+            <p className="free-limit" role="status">
+              {LIMITE_LIBRE}
+            </p>
+          )}
+        </div>
+      )}
+    </>
+  )
+}
+function LecturaContenido({
+  lectura,
+  bocaAbajo = false,
+  guardarAlCompletar = false,
+  onFicha,
+  onIaBusy,
+  onActualizar,
+}: Props & { onIaBusy: (busy: boolean) => void; onActualizar: (lectura: Lectura) => void }) {
   const [reveladas, setReveladas] = useState<string[]>(
     bocaAbajo ? [] : lectura.cartas.map((c) => c.cartaId),
   )
@@ -122,7 +199,11 @@ export default function LecturaView({
       )}
       {todas && (
         <div ref={panel} tabIndex={-1}>
-          <PanelInterpretacion lectura={lectura} />
+          <PanelInterpretacion
+            lectura={lectura}
+            onBusyChange={onIaBusy}
+            onActualizar={onActualizar}
+          />
         </div>
       )}
     </div>

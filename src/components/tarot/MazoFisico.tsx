@@ -23,6 +23,7 @@ export default function MazoFisico({
   invertidas,
   onCompletar,
   onCancelar,
+  continuacion,
 }: {
   id: string
   tipo: TipoTirada
@@ -30,15 +31,20 @@ export default function MazoFisico({
   invertidas: boolean
   onCompletar: (lectura: Lectura) => void
   onCancelar: () => void
+  continuacion?: Lectura
 }) {
   const esLibre = tipo === 'libre'
   const [cartas, setCartas] = useState<(CartaLectura | null)[]>(() =>
-    esLibre ? [] : posiciones[tipo].map(() => null),
+    continuacion ? [...continuacion.cartas] : esLibre ? [] : posiciones[tipo].map(() => null),
   )
   const nombres = esLibre ? cartas.map((_, i) => posicionLibre(i)) : posiciones[tipo]
   const nombrePosicion = (i: number) => (esLibre ? posicionLibre(i) : nombres[i])
-  const [activa, setActiva] = useState<number | null>(null)
+  const [activa, setActiva] = useState<number | null>(
+    continuacion && continuacion.cartas.length < MAX_LIBRE ? continuacion.cartas.length : null,
+  )
   const cabecera = useRef<HTMLHeadingElement>(null)
+  const paso = useRef<HTMLParagraphElement>(null)
+  const [camaraEncendida, setCamaraEncendida] = useState(false)
   const finalizando = useRef(false)
   const identificadas = cartas.filter(Boolean).length
   const todas = esLibre ? identificadas >= 1 : identificadas === nombres.length
@@ -70,13 +76,30 @@ export default function MazoFisico({
       orientacion: invertidas ? orientacion : 'derecho',
       posicion: nombrePosicion(indice),
     }
-    setCartas((prev) =>
-      esLibre && indice === prev.length
-        ? [...prev, asignada]
-        : prev.map((c, i) => (i === indice ? asignada : c)),
+    const nuevas =
+      esLibre && indice === cartas.length
+        ? [...cartas, asignada]
+        : cartas.map((c, i) => (i === indice ? asignada : c))
+    const siguiente = esLibre
+      ? nuevas.length < MAX_LIBRE
+        ? nuevas.length
+        : -1
+      : nuevas.findIndex((c) => c === null)
+    setCartas(nuevas)
+    avisar(
+      `${carta.nombre} añadida como ${nombrePosicion(indice)}.`,
+      `asignada-${id}-${indice}-${carta.id}`,
     )
-    setActiva(null)
-    enfocarPosicion(indice)
+    if (camaraEncendida && siguiente !== -1) {
+      setActiva(siguiente)
+      requestAnimationFrame(() => {
+        enfocar(paso.current)
+        paso.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+      })
+    } else {
+      setActiva(null)
+      enfocarPosicion(!esLibre && siguiente !== -1 ? siguiente : indice)
+    }
     return true
   }
   function terminar() {
@@ -84,12 +107,15 @@ export default function MazoFisico({
     finalizando.current = true
     onCompletar({
       id,
-      fechaISO: new Date().toISOString(),
+      fechaISO: continuacion?.fechaISO || new Date().toISOString(),
       tipo,
       origen: 'fisico',
       pregunta,
       cartas: cartas.filter((c): c is CartaLectura => c !== null),
-      ia: {},
+      ia:
+        continuacion && JSON.stringify(continuacion.cartas) === JSON.stringify(cartas)
+          ? continuacion.ia
+          : {},
     })
   }
   return (
@@ -220,12 +246,13 @@ export default function MazoFisico({
       </p>
       {activa !== null && (
         <Sheet title={`Identificar · ${nombrePosicion(activa)}`} onClose={() => setActiva(null)}>
-          <p className="physical-step">
+          <p className="physical-step" ref={paso} tabIndex={-1}>
             {esLibre
               ? `${nombrePosicion(activa)} · Máximo ${MAX_LIBRE} cartas`
               : `Posición ${activa + 1} de ${nombres.length}`}
           </p>
           <IdentificadorCarta
+            onCameraActive={setCamaraEncendida}
             cartasUsadas={cartasUsadas}
             permitirInvertidas={invertidas}
             conPregunta={false}
@@ -234,7 +261,11 @@ export default function MazoFisico({
           />
         </Sheet>
       )}
-      <ConfirmarAbandono accion={abandono.salida} onClose={abandono.cerrarSalida} />
+      <ConfirmarAbandono
+        accion={abandono.salida}
+        onClose={abandono.cerrarSalida}
+        ampliacion={!!continuacion}
+      />
     </section>
   )
 }

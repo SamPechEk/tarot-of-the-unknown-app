@@ -3,7 +3,7 @@ import { Sparkles, ArrowDown, Leaf } from 'lucide-react'
 import { cartaPorId, type Lectura, type Modo } from '../../data/types'
 import { significado, conjunta, ambitos } from '../../lib/interpretacion'
 import { interpretarIA } from '../../lib/iaClient'
-import { guardarLectura } from '../../lib/storage'
+import { guardarLectura, historial } from '../../lib/storage'
 import { Badge, Button, Tabs } from '../ui'
 
 const enfoques = [
@@ -11,7 +11,15 @@ const enfoques = [
   { value: 'sombra', label: 'Sombra' },
   { value: 'consejo', label: 'Consejo' },
 ] as const
-export default function PanelInterpretacion({ lectura }: { lectura: Lectura }) {
+export default function PanelInterpretacion({
+  lectura,
+  onBusyChange,
+  onActualizar,
+}: {
+  lectura: Lectura
+  onBusyChange?: (busy: boolean) => void
+  onActualizar?: (lectura: Lectura) => void
+}) {
   const [modo, setModo] = useState<'clasica' | 'sombra' | 'consejo'>('clasica')
   const [enfoqueIA, setEnfoqueIA] = useState<Modo>('clasica')
   const [respuestas, setRespuestas] = useState(lectura.ia || {})
@@ -21,6 +29,7 @@ export default function PanelInterpretacion({ lectura }: { lectura: Lectura }) {
   async function consultar() {
     if (busy) return
     setBusy(true)
+    onBusyChange?.(true)
     setError('')
     try {
       const respuesta = await interpretarIA({
@@ -35,11 +44,15 @@ export default function PanelInterpretacion({ lectura }: { lectura: Lectura }) {
       })
       const nuevas = { ...respuestas, [enfoqueIA]: respuesta }
       setRespuestas(nuevas)
-      guardarLectura({ ...lectura, ia: nuevas })
+      onActualizar?.({ ...lectura, ia: nuevas })
+      const ultima = historial().find((l) => l.id === lectura.id)
+      if (!ultima || JSON.stringify(ultima.cartas) === JSON.stringify(lectura.cartas))
+        guardarLectura({ ...lectura, ia: nuevas })
     } catch (e) {
       setError((e as Error).message)
     } finally {
       setBusy(false)
+      onBusyChange?.(false)
     }
   }
   return (

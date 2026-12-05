@@ -7,7 +7,7 @@ const cartas = JSON.parse(readFileSync('src/data/cartas.json', 'utf8')).cartas a
   al_derecho: string
   invertida: string
 }[]
-const rutas = ['/', '/tiradas', '/escanear', '/guia', '/historial', '/aprende']
+const rutas = ['/', '/tiradas', '/escanear', '/guia', '/historial', '/aprende', '/creditos']
 
 for (const [width, height] of [
   [360, 800],
@@ -16,7 +16,7 @@ for (const [width, height] of [
   [768, 1024],
   [1280, 900],
 ]) {
-  test(`seis pantallas, dos temas y ergonomía en ${width}×${height}`, async ({ page }, info) => {
+  test(`siete pantallas, dos temas y ergonomía en ${width}×${height}`, async ({ page }, info) => {
     test.setTimeout(150000)
     await page.setViewportSize({ width, height })
     for (const tema of ['dark', 'light']) {
@@ -55,7 +55,7 @@ for (const [width, height] of [
           )
         expect(pequenos).toEqual([])
         await expect(page.locator('.bottom-nav a')).toHaveCount(5)
-        if (ruta !== '/aprende')
+        if (ruta !== '/aprende' && ruta !== '/creditos')
           await expect(page.locator('.bottom-nav a[aria-current="page"]')).toHaveCount(1)
         if ([360, 430].includes(width)) {
           const axe = await new AxeBuilder({ page })

@@ -1,0 +1,1636 @@
+{
+  "tipo": "Variaciones sintéticas de las imágenes originales; no son fotos reales de una mesa",
+  "cartas": 78,
+  "condiciones": [
+    {
+      "condicion": "frente",
+      "total": 156,
+      "top1": 156,
+      "top3": 156,
+      "orientacion": 156,
+      "fallos": []
+    },
+    {
+      "condicion": "angulo",
+      "total": 156,
+      "top1": 150,
+      "top3": 151,
+      "orientacion": 151,
+      "fallos": [
+        {
+          "cartaId": "T18_TheMoon",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T77_KingOfPentacles",
+              "parecido": 56,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 56,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 56,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T39_FourOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 60,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 59,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T43_EightOfCups",
+              "parecido": 59,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T43_EightOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T31_TenOfWands",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 55,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T30_NineOfWands",
+              "parecido": 55,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T50_AceOfSwords",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T65_TwoOfPentacles",
+              "parecido": 58,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 57,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T62_QueenOfSwords",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T47_KnightOfCups",
+              "parecido": 53,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T71_EightOfPentacles",
+              "parecido": 52,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T69_SixOfPentacles",
+              "parecido": 52,
+              "orientacion": "invertida"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "condicion": "poca-luz",
+      "total": 156,
+      "top1": 156,
+      "top3": 156,
+      "orientacion": 156,
+      "fallos": []
+    },
+    {
+      "condicion": "luz-calida",
+      "total": 156,
+      "top1": 156,
+      "top3": 156,
+      "orientacion": 156,
+      "fallos": []
+    },
+    {
+      "condicion": "giro-12",
+      "total": 156,
+      "top1": 133,
+      "top3": 140,
+      "orientacion": 138,
+      "fallos": [
+        {
+          "cartaId": "T10_WheelOfFortune",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T31_TenOfWands",
+              "parecido": 60,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T43_EightOfCups",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T41_SixOfCups",
+              "parecido": 58,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T18_TheMoon",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T77_KingOfPentacles",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 56,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 55,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T28_SevenOfWands",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 59,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T39_FourOfCups",
+              "parecido": 58,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T32_PageOfWands",
+              "parecido": 58,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T28_SevenOfWands",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T13_Death",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T72_NineOfPentacles",
+              "parecido": 57,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T34_QueenOfWands",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 64,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 63,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T30_NineOfWands",
+              "parecido": 62,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T44_NineOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T46_PageOfCups",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T22_AceOfWands",
+              "parecido": 42,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T23_TwoOfWands",
+              "parecido": 42,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T44_NineOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T23_TwoOfWands",
+              "parecido": 43,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T57_EightOfSwords",
+              "parecido": 42,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T36_AceOfCups",
+              "parecido": 42,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T45_TenOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T55_SixOfSwords",
+              "parecido": 43,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T61_KnightOfSwords",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 43,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T45_TenOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T76_QueenOfPentacles",
+              "parecido": 43,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T61_KnightOfSwords",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T25_FourOfWands",
+              "parecido": 43,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T46_PageOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T12_TheHangedMan",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T14_Temperance",
+              "parecido": 57,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T46_PageOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 58,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T31_TenOfWands",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 56,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T55_SixOfSwords",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 56,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 56,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T55_SixOfSwords",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T34_QueenOfWands",
+              "parecido": 56,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T67_FourOfPentacles",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T43_EightOfCups",
+              "parecido": 56,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 55,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T67_FourOfPentacles",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T57_EightOfSwords",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T40_FiveOfCups",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T36_AceOfCups",
+              "parecido": 57,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T71_EightOfPentacles",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 56,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 55,
+              "orientacion": "derecho"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "condicion": "giro-menos-12",
+      "total": 156,
+      "top1": 133,
+      "top3": 136,
+      "orientacion": 135,
+      "fallos": [
+        {
+          "cartaId": "T28_SevenOfWands",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 59,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T34_QueenOfWands",
+              "parecido": 56,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 55,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T28_SevenOfWands",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T13_Death",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 57,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T34_QueenOfWands",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 64,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 62,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 62,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T39_FourOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 60,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 60,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 60,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T43_EightOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T39_FourOfCups",
+              "parecido": 44,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 44,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T55_SixOfSwords",
+              "parecido": 43,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T43_EightOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 55,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 55,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 54,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T44_NineOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T32_PageOfWands",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T60_PageOfSwords",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T22_AceOfWands",
+              "parecido": 42,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T45_TenOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T60_PageOfSwords",
+              "parecido": 44,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T39_FourOfCups",
+              "parecido": 44,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T55_SixOfSwords",
+              "parecido": 43,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T45_TenOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T39_FourOfCups",
+              "parecido": 43,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T24_ThreeOfWands",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T60_PageOfSwords",
+              "parecido": 43,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T46_PageOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T12_TheHangedMan",
+              "parecido": 58,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T30_NineOfWands",
+              "parecido": 57,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T46_PageOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T31_TenOfWands",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T12_TheHangedMan",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T47_KnightOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 59,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 59,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T55_SixOfSwords",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 56,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 56,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T56_SevenOfSwords",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T57_EightOfSwords",
+              "parecido": 44,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T73_TenOfPentacles",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T23_TwoOfWands",
+              "parecido": 43,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T57_EightOfSwords",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T47_KnightOfCups",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 56,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 55,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T61_KnightOfSwords",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T23_TwoOfWands",
+              "parecido": 46,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T60_PageOfSwords",
+              "parecido": 44,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T39_FourOfCups",
+              "parecido": 44,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T67_FourOfPentacles",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T47_KnightOfCups",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 56,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 55,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T67_FourOfPentacles",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T43_EightOfCups",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T60_PageOfSwords",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T36_AceOfCups",
+              "parecido": 56,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T71_EightOfPentacles",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T39_FourOfCups",
+              "parecido": 46,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T57_EightOfSwords",
+              "parecido": 42,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T71_EightOfPentacles",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T23_TwoOfWands",
+              "parecido": 44,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T24_ThreeOfWands",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T39_FourOfCups",
+              "parecido": 42,
+              "orientacion": "invertida"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "condicion": "reflejo",
+      "total": 156,
+      "top1": 115,
+      "top3": 123,
+      "orientacion": 123,
+      "fallos": [
+        {
+          "cartaId": "T00_TheFool",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T47_KnightOfCups",
+              "parecido": 60,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T71_EightOfPentacles",
+              "parecido": 58,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T57_EightOfSwords",
+              "parecido": 56,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T10_WheelOfFortune",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T30_NineOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T36_AceOfCups",
+              "parecido": 57,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T14_Temperance",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T51_TwoOfSwords",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T67_FourOfPentacles",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T41_SixOfCups",
+              "parecido": 57,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T19_TheSun",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 56,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T19_TheSun",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T73_TenOfPentacles",
+              "parecido": 45,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T61_KnightOfSwords",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T17_TheStar",
+              "parecido": 43,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T25_FourOfWands",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T55_SixOfSwords",
+              "parecido": 45,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T24_ThreeOfWands",
+              "parecido": 44,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T73_TenOfPentacles",
+              "parecido": 44,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T25_FourOfWands",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 62,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T32_PageOfWands",
+              "parecido": 61,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T39_FourOfCups",
+              "parecido": 60,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T28_SevenOfWands",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T74_PageOfPentacles",
+              "parecido": 56,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 56,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 54,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T28_SevenOfWands",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T41_SixOfCups",
+              "parecido": 56,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T43_EightOfCups",
+              "parecido": 55,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T30_NineOfWands",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T10_WheelOfFortune",
+              "parecido": 47,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 46,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 45,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T31_TenOfWands",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T43_EightOfCups",
+              "parecido": 45,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T02_TheHighPriestess",
+              "parecido": 45,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T05_TheHierophant",
+              "parecido": 44,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T33_KnightOfWands",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T30_NineOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T34_QueenOfWands",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 60,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 59,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T30_NineOfWands",
+              "parecido": 59,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T35_KingOfWands",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T73_TenOfPentacles",
+              "parecido": 47,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T10_WheelOfFortune",
+              "parecido": 46,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T42_SevenOfCups",
+              "parecido": 45,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T39_FourOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 60,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 60,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 59,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T39_FourOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 59,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 59,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T43_EightOfCups",
+              "parecido": 59,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T41_SixOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T28_SevenOfWands",
+              "parecido": 61,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 60,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 60,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T44_NineOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T12_TheHangedMan",
+              "parecido": 44,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T40_FiveOfCups",
+              "parecido": 43,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T57_EightOfSwords",
+              "parecido": 42,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T45_TenOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T72_NineOfPentacles",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T41_SixOfCups",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T61_KnightOfSwords",
+              "parecido": 56,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T45_TenOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T57_EightOfSwords",
+              "parecido": 42,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T55_SixOfSwords",
+              "parecido": 42,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T61_KnightOfSwords",
+              "parecido": 42,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T46_PageOfCups",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T67_FourOfPentacles",
+              "parecido": 60,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T01_TheMagician",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 56,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T46_PageOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 59,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T31_TenOfWands",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T12_TheHangedMan",
+              "parecido": 57,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T47_KnightOfCups",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 58,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T55_SixOfSwords",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 56,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 55,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T43_EightOfCups",
+              "parecido": 55,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T55_SixOfSwords",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T27_SixOfWands",
+              "parecido": 60,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T34_QueenOfWands",
+              "parecido": 59,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T33_KnightOfWands",
+              "parecido": 58,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T61_KnightOfSwords",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T71_EightOfPentacles",
+              "parecido": 45,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T55_SixOfSwords",
+              "parecido": 44,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T57_EightOfSwords",
+              "parecido": 43,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T61_KnightOfSwords",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 56,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T26_FiveOfWands",
+              "parecido": 56,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T67_FourOfPentacles",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T36_AceOfCups",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 56,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T29_EightOfWands",
+              "parecido": 56,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T71_EightOfPentacles",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T56_SevenOfSwords",
+              "parecido": 58,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T57_EightOfSwords",
+              "parecido": 57,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T25_FourOfWands",
+              "parecido": 53,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T74_PageOfPentacles",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T00_TheFool",
+              "parecido": 61,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 58,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T39_FourOfCups",
+              "parecido": 58,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T74_PageOfPentacles",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T46_PageOfCups",
+              "parecido": 64,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T64_AceOfPentacles",
+              "parecido": 60,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T36_AceOfCups",
+              "parecido": 60,
+              "orientacion": "invertida"
+            }
+          ]
+        },
+        {
+          "cartaId": "T75_KnightOfPentacles",
+          "invertida": false,
+          "candidatas": [
+            {
+              "cartaId": "T11_Justice",
+              "parecido": 58,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T40_FiveOfCups",
+              "parecido": 57,
+              "orientacion": "derecho"
+            },
+            {
+              "cartaId": "T71_EightOfPentacles",
+              "parecido": 57,
+              "orientacion": "derecho"
+            }
+          ]
+        },
+        {
+          "cartaId": "T77_KingOfPentacles",
+          "invertida": true,
+          "candidatas": [
+            {
+              "cartaId": "T40_FiveOfCups",
+              "parecido": 45,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T73_TenOfPentacles",
+              "parecido": 43,
+              "orientacion": "invertida"
+            },
+            {
+              "cartaId": "T12_TheHangedMan",
+              "parecido": 43,
+              "orientacion": "derecho"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "condicion": "desenfoque",
+      "total": 156,
+      "top1": 156,
+      "top3": 156,
+      "orientacion": 156,
+      "fallos": []
+    }
+  ],
+  "total": {
+    "casos": 1248,
+    "top1": 1155,
+    "top3": 1174,
+    "orientacion": 1171
+  },
+  "top1Porcentaje": 92.54807692307692,
+  "top3Porcentaje": 94.07051282051282
+}

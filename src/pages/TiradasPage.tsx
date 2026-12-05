@@ -44,10 +44,11 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
   } | null>(null)
   const [invertidas, setInvertidas] = useState(() => leer<boolean>('invertidas', false) === true)
   const [busy, setBusy] = useState(false)
+  const [ampliando, setAmpliando] = useState(false)
   const [lectura, setLectura] = useState<Lectura | null>(null)
   const resultado = useRef<HTMLHeadingElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const bloqueado = busy || fisica !== null || libreDigital !== null
+  const bloqueado = busy || fisica !== null || libreDigital !== null || ampliando
   useEffect(() => () => clearTimeout(timer.current), [])
   function tirar() {
     if (busy) return
@@ -169,13 +170,17 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
                 </small>
               </span>
             </label>
-            <Button onClick={tirar} busy={busy} disabled={fisica !== null || libreDigital !== null}>
+            <Button
+              onClick={tirar}
+              busy={busy}
+              disabled={fisica !== null || libreDigital !== null || ampliando}
+            >
               <Shuffle size={18} />
               {modo === 'fisico'
                 ? 'Preparar mi tirada'
                 : busy
                   ? 'Barajando…'
-                  : libreDigital
+                  : libreDigital || ampliando
                     ? 'Lectura en curso'
                     : tipo === 'libre'
                       ? 'Sacar una carta'
@@ -233,6 +238,7 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
             lectura={lectura}
             bocaAbajo={lectura.origen !== 'fisico' && lectura.tipo !== 'libre'}
             guardarAlCompletar
+            onEditingChange={setAmpliando}
             onFicha={onFicha}
           />
         </section>

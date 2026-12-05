@@ -122,7 +122,38 @@ La regresión reproduce el iframe en 360/430 px y comprueba los clics en la barr
 6. **Harden:** pruebas de red ausente, permisos denegados, caché, errores del
    proveedor, almacenamiento corrupto, foco y auditorías automatizadas.
 
-## Autoevaluación
+## Escaneo continuo, ampliación y atribuciones
+
+La captura automática muestra un progreso de estabilidad de un segundo, con el
+botón manual disponible y una preferencia persistente. El marco se transforma a
+coordenadas del video antes de capturar; sus esquinas y el destello son capas de
+interfaz y nunca se dibujan en la foto. La vibración es opcional. Una foto oscura
+o sin detalle ofrece repetir o analizar de todos modos; siempre se revisa antes
+de analizar. Las candidatas reciben foco y desplazamiento suave, respetando
+movimiento reducido. La incertidumbre y los empates se expresan en lenguaje claro.
+
+El video permanece montado durante foto previa, candidatas y confirmación. En
+una tirada con cámara activa, el mismo diálogo avanza a la siguiente posición y
+anuncia la carta asignada. Cerrar, completar, apagar o salir detiene las pistas.
+La selección manual conserva su cierre por posición y guía el foco a la próxima
+ranura. El botón de captura automática sigue accesible también en la vista previa.
+
+El Worker conserva el recorte como respaldo y prueba contorno, perspectiva,
+giros, luz y detalle por bandas. Las referencias personales son firmas locales,
+limitadas a tres por carta; nunca se guardan fotos. Los porcentajes expresan
+parecido visual, sin presentarse como probabilidades de acierto.
+
+Una lectura libre interpretada puede abrir de nuevo los editores compartidos.
+Solo reinterpretar actualiza la entrada, con su ID y fecha originales. La IA
+anterior se retira si cambia la secuencia. Cancelar conserva la versión guardada.
+Créditos dispone de una ruta propia, enlaces desde Aprende y el pie, y mantiene
+la firma de autoría. Sus enlaces externos usan únicamente las URLs proporcionadas.
+
+La autoevaluación interna se mantiene en 94/100. Las nuevas verificaciones incluyen
+captura con stream controlado, siete rutas en ambos temas y un banco sintético;
+no reemplazan validación con cámaras y fotos reales de dispositivos móviles.
+
+## Autoevaluación histórica
 
 Evaluación interna de diseño; no constituye certificación externa de accesibilidad.
 Cada criterio vale 20 puntos. La primera puntuación corresponde a la primera
