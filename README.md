@@ -54,7 +54,7 @@ no viaja al navegador y no se guarda en localStorage. `VITE_API_BASE_URL` es una
 URL pública de servicio y nunca debe contener claves.
 
 Orden predeterminado de respaldo:
-`gemini-2.5-flash → gemini-2.0-flash → gemini-2.5-flash-lite`. Cada intento tiene
+`gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-3.6-flash`. En Express cada intento tiene
 un límite de 20 segundos. Errores de cuota, red, timeout o disponibilidad pasan
 al siguiente modelo. Una credencial rechazada detiene los intentos. Si todos
 fallan, la lectura de la guía permanece visible.
@@ -158,13 +158,13 @@ público. Abre **https://totuapp.netlify.app**, sin puerto.
    funciones: `netlify/functions`. El archivo de configuración ya define estos valores.
 2. En **Environment variables**, configura los valores siguientes para producción:
 
-   | Variable            | Valor en Netlify                                                                     |
-   | ------------------- | ------------------------------------------------------------------------------------ |
-   | `GEMINI_API_KEY`    | Tu clave, con alcance **Functions**; nunca uses prefijo `VITE_`                      |
-   | `GEMINI_MODELS`     | `gemini-2.5-flash,gemini-2.0-flash,gemini-2.5-flash-lite`, con alcance **Functions** |
-   | `CORS_ORIGIN`       | Opcional: `https://totuapp.netlify.app`, sin `:3000` y sin ruta                      |
-   | `PORT`              | Eliminar; Netlify Functions no lo utiliza                                            |
-   | `VITE_API_BASE_URL` | Eliminar o dejar vacío para usar `/api` en el mismo sitio                            |
+   | Variable            | Valor en Netlify                                                                          |
+   | ------------------- | ----------------------------------------------------------------------------------------- |
+   | `GEMINI_API_KEY`    | Tu clave, con alcance **Functions**; nunca uses prefijo `VITE_`                           |
+   | `GEMINI_MODELS`     | `gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash`, con alcance **Functions** |
+   | `CORS_ORIGIN`       | Opcional: `https://totuapp.netlify.app`, sin `:3000` y sin ruta                           |
+   | `PORT`              | Eliminar; Netlify Functions no lo utiliza                                                 |
+   | `VITE_API_BASE_URL` | Eliminar o dejar vacío para usar `/api` en el mismo sitio                                 |
 
 3. Ejecuta un nuevo deploy después de cambiar variables. No pegues la clave en
    el chat, en archivos versionados ni en una variable que empiece por `VITE_`.
@@ -185,6 +185,14 @@ incluye un diagnóstico seguro: `codigo` (por ejemplo, `cuota` o `credenciales`)
 `statusProveedor` y, solo para motivos conocidos, `motivoProveedor`. Nunca incluye
 la clave ni mensajes sin filtrar de Google. La interfaz explica el motivo y
 conserva la interpretación offline.
+
+Si ya habías configurado modelos de la familia 2.x, actualiza también la variable
+en Netlify y vuelve a desplegar: el valor de la cuenta prevalece sobre el valor
+predeterminado del código. La consulta con la configuración anterior falló con
+404 desde Google. Los sustitutos se seleccionaron
+del [catálogo vigente de Google](https://aistudio.google.com/docs/models), que
+[limita el acceso a 2.5 y documenta los retiros](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models).
+No se envía `temperature`, porque los modelos nuevos han retirado ese parámetro.
 
 Referencia oficial: [configuración de Functions](https://docs.netlify.com/build/functions/configuration/)
 y [variables en Functions](https://docs.netlify.com/build/functions/environment-variables/).

@@ -1,7 +1,7 @@
 import type { PeticionIA, RespuestaIA, Carta } from '../src/data/types.ts'
 import { claveIA } from '../src/lib/claveIA.ts'
 
-export const MODELOS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite']
+export const MODELOS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash']
 type CodigoIA =
   | 'sin_configurar'
   | 'credenciales'
@@ -132,7 +132,7 @@ export function crearGemini({
                   ],
                 },
               ],
-              generationConfig: { maxOutputTokens: 1800, temperature: 0.5 },
+              generationConfig: { maxOutputTokens: 1800 },
             }),
           },
         )

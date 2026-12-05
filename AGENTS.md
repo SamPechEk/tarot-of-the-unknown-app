@@ -26,8 +26,9 @@ Convenciones del repo para Codex y para quien trabaje en él.
   Nunca en el celular, ni en localStorage ni en el bundle del cliente.
   El `.env` va en `.gitignore` y nunca se sube al repo.
 - Interpretación por IA con modelos de respaldo en orden (si uno se queda sin
-  cuota, probar con el siguiente): gemini-2.5-flash → gemini-2.0-flash →
-  gemini-2.5-flash-lite. Si todos fallan o no hay conexión, usar la
+  cuota, probar con el siguiente): gemini-3.5-flash-lite → gemini-3.1-flash-lite →
+  gemini-3.6-flash. Se actualizaron tras comprobar los modelos retirados en Google.
+  Si todos fallan o no hay conexión, usar la
   interpretación offline con un mensaje amable, sin romper la pantalla.
 - Las 78 imágenes aportadas por el usuario en el ZIP se versionan en
   `public/cartas/` para que el repositorio incluya todos los recursos de la web.

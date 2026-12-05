@@ -82,7 +82,7 @@ it('el POST válido responde con fallback y la caché evita la siguiente llamada
   expect(uno.status).toBe(200)
   expect(await uno.json()).toEqual({
     texto: 'Respuesta simulada.',
-    modelo: 'gemini-2.0-flash',
+    modelo: 'gemini-3.1-flash-lite',
     cached: false,
   })
   const dos = await api(request(), 'ip-prueba')

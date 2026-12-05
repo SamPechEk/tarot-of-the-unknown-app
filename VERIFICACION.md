@@ -32,6 +32,13 @@ real devolvió un 503 del proveedor; se añadieron códigos de diagnóstico segu
 para distinguir cuota, credenciales, modelos y red. La presencia de una clave en
 health no certifica que Google la acepte o que su proyecto tenga cuota.
 
+El diagnóstico en producción identificó `modelo_no_disponible` con estado 404
+de Google. Se actualizaron los modelos predeterminados a
+`gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-3.6-flash`, contrastados con
+el catálogo y la guía de retiros del proveedor, y se retiró el parámetro
+`temperature` por compatibilidad. La variable existente `GEMINI_MODELS` de Netlify
+debe actualizarse también, ya que tiene prioridad sobre el valor predeterminado.
+
 La configuración del usuario debe usar `CORS_ORIGIN=https://totuapp.netlify.app`,
 sin `:3000`. `PORT` no se utiliza en Netlify, y `VITE_API_BASE_URL` puede permanecer
 sin definir. La clave y los modelos deben estar disponibles en el alcance
