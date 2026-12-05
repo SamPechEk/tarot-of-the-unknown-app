@@ -52,6 +52,9 @@ describe('Lectura conversada y cuatro enfoques', () => {
       ])
         expect(instruccion).toContain(regla)
       const contexto = JSON.parse(body.contents[0].parts[0].text)
+      expect(body.generationConfig).toMatchObject({ temperature: 0.3, maxOutputTokens: 1800 })
+      for (const c of contexto.cartas) expect(instruccion).toContain(c.significado)
+      expect(instruccion).toContain('no tus conocimientos previos de tarot')
       expect(contexto.pregunta).toBe(base.pregunta)
       expect(contexto.enfoque).toBe(value)
       expect(

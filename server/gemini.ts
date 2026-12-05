@@ -114,7 +114,7 @@ export function crearGemini({
               systemInstruction: {
                 parts: [
                   {
-                    text: instruccionesLectura(p),
+                    text: instruccionesLectura(p, contexto),
                   },
                 ],
               },
@@ -133,7 +133,7 @@ export function crearGemini({
                   ],
                 },
               ],
-              generationConfig: { maxOutputTokens: 1800 },
+              generationConfig: { maxOutputTokens: 1800, temperature: 0.3 },
             }),
           },
         )

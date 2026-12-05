@@ -130,6 +130,11 @@ Usa solo significados y palabras clave del JSON, sin copiar una lista genérica,
 inventar definiciones, dar órdenes ni afirmar predicciones categóricas. En una
 tirada libre conserva la secuencia de Carta 1 hasta la última.
 
+Los significados de las orientaciones elegidas también se incluyen como fuentes
+verificadas en la instrucción del servidor. Se pide conservar los nombres de las
+cartas, no atribuir hechos personales y expresar el futuro como una posibilidad.
+Consejo solicita dos acciones pequeñas y observables, planteadas como opciones.
+
 La respuesta sigue marcada **Generada por IA**. La caché distingue enfoque,
 pregunta, tirada, orden y orientación, y ahora incluye la versión de la instrucción
 para que las consultas nuevas no recuperen textos del estilo anterior. Se conservan

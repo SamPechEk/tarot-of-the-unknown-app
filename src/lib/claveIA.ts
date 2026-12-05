@@ -1,5 +1,5 @@
 import type { PeticionIA } from '../data/types'
-export const VERSION_LECTURA_IA = 3
+export const VERSION_LECTURA_IA = 4
 export function claveIA(p: PeticionIA): string {
   const normalizar = (s: string) =>
     s.normalize('NFC').toLocaleLowerCase('es').trim().replace(/\s+/g, ' ')
