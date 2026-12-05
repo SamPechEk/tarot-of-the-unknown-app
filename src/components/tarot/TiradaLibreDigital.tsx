@@ -101,7 +101,8 @@ export default function TiradaLibreDigital({
       <p className="free-hint">{PISTA_LIBRE}</p>
       {pregunta && <p className="reading-question">«{pregunta}»</p>}
       <p className="free-count" role="status">
-        {baraja.cartas.length} de {MAX_LIBRE} cartas sacadas
+        {baraja.cartas.length} {baraja.cartas.length === 1 ? 'carta sacada' : 'cartas sacadas'} ·
+        Máximo {MAX_LIBRE}
       </p>
       <div className="spread-grid spread-libre free-sequence">
         {baraja.cartas.map((c) => {

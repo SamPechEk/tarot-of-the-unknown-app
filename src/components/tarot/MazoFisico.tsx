@@ -43,6 +43,11 @@ export default function MazoFisico({
   const identificadas = cartas.filter(Boolean).length
   const todas = esLibre ? identificadas >= 1 : identificadas === nombres.length
   const maximo = esLibre && cartas.length >= MAX_LIBRE
+  const cartasUsadas: Record<string, string> = {}
+  cartas.forEach((c, i) => {
+    if (c && i !== activa)
+      cartasUsadas[c.cartaId] = `Esa carta ya está en la posición ${i + 1}: ${nombres[i]}.`
+  })
   const abandono = useAbandonoBorrador(identificadas > 0, onCancelar)
   useEffect(() => enfocar(cabecera.current), [])
   function enfocarPosicion(i: number) {
@@ -105,8 +110,8 @@ export default function MazoFisico({
       <div className="physical-progress" role="status">
         <span>
           {esLibre
-            ? `${identificadas} cartas en tu secuencia · Máximo ${MAX_LIBRE}`
-            : `${identificadas} de ${nombres.length} cartas identificadas`}
+            ? `${identificadas} ${identificadas === 1 ? 'carta' : 'cartas'} en tu secuencia · Máximo ${MAX_LIBRE}`
+            : `${identificadas} de ${nombres.length} ${nombres.length === 1 ? 'carta identificada' : 'cartas identificadas'}`}
         </span>
         <progress
           max={esLibre ? MAX_LIBRE : nombres.length}
@@ -221,6 +226,7 @@ export default function MazoFisico({
               : `Posición ${activa + 1} de ${nombres.length}`}
           </p>
           <IdentificadorCarta
+            cartasUsadas={cartasUsadas}
             permitirInvertidas={invertidas}
             conPregunta={false}
             textoConfirmar="Asignar a esta posición"

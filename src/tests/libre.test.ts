@@ -92,7 +92,7 @@ describe('API e historial de la secuencia libre', () => {
       posicion: posicionLibre(i),
     }))
     const lectura = conjunta(seleccion)
-    expect(lectura.resumen).toBe('1 Arcanos Mayores y 2 Arcanos Menores. 1 cartas invertidas.')
+    expect(lectura.resumen).toBe('1 Arcano Mayor y 2 Arcanos Menores. 1 carta invertida.')
     expect(lectura.elementos).toEqual({ 'Arcanos Mayores': 1, fuego: 1, agua: 1 })
     expect(lectura.recorrido).toEqual(
       seleccion.map((c) => ({

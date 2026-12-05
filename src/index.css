@@ -2876,6 +2876,40 @@ blockquote p {
   margin: 0 0 6px;
   font-size: 0.6rem;
 }
+.gallery-card[aria-disabled='true'],
+.candidates-grid button[aria-disabled='true'] {
+  cursor: not-allowed;
+  border-color: var(--border);
+  background: var(--subtle);
+}
+.gallery-card[aria-disabled='true'] img,
+.candidates-grid button[aria-disabled='true'] img {
+  opacity: 0.5;
+  filter: grayscale(0.7);
+}
+.gallery-card[aria-disabled='true'] .card-open {
+  display: none;
+}
+.gallery-card .used-card-note,
+.candidates-grid .used-card-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+.used-card-note > span {
+  color: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+.used-card-note .badge {
+  color: var(--accent);
+  font-size: 0.65rem;
+}
 /* Netlify añade esta insignia al publicar; conserva libre la barra de navegación. */
 #nl-badge-frame {
   bottom: calc(84px + env(safe-area-inset-bottom)) !important;

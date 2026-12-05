@@ -15,6 +15,7 @@ export default function IdentificadorCarta({
   textoConfirmar = 'Confirmar e interpretar',
   resultado,
   onReiniciar,
+  cartasUsadas,
 }: {
   onConfirmar: (carta: Carta, orientacion: Orientacion, pregunta: string) => boolean | void
   permitirInvertidas?: boolean
@@ -22,6 +23,7 @@ export default function IdentificadorCarta({
   textoConfirmar?: string
   resultado?: ReactNode
   onReiniciar?: () => void
+  cartasUsadas?: Readonly<Record<string, string>>
 }) {
   const [modo, setModo] = useState<'foto' | 'manual'>('foto')
   const [busy, setBusy] = useState(false)
@@ -184,7 +186,11 @@ export default function IdentificadorCarta({
             <div ref={resultRef} tabIndex={-1}>
               {candidatas.length > 0 && (
                 <>
-                  <CandidatasScanner candidatas={candidatas} onSelect={seleccionar} />
+                  <CandidatasScanner
+                    candidatas={candidatas}
+                    onSelect={seleccionar}
+                    cartasUsadas={cartasUsadas}
+                  />
                   <Button variant="ghost" onClick={() => setModo('manual')}>
                     Ninguna coincide · Elegir manualmente
                   </Button>
@@ -193,7 +199,7 @@ export default function IdentificadorCarta({
             </div>
           </>
         ) : (
-          <GaleriaCartas onSelect={seleccionar} compact />
+          <GaleriaCartas onSelect={seleccionar} compact cartasUsadas={cartasUsadas} />
         ))}
       {elegida && !resultado && (
         <section className="scanner-confirm" ref={resultRef} tabIndex={-1}>

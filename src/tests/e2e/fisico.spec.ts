@@ -32,6 +32,9 @@ async function elegir(
   await expect(dialog.locator('.scanner-notice')).toContainText('Confirma siempre tu carta')
   await dialog.getByRole('button', { name: 'Selección manual', exact: true }).click()
   await dialog.getByRole('searchbox').fill(cartas[carta].nombre)
+  await expect(
+    dialog.getByRole('button', { name: `Ver ${cartas[carta].nombre}`, exact: true }),
+  ).toBeEnabled()
   await dialog.getByRole('button', { name: `Ver ${cartas[carta].nombre}`, exact: true }).click()
   if (invertida) await dialog.getByRole('button', { name: 'Invertida', exact: true }).click()
   await dialog.getByRole('button', { name: 'Asignar a esta posición', exact: true }).click()
@@ -59,15 +62,26 @@ for (const width of [360, 430])
       )
       await elegir(page, 1, 0, true)
       await expect(page.locator('.physical-slot').first()).toBeFocused()
-      await elegir(page, 2, 0)
+      await page.getByRole('button', { name: /^Identificar carta en posición 2:/ }).click()
+      await page
+        .getByRole('dialog')
+        .getByRole('button', { name: 'Selección manual', exact: true })
+        .click()
+      await page.getByRole('dialog').getByRole('searchbox').fill(cartas[0].nombre)
+      const usada = page
+        .getByRole('dialog')
+        .getByRole('button', { name: `Ver ${cartas[0].nombre}`, exact: true })
+      await expect(usada).toBeDisabled()
+      await expect(usada).toContainText('Ya en la tirada')
+      // Un toque real permite explicar el bloqueo sin seleccionar la carta.
+      await usada.scrollIntoViewIfNeeded()
+      const caja = (await usada.boundingBox())!
+      await page.mouse.click(caja.x + caja.width / 2, caja.y + caja.height / 2)
       await expect(page.locator('.toast')).toHaveCount(1)
       await expect(page.locator('.toast')).toContainText('Esa carta ya está en la posición 1')
       await expect(page.getByRole('dialog', { name: /^Identificar/ })).toBeVisible()
       expect(await historial(page)).toHaveLength(0)
-      await page
-        .getByRole('dialog')
-        .getByRole('button', { name: 'Elegir otra carta', exact: true })
-        .click()
+      await expect(page.getByRole('dialog').locator('.scanner-confirm')).toHaveCount(0)
       await page.getByRole('dialog').getByRole('searchbox').fill(cartas[1].nombre)
       await page
         .getByRole('dialog')
@@ -142,6 +156,7 @@ test('una carta física con invertidas desactivadas, foto real y cierre sin acti
   page,
 }) => {
   await preparar(page, 'Carta del día', false)
+  await expect(page.locator('.physical-progress')).toContainText('0 de 1 carta identificada')
   await page.getByRole('button', { name: 'Escanear carta', exact: false }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Subir foto de una carta').setInputFiles('public/cartas/T00_TheFool.jpg')
@@ -150,6 +165,7 @@ test('una carta física con invertidas desactivadas, foto real y cierre sin acti
   await expect(dialog.getByRole('button', { name: 'Invertida', exact: true })).toHaveCount(0)
   await expect(dialog.locator('.orientation-fixed')).toContainText('Al derecho')
   await dialog.getByRole('button', { name: 'Asignar a esta posición' }).click()
+  await expect(page.locator('.physical-progress')).toContainText('1 de 1 carta identificada')
   expect(await historial(page)).toHaveLength(0)
   await page.getByRole('button', { name: 'Ver interpretación', exact: true }).click()
   expect((await historial(page))[0]).toMatchObject({

@@ -115,7 +115,8 @@ export default function LecturaView({
             <Eye size={18} /> Revelar todas
           </Button>
           <p className="muted">
-            {reveladas.length} de {lectura.cartas.length} cartas descubiertas
+            {reveladas.length} de {lectura.cartas.length}{' '}
+            {lectura.cartas.length === 1 ? 'carta descubierta' : 'cartas descubiertas'}
           </p>
         </div>
       )}

@@ -92,8 +92,12 @@ for (const width of [360, 430]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 })
-    await preparar(page)
+    await page.addInitScript(() => {
+      Math.random = () => 0.1
+    })
+    await preparar(page, false, true)
     await expect(page.locator('.free-sequence .spread-card')).toHaveCount(1)
+    await expect(page.locator('.free-count')).toHaveText('1 carta sacada · Máximo 10')
     await expect(page.locator('.free-sequence .spread-position')).toBeFocused()
     await expect(page.getByRole('button', { name: 'Revelar carta', exact: true })).toHaveCount(1)
     await page.getByRole('button', { name: 'Revelar carta', exact: true }).click()
@@ -109,8 +113,11 @@ for (const width of [360, 430]) {
     ).toBeFocused()
     await page.getByRole('button', { name: 'Terminar lectura', exact: true }).click()
     await expect(page.locator('.interpretation')).toBeVisible()
+    await expect(page.locator('.joint-reading')).toContainText(/1 Arcano (Mayor|Menor)/)
+    await expect(page.locator('.joint-reading')).not.toContainText('1 Arcanos')
+    await expect(page.locator('.joint-reading')).toContainText('1 carta invertida.')
     await expect(page.locator('.interpretation').locator('..')).toBeFocused()
-    expect((await historial(page))[0].cartas[0].orientacion).toBe('derecho')
+    expect((await historial(page))[0].cartas[0].orientacion).toBe('invertida')
     await reabrir(page, 1)
   })
   test(`libre digital: cinco cartas, deshacer a cuatro y terminar sin guardado parcial en ${width}px`, async ({
@@ -183,21 +190,37 @@ for (const width of [360, 430]) {
     if (width === 430)
       await page.addInitScript(() => localStorage.setItem('totu:v1:tema', '"light"'))
     await preparar(page, true, true)
+    await expect(page.locator('.physical-progress')).toContainText(
+      '0 cartas en tu secuencia · Máximo 10',
+    )
     await expect(page.locator('.physical-slot')).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Ver interpretación', exact: true })).toHaveCount(
       0,
     )
     await anadir(page, 0, true)
+    await expect(page.locator('.physical-progress')).toContainText(
+      '1 carta en tu secuencia · Máximo 10',
+    )
     await expect(page.locator('.physical-slot').last()).toBeFocused()
-    await anadir(page, 0)
+    await page.getByRole('button', { name: 'Añadir carta', exact: true }).click()
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Selección manual', exact: true })
+      .click()
+    await page.getByRole('dialog').getByRole('searchbox').fill(cartas[0].nombre)
+    const usada = page
+      .getByRole('dialog')
+      .getByRole('button', { name: `Ver ${cartas[0].nombre}`, exact: true })
+    await expect(usada).toBeDisabled()
+    await expect(usada).toContainText('Ya en la tirada')
+    await usada.scrollIntoViewIfNeeded()
+    const caja = (await usada.boundingBox())!
+    await page.mouse.click(caja.x + caja.width / 2, caja.y + caja.height / 2)
     await expect(page.locator('.toast')).toHaveCount(1)
     await expect(page.locator('.toast')).toContainText('Esa carta ya está en la posición 1')
     await expect(page.getByRole('dialog', { name: 'Identificar · Carta 2' })).toBeVisible()
     await expect(page.locator('.physical-slot')).toHaveCount(1)
-    await page
-      .getByRole('dialog')
-      .getByRole('button', { name: 'Elegir otra carta', exact: true })
-      .click()
+    await expect(page.getByRole('dialog').locator('.scanner-confirm')).toHaveCount(0)
     await page.getByRole('dialog').getByRole('searchbox').fill(cartas[1].nombre)
     await page
       .getByRole('dialog')
@@ -214,6 +237,9 @@ for (const width of [360, 430]) {
     await expect(page.locator('.physical-slot')).toHaveCount(2)
     await anadir(page, 2)
     expect(await historial(page)).toEqual([])
+    await expect(page.locator('.physical-progress')).toContainText(
+      '3 cartas en tu secuencia · Máximo 10',
+    )
     await expect(page.locator('.physical-slot h3')).toHaveText(['Carta 1', 'Carta 2', 'Carta 3'])
     await sinDesbordar(page)
     expect(
@@ -231,6 +257,7 @@ for (const width of [360, 430]) {
       contentType: 'image/png',
     })
     await page.getByRole('button', { name: 'Ver interpretación', exact: true }).click()
+    await expect(page.locator('.joint-reading')).toContainText('1 carta invertida.')
     expect((await historial(page))[0].cartas[0]).toMatchObject({
       cartaId: cartas[3].id,
       orientacion: 'invertida',
@@ -282,6 +309,7 @@ test('libre digital: confirma abandono y navegación, deshacer a cero impide ter
   await page.getByRole('button', { name: 'Deshacer última carta', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Terminar lectura', exact: true })).toBeDisabled()
   await expect(page.locator('.free-sequence .spread-card')).toHaveCount(0)
+  await expect(page.locator('.free-count')).toHaveText('0 cartas sacadas · Máximo 10')
   await sacar(page, 1)
   await page.getByRole('button', { name: 'Abandonar tirada', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Descartar tirada' }).click()

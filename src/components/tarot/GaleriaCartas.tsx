@@ -3,12 +3,15 @@ import { Search, ArrowUpRight } from 'lucide-react'
 import { imagenCarta, type Carta } from '../../data/types'
 import { buscarCartas, categorias } from '../../lib/busqueda'
 import { Button, EmptyState } from '../ui'
+import BotonSeleccionCarta from './BotonSeleccionCarta'
 export default function GaleriaCartas({
   onSelect,
   compact = false,
+  cartasUsadas,
 }: {
   onSelect: (c: Carta) => void
   compact?: boolean
+  cartasUsadas?: Readonly<Record<string, string>>
 }) {
   const [busqueda, setBusqueda] = useState('')
   const [categoria, setCategoria] = useState('todas')
@@ -44,12 +47,13 @@ export default function GaleriaCartas({
       {resultado.length ? (
         <div className="cards-grid">
           {resultado.map((c) => (
-            <button
-              type="button"
+            <BotonSeleccionCarta
               className="gallery-card"
               key={c.id}
-              onClick={() => onSelect(c)}
-              aria-label={`Ver ${c.nombre}`}
+              cartaId={c.id}
+              usada={cartasUsadas?.[c.id]}
+              onSelect={() => onSelect(c)}
+              label={`Ver ${c.nombre}`}
             >
               <span className="gallery-image">
                 <img
@@ -67,7 +71,7 @@ export default function GaleriaCartas({
               </span>
               <strong>{c.nombre}</strong>
               {c.personaje && <span className="gallery-character">{c.personaje}</span>}
-            </button>
+            </BotonSeleccionCarta>
           ))}
         </div>
       ) : (

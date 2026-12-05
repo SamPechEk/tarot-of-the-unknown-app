@@ -1,11 +1,14 @@
 import { cartaPorId, imagenCarta, type Carta } from '../../data/types'
 import type { Candidata } from '../../lib/scannerAlgorithm'
+import BotonSeleccionCarta from '../tarot/BotonSeleccionCarta'
 export default function CandidatasScanner({
   candidatas,
   onSelect,
+  cartasUsadas,
 }: {
   candidatas: Candidata[]
   onSelect: (c: Carta, orientacion: 'derecho' | 'invertida') => void
+  cartasUsadas?: Readonly<Record<string, string>>
 }) {
   return (
     <section className="scanner-candidates">
@@ -16,7 +19,12 @@ export default function CandidatasScanner({
         {candidatas.map((c) => {
           const carta = cartaPorId(c.cartaId)
           return (
-            <button type="button" key={c.cartaId} onClick={() => onSelect(carta, c.orientacion)}>
+            <BotonSeleccionCarta
+              key={c.cartaId}
+              cartaId={c.cartaId}
+              usada={cartasUsadas?.[c.cartaId]}
+              onSelect={() => onSelect(carta, c.orientacion)}
+            >
               <img
                 src={imagenCarta(carta)}
                 alt={`${carta.nombre} (al derecho)`}
@@ -25,7 +33,7 @@ export default function CandidatasScanner({
               />
               <strong>{carta.nombre}</strong>
               <span>{c.parecido} % de parecido</span>
-            </button>
+            </BotonSeleccionCarta>
           )
         })}
       </div>

@@ -10,9 +10,11 @@ export function conjunta(seleccion: CartaLectura[]) {
     return acc
   }, {})
   const mayores = elementos['Arcanos Mayores'] || 0
+  const menores = seleccion.length - mayores
+  const invertidas = seleccion.filter((c) => c.orientacion === 'invertida').length
   return {
     elementos,
-    resumen: `${mayores} Arcanos Mayores y ${seleccion.length - mayores} Arcanos Menores. ${seleccion.filter((c) => c.orientacion === 'invertida').length} cartas invertidas.`,
+    resumen: `${mayores} ${mayores === 1 ? 'Arcano Mayor' : 'Arcanos Mayores'} y ${menores} ${menores === 1 ? 'Arcano Menor' : 'Arcanos Menores'}. ${invertidas} ${invertidas === 1 ? 'carta invertida' : 'cartas invertidas'}.`,
     recorrido: seleccion.map((c) => ({
       posicion: c.posicion,
       palabras: cartaPorId(c.cartaId).palabras_clave.join(' · '),

@@ -75,6 +75,13 @@ asignaciones. Historial usa una insignia discreta para el origen físico y conse
 las entradas antiguas como digitales. Las pruebas cubren reemplazo, eliminación,
 duplicados, cancelación de salida, foco, guardado único, reapertura y uso offline.
 
+Las cartas asignadas a otras posiciones se marcan antes de elegirlas, tanto en
+la galería manual como en las candidatas. `BotonSeleccionCarta` comparte la
+insignia, la descripción de la posición y `aria-disabled`: sigue siendo explorable
+con foco y explica el bloqueo al tocarlo o pulsar Enter, sin seleccionar la carta.
+La imagen se atenúa y el texto conserva su contraste. La posición que se está
+reescaneando se excluye del bloqueo; la validación al confirmar sigue como respaldo.
+
 ### Tirada libre
 
 La cuarta opción ofrece una secuencia abierta de hasta diez cartas en ambos

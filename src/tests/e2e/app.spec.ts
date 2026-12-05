@@ -157,6 +157,7 @@ test('tiradas 1/3/10 sin repeticiones, guardado único y reapertura/eliminación
     await page.locator('.spread-types button').filter({ hasText: nombre }).click()
     await page.getByRole('button', { name: /Barajar y comenzar|Volver a barajar/ }).click()
     await expect(page.locator('.spread-card')).toHaveCount(n)
+    if (n === 1) await expect(page.locator('.reveal-all')).toContainText('0 de 1 carta descubierta')
     await expect(page.locator('.interpretation')).toHaveCount(0)
     await page.getByRole('button', { name: 'Revelar todas' }).click()
     await expect(page.locator('.interpretation')).toBeVisible()
