@@ -153,6 +153,20 @@ La autoevaluación interna se mantiene en 94/100. Las nuevas verificaciones incl
 captura con stream controlado, siete rutas en ambos temas y un banco sintético;
 no reemplazan validación con cámaras y fotos reales de dispositivos móviles.
 
+## Cuatro enfoques y pregunta visible
+
+Clásica, Sombra, Consejo y Lectura libre comparten opciones y descripciones en
+`src/data/types.ts`. La misma descripción aparece bajo las pestañas offline y
+bajo el selector de IA, asociada al control mediante `aria-describedby` y con
+actualización discreta por `aria-live`. En móvil, las cuatro pestañas usan dos
+columnas con objetivos de 44 px. Cada descripción puede envolver líneas.
+
+El panel vuelve a mostrar la pregunta al comenzar la interpretación; sin pregunta
+se identifica como lectura abierta. Lectura libre offline conserva las palabras
+clave y el significado literal de cada orientación, con una pregunta reflexiva.
+La voz conversada y la estructura de la IA se definen únicamente en el servidor.
+Una versión nueva de caché evita recuperar el estilo anterior en consultas nuevas.
+
 ## Autoevaluación histórica
 
 Evaluación interna de diseño; no constituye certificación externa de accesibilidad.

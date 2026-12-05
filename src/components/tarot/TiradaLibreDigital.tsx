@@ -40,6 +40,7 @@ export default function TiradaLibreDigital({
   )
   const [busy, setBusy] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const cartaPendienteDeFoco = useRef<string | null>(null)
   const finalizando = useRef(false)
   const acciones = useRef<HTMLDivElement>(null)
   const abandono = useAbandonoBorrador(baraja.cartas.length > 0, onCancelar)
@@ -55,6 +56,13 @@ export default function TiradaLibreDigital({
     },
     [id],
   )
+  useEffect(() => {
+    // La nueva carta debe estar montada antes de buscar su título.
+    const cartaId = cartaPendienteDeFoco.current
+    if (!cartaId) return
+    cartaPendienteDeFoco.current = null
+    enfocarCarta(cartaId)
+  }, [baraja.cartas, enfocarCarta])
   useEffect(() => {
     if (continuacion) {
       requestAnimationFrame(() => {
@@ -72,10 +80,9 @@ export default function TiradaLibreDigital({
     timer.current = setTimeout(
       () => {
         const siguiente = sacarCartaLibre(baraja, invertidas)
+        cartaPendienteDeFoco.current = siguiente.cartas.at(-1)?.cartaId || null
         setBaraja(siguiente)
         setBusy(false)
-        const ultima = siguiente.cartas.at(-1)
-        if (ultima) enfocarCarta(ultima.cartaId)
       },
       matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500,
     )

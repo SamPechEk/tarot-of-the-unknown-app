@@ -1,16 +1,17 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Sparkles, ArrowDown, Leaf } from 'lucide-react'
-import { cartaPorId, type Lectura, type Modo } from '../../data/types'
+import {
+  cartaPorId,
+  descripcionesModo,
+  enfoquesInterpretacion,
+  type Lectura,
+  type Modo,
+} from '../../data/types'
 import { significado, conjunta, ambitos } from '../../lib/interpretacion'
 import { interpretarIA } from '../../lib/iaClient'
 import { guardarLectura, historial } from '../../lib/storage'
 import { Badge, Button, Tabs } from '../ui'
 
-const enfoques = [
-  { value: 'clasica', label: 'Clásica' },
-  { value: 'sombra', label: 'Sombra' },
-  { value: 'consejo', label: 'Consejo' },
-] as const
 export default function PanelInterpretacion({
   lectura,
   onBusyChange,
@@ -20,7 +21,9 @@ export default function PanelInterpretacion({
   onBusyChange?: (busy: boolean) => void
   onActualizar?: (lectura: Lectura) => void
 }) {
-  const [modo, setModo] = useState<'clasica' | 'sombra' | 'consejo'>('clasica')
+  const [modo, setModo] = useState<Modo>('clasica')
+  const descripcionOfflineId = useId(),
+    descripcionIaId = useId()
   const [enfoqueIA, setEnfoqueIA] = useState<Modo>('clasica')
   const [respuestas, setRespuestas] = useState(lectura.ia || {})
   const [busy, setBusy] = useState(false)
@@ -66,8 +69,32 @@ export default function PanelInterpretacion({
       <h2>
         Un momento para <em>reflexionar.</em>
       </h2>
+      <p className="interpretation-question">
+        {lectura.pregunta.trim() ? (
+          <>
+            <strong>Tu pregunta:</strong> {lectura.pregunta}
+          </>
+        ) : (
+          'Lectura abierta'
+        )}
+      </p>
       <p className="muted reading-origin">Textos de la guía · Disponible sin conexión</p>
-      <Tabs label="Enfoque de interpretación" value={modo} options={enfoques} onChange={setModo} />
+      <div className="interpretation-modes">
+        <Tabs
+          label="Enfoque de interpretación"
+          value={modo}
+          options={enfoquesInterpretacion}
+          onChange={setModo}
+          descriptionId={descripcionOfflineId}
+        />
+        <p
+          className="mode-description offline-mode-description"
+          id={descripcionOfflineId}
+          aria-live="polite"
+        >
+          {descripcionesModo[modo]}
+        </p>
+      </div>
       <div className="meaning-list">
         {lectura.cartas.map((c, i) => {
           const carta = cartaPorId(c.cartaId)
@@ -88,6 +115,12 @@ export default function PanelInterpretacion({
                   ))}
                 </div>
                 {modo === 'clasica' && <p>{significado(c)}</p>}
+                {modo === 'libre' && (
+                  <>
+                    <p>{significado(c)}</p>
+                    <p className="reflection">¿Qué te dice esta carta a ti, en «{c.posicion}»?</p>
+                  </>
+                )}
                 {modo === 'sombra' && (
                   <>
                     <h4>Observa el contraste</h4>
@@ -170,13 +203,18 @@ export default function PanelInterpretacion({
             value={enfoqueIA}
             onChange={(e) => setEnfoqueIA(e.target.value as Modo)}
             disabled={busy}
+            aria-describedby={descripcionIaId}
           >
-            <option value="clasica">Clásica</option>
-            <option value="sombra">Sombra</option>
-            <option value="consejo">Consejo</option>
-            <option value="libre">Lectura libre</option>
+            {enfoquesInterpretacion.map((e) => (
+              <option key={e.value} value={e.value}>
+                {e.label}
+              </option>
+            ))}
           </select>
         </label>
+        <p className="mode-description ai-mode-description" id={descripcionIaId} aria-live="polite">
+          {descripcionesModo[enfoqueIA]}
+        </p>
         <Button variant="secondary" busy={busy} onClick={consultar}>
           <Sparkles size={17} />
           {busy ? 'Consultando IA…' : 'Interpretar con IA'}

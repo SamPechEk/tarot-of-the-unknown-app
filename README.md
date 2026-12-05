@@ -100,10 +100,46 @@ dirección de conexión cada 10 minutos para contener consumo accidental.
   acceso en la cabecera junto al tema. **Créditos**, desde Aprende y el pie de todas
   las pantallas, reconoce el mazo, sus fuentes, la tradición y la autoría.
 
-Los modos offline Clásica, Sombra y Consejo reutilizan los textos literales del
+Los modos offline Clásica, Sombra, Consejo y Lectura libre reutilizan los textos literales del
 JSON. Las preguntas reflexivas se construyen a partir de esas palabras clave,
 la posición y el ámbito del palo. La lectura conjunta cuenta elementos,
 Mayores/Menores e invertidas y muestra el recorrido de palabras clave.
+
+## Enfoques e interpretación por IA
+
+El panel ofrece **Clásica**, **Sombra**, **Consejo** y **Lectura libre** tanto en
+las pestañas offline como en el selector de IA. Bajo cada control aparece una
+descripción del enfoque elegido; ambos leen el mismo registro de descripciones.
+
+- **Clásica:** la lectura tradicional, cada carta en su posición y el conjunto.
+- **Sombra:** una invitación cuidadosa a mirar lo evitado o incómodo, sin juicio.
+- **Consejo:** posibilidades prácticas y pequeñas para hoy o esta semana.
+- **Lectura libre:** deja que las cartas y la pregunta guíen lo que más resuene,
+  sin forzar una lente. Offline muestra palabras clave, significado por orientación
+  y una pregunta abierta por carta. Está disponible en todos los tipos de tirada.
+
+Cuando existe una pregunta, el panel muestra **Tu pregunta: …**, también al
+reabrir desde Historial. Sin pregunta muestra **Lectura abierta**. La IA recibe
+la pregunta como eje: la retoma al abrir, conecta las cartas con ella y la responde
+al cerrar. Sin pregunta concreta lee el momento sin inventar una consulta.
+
+La instrucción del servidor pide una voz cálida en segunda persona, párrafos
+cortos y un relato conectado de hasta 450 palabras. Define los cuatro enfoques,
+pide una o dos conexiones entre cartas cuando hay varias y un cierre reflexivo.
+Usa solo significados y palabras clave del JSON, sin copiar una lista genérica,
+inventar definiciones, dar órdenes ni afirmar predicciones categóricas. En una
+tirada libre conserva la secuencia de Carta 1 hasta la última.
+
+La respuesta sigue marcada **Generada por IA**. La caché distingue enfoque,
+pregunta, tirada, orden y orientación, y ahora incluye la versión de la instrucción
+para que las consultas nuevas no recuperen textos del estilo anterior. Se conservan
+las lecturas y respuestas del Historial, los modelos de respaldo y el guardado local.
+
+Para probar: `npm install && npm run dev`, abre `/tiradas`, escribe una pregunta,
+revela tres cartas y cambia las pestañas. Elige un enfoque bajo **Interpretación
+por IA** y pulsa **Interpretar con IA**. Sin clave local siguen disponibles los
+cuatro enfoques offline. En móvil usa `https://totuapp.netlify.app/tiradas`.
+El detalle de validaciones está en [VERIFICACION-ENFOQUES-IA.md](VERIFICACION-ENFOQUES-IA.md).
 
 ## Lectura con mazo físico
 
@@ -180,7 +216,7 @@ versión guardada anteriormente.
 
 La interpretación conjunta sigue la secuencia como una historia: palabras clave
 de la primera a la última, elementos, Mayores/Menores e invertidas. Los modos
-Clásica, Sombra y Consejo conservan los textos del JSON. La IA opcional recibe
+Clásica, Sombra, Consejo y Lectura libre conservan los textos del JSON. La IA opcional recibe
 ese mismo orden y una indicación de leer una historia sin posiciones fijas.
 En **Aprende** encontrarás cuándo usarla y cuándo cerrar la lectura.
 

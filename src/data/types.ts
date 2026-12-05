@@ -1,10 +1,22 @@
-import datos from './cartas.json'
+import datos from './cartas.json' with { type: 'json' }
 
 export type Carta = (typeof datos.cartas)[number]
 export const cartas: Carta[] = datos.cartas
 export type Orientacion = 'derecho' | 'invertida'
 export type TipoTirada = 'dia' | 'tres_cartas' | 'cruz_celta' | 'escaneo' | 'libre'
 export type Modo = 'clasica' | 'sombra' | 'consejo' | 'libre'
+export const enfoquesInterpretacion: readonly { value: Modo; label: string }[] = [
+  { value: 'clasica', label: 'Clásica' },
+  { value: 'sombra', label: 'Sombra' },
+  { value: 'consejo', label: 'Consejo' },
+  { value: 'libre', label: 'Lectura libre' },
+]
+export const descripcionesModo: Record<Modo, string> = {
+  clasica: 'La lectura tradicional: qué dice cada carta en su posición y qué dicen juntas.',
+  sombra: 'Lo que las cartas muestran de lo que evitas o no quieres mirar.',
+  consejo: 'Qué hacer con lo que salió: pasos concretos y pequeños.',
+  libre: 'Sin un enfoque fijo: deja que las cartas y tu pregunta guíen la lectura.',
+}
 export type CartaLectura = { cartaId: string; orientacion: Orientacion; posicion: string }
 export type RespuestaIA = { texto: string; modelo: string; cached?: boolean }
 export type Lectura = {

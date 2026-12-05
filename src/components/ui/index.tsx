@@ -42,15 +42,17 @@ export function Tabs<T extends string>({
   options,
   onChange,
   disabled = false,
+  descriptionId,
 }: {
   label: string
   value: T
   options: readonly { value: T; label: string }[]
   onChange: (v: T) => void
   disabled?: boolean
+  descriptionId?: string
 }) {
   return (
-    <div className="tabs" role="group" aria-label={label}>
+    <div className="tabs" role="group" aria-label={label} aria-describedby={descriptionId}>
       {options.map((o) => (
         <button
           type="button"
