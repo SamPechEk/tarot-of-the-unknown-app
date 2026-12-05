@@ -29,8 +29,9 @@ Convenciones del repo para Codex y para quien trabaje en él.
   cuota, probar con el siguiente): gemini-2.5-flash → gemini-2.0-flash →
   gemini-2.5-flash-lite. Si todos fallan o no hay conexión, usar la
   interpretación offline con un mensaje amable, sin romper la pantalla.
-- Las imágenes de las cartas no se suben al repo (`public/cartas/*.jpg` en
-  `.gitignore`); se descargan con `npm run download-images`.
+- Las 78 imágenes aportadas por el usuario en el ZIP se versionan en
+  `public/cartas/` para que el repositorio incluya todos los recursos de la web.
+  `npm run download-images` queda como utilidad opcional para recuperar faltantes.
 - Firma de autoría: pie discreto en todas las pantallas, «Hecho por
   Samuel Pech Ek» con enlace a https://github.com/SamPechEk (abre en pestaña
   nueva).
@@ -38,5 +39,5 @@ Convenciones del repo para Codex y para quien trabaje en él.
 ## Estructura
 
 - `src/data/` datos · `src/components/` componentes · `src/pages/` pantallas
-- `public/cartas/` imágenes (descargadas, no versionadas)
+- `public/cartas/` imágenes originales aportadas por el usuario y versionadas
 - `server/` proxy mínimo para la API de Gemini (Express o función serverless)

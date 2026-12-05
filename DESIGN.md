@@ -1,0 +1,94 @@
+# Diseño e interacción
+
+## Dirección visual
+
+Un refugio editorial en el bosque: fondo verde nocturno, papel crema y acentos de
+linterna. Las ilustraciones originales del ZIP son las protagonistas. La portada
+combina una columna de lectura con la carta diaria; en móvil la carta ocupa el
+centro antes de su interpretación. La guía funciona como una colección visual.
+
+No se proporcionó una imagen del reverso original. El reverso de la aplicación es
+un diseño ornamental propio con hojas y un brote, sin atribuirlo al artista del mazo.
+Los iconos instalables se generan a partir del arte de El Sol.
+
+## Tokens
+
+| Token            | Oscuro    | Claro     | Uso                                  |
+| ---------------- | --------- | --------- | ------------------------------------ |
+| Fondo            | `#101f19` | `#f7f1e3` | Lienzo                               |
+| Fondo alterno    | `#162b23` | `#eee7d6` | Navegación y campos                  |
+| Superficie       | `#1b3329` | `#e9e3d3` | Paneles                              |
+| Texto            | `#f7f1e3` | `#1e3a2f` | Lectura                              |
+| Texto secundario | `#b6c2b4` | `#4e604f` | Ayudas                               |
+| Acento textual   | `#e6b96f` | `#77501c` | Énfasis y foco                       |
+| Acento de botón  | `#d99a3d` | `#d99a3d` | Acción principal con tinta `#16251c` |
+| Peligro          | `#ffc0ae` | `#853528` | Eliminación                          |
+
+Cormorant Garamond 400/500/600 e itálica para títulos; Inter 400/500/600 para
+lectura y controles. Archivos locales de Fontsource, sin peticiones a Google Fonts.
+Títulos fluidos entre 2.5 y 5.1 rem; cuerpo de lectura 0.85–0.9375 rem; campos de
+entrada de 1 rem. La escala mantiene las ayudas subordinadas a los textos del mazo.
+Espaciado base de 4 px: 8, 12, 16, 20, 24, 32, 40 y 64 px; bordes de 1 px,
+radios de 3–12 px. Ancho máximo de lectura de 800 px y de página de 1200 px.
+
+## Componentes y contrato
+
+- `Button`: variantes cerradas `primary`, `secondary`, `ghost`, `danger`.
+  Acciones asíncronas con `disabled`, `aria-busy`, spinner y texto de progreso.
+- `Badge`, `Tabs`, `Sheet`, `EmptyState` y `ToastHost`: lenguaje visual común.
+  Los selectores segmentados usan grupos de botones con `aria-pressed`.
+- `Sheet`: `dialog` modal nativo con nombre accesible, aislamiento del fondo,
+  cierre mediante Escape y restauración del foco al control que lo abrió.
+- `CartaVisual`: volteo 3D y rotación de 180° en superficies separadas; el frente
+  oculto no expone el nombre de la carta al lector de pantalla antes de revelarla.
+- Una notificación por evento: `avisar` centralizado, deduplicación por ID y
+  región `aria-live`. Los errores de foto e IA se muestran en su panel, sin toast
+  adicional. Nunca se usan diálogos JavaScript nativos.
+- Foco dirigido al revelar el resultado, con señal visual ámbar y sin desplazar
+  automáticamente toda la página cuando cambia una orientación.
+- Controles de al menos 44×44 px; navegación inferior y cabecera respetan las
+  áreas seguras. Hover únicamente en dispositivos con hover. Animaciones de
+  `transform`/`opacity`, desactivadas con `prefers-reduced-motion`.
+- Las fotos se procesan en un Worker local. La cámara solo se solicita mediante
+  una acción explícita y sus pistas se detienen al salir, capturar o apagarla.
+
+## Flujo Impeccable aplicado
+
+1. **Critique:** revisión del scaffold y primera pasada de la app completa;
+   jerarquía editorial, seis rutas, estados y accesos sin menús ocultos.
+2. **Simplify:** galería reutilizada en Guía y selección manual; una sola ficha,
+   motor offline y vista de lectura para tiradas, escáner e historial.
+3. **Layout:** cinco accesos inferiores, rejillas adaptables y diagrama de Cruz
+   Celta con lista secuencial. Ornamentos recortados dentro de su propio escenario.
+4. **Typeset:** tipografía local, títulos con contraste de estilos, lectura
+   separada de metadatos y campos de 16 px para móvil.
+5. **Polish:** reverso botánico, bordes finos, halo cálido, imágenes sin saltos,
+   temas coherentes y firma de autoría en todas las rutas.
+6. **Harden:** pruebas de red ausente, permisos denegados, caché, errores del
+   proveedor, almacenamiento corrupto, foco y auditorías automatizadas.
+
+## Autoevaluación
+
+Evaluación interna de diseño; no constituye certificación externa de accesibilidad.
+Cada criterio vale 20 puntos. La primera puntuación corresponde a la primera
+pasada funcional, antes de corregir los hallazgos de navegador.
+
+| Criterio                    |    Inicial |      Final |
+| --------------------------- | ---------: | ---------: |
+| Jerarquía visual            |         18 |         19 |
+| Consistencia de componentes |         18 |         19 |
+| Contrato de interacción     |         17 |         19 |
+| Ergonomía móvil             |         14 |         19 |
+| Accesibilidad WCAG AA       |         16 |         18 |
+| **Total**                   | **83/100** | **94/100** |
+
+Hallazgos corregidos: desbordamiento de órbitas decorativas en 360/390/768 px,
+opacidad del contador seleccionado que reducía el contraste en tema claro,
+nombre del frente accesible antes de revelar, bloqueo de scroll entre modales
+anidados, validación de caché y fechas corruptas, y duplicados del manifiesto de
+precache. Las pruebas verifican seis rutas en cinco tamaños, ambos temas,
+objetivos táctiles y reglas AA de axe en 360 y 430 px.
+
+Los puntos restantes reflejan límites de validación: no se ha probado en hardware
+iOS/Android real ni con una persona usuaria de tecnología asistiva. El escáner es
+heurístico y requiere confirmar siempre la carta.

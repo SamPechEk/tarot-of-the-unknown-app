@@ -23,6 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
-# Tarot of the Unknown: la key nunca se sube; las imágenes se descargan en local
+# Tarot of the Unknown: los secretos del servidor nunca se suben
 .env
-public/cartas/*.jpg
+.env.*
+!.env.example
+playwright-report/
+test-results/
+*.tsbuildinfo

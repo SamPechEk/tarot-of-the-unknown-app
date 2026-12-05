@@ -1,5 +1,6 @@
 // Descarga las 78 imágenes de las cartas desde el CDN público de Elvi Tarot
-// a public/cartas/. Las imágenes no se suben al repo (ver .gitignore).
+// a public/cartas/. Utilidad opcional para recuperar archivos faltantes;
+// las 78 imágenes aportadas por el usuario ya se incluyen en el repositorio.
 import { readFileSync, mkdirSync, existsSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'

@@ -1,0 +1,31 @@
+import datos from './cartas.json'
+
+export type Carta = (typeof datos.cartas)[number]
+export const cartas: Carta[] = datos.cartas
+export type Orientacion = 'derecho' | 'invertida'
+export type TipoTirada = 'dia' | 'tres_cartas' | 'cruz_celta' | 'escaneo'
+export type Modo = 'clasica' | 'sombra' | 'consejo' | 'libre'
+export type CartaLectura = { cartaId: string; orientacion: Orientacion; posicion: string }
+export type RespuestaIA = { texto: string; modelo: string; cached?: boolean }
+export type Lectura = {
+  id: string
+  fechaISO: string
+  tipo: TipoTirada
+  pregunta: string
+  cartas: CartaLectura[]
+  ia: Partial<Record<Modo, RespuestaIA>>
+}
+export type PeticionIA = {
+  tipoTirada: TipoTirada
+  modo: Modo
+  pregunta?: string
+  cartas: { nombre: string; orientacion: Orientacion; posicion: string }[]
+}
+export const cartaPorId = (id: string) => cartas.find((c) => c.id === id)!
+export const imagenCarta = (carta: Carta) => `/cartas/${carta.id}.jpg`
+export const nombresTirada: Record<TipoTirada, string> = {
+  dia: 'Carta del día',
+  tres_cartas: 'Pasado · Presente · Futuro',
+  cruz_celta: 'Cruz Celta',
+  escaneo: 'Carta escaneada',
+}

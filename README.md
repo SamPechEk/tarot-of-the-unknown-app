@@ -1,90 +1,201 @@
-# Tarot of the Unknown — App
+# Tarot of the Unknown
 
-App web del mazo **Tarot of the Unknown**, creado por el artista Chris Smith
-(Quarter Press) e inspirado en la miniserie animada *Over the Garden Wall*
-(Wirt y Greg perdidos en el bosque de lo Desconocido).
+PWA personal en español del mazo de Chris Smith / Quarter Press, inspirado en
+_Over the Garden Wall_. Guía de 78 cartas, carta diaria, tiradas, identificación
+local por foto, interpretación offline, Gemini opcional y diario de lecturas.
 
-La app reúne en un solo lugar:
+## Instalación
 
-- **Guía en español** de las 78 cartas, con imagen, palabras clave y significado
-  al derecho y al revés.
-- **Tiradas**: carta del día, Pasado · Presente · Futuro y Cruz Celta.
-- **Escáner de cartas**: identifica con la cámara (o foto) la carta que te salió.
-- **Interpretación por IA** con la API de Gemini (opcional, con modelos de respaldo).
-- **Historial** de lecturas y sección **Aprende**.
-
-## Estado
-
-Scaffold listo para conectar a Codex. La app completa se construye con Codex
-a partir del **prompt maestro** generado por Gemini (la petición para generarlo
-está en `peticion-gemini-tarot-app.md`, fuera de este repo).
-
-## Stack
-
-- React + TypeScript + Vite + Tailwind CSS v4
-- PWA: instalable en el celular y usable sin conexión (guía y lecturas offline)
-- Sin cuentas y sin backend propio, salvo un proxy mínimo para la API de Gemini
-- Lecturas guardadas en localStorage
-
-## Puesta en marcha
+Requisitos: Node.js 24 o superior y npm. Para las pruebas de navegador, Chromium
+o Chrome instalado; define `CHROMIUM_PATH` si su ejecutable no está en
+`/usr/bin/chromium`.
 
 ```bash
 npm install
-npm run download-images   # descarga las 78 imágenes de las cartas a public/cartas/
-npm run dev               # desarrollo
-npm run build             # build de producción
+npm run preparar-datos
+cp .env.example .env
+npm run dev
 ```
 
-## Imágenes de las cartas
+El scaffold original se conserva. Las 78 imágenes del ZIP proporcionado por el
+usuario se incluyen y versionan en `public/cartas/`; un clon ya contiene todos
+los recursos del mazo y no requiere descargarlos. El JSON del ZIP coincide con
+el del repositorio. `npm run download-images` queda como utilidad opcional para
+recuperar imágenes faltantes desde el CDN público de Elvi Tarot. También puedes
+restaurarlas copiando los JPG de `cartas-web/` del ZIP a `public/cartas/`.
 
-Las imágenes **no se suben al repo** (ver `.gitignore`). Se descargan con
-`npm run download-images` desde el CDN público de Elvi Tarot, que publica las
-fotos de las cartas de este mazo. Sin ellas, la app muestra los nombres y
-textos pero no las imágenes.
-
-## Variables de entorno
-
-Copia `.env.example` como `.env` y pon tu key:
+En entornos Node 24 que necesitan usar un proxy HTTP del sistema:
 
 ```bash
-cp .env.example .env
+NODE_USE_ENV_PROXY=1 npm run download-images
 ```
 
-- `GEMINI_API_KEY`: key de la API de Gemini (Google AI Studio).
-- La key **solo vive en el `.env` del servidor/proxy**. Nunca se guarda en el
-  celular, ni en localStorage ni en el bundle del cliente. El `.env` va en
-  `.gitignore` y nunca se sube al repo.
+`npm run dev` inicia Vite en el puerto **3000** y Express en el **3001**.
+Vite reenvía `/api` al proxy. En el equipo donde corren los procesos puedes
+abrir `http://localhost:3000`. Para acceder a un entorno Cloud desde otro equipo,
+usa su conexión de vista previa o túnel autorizado.
 
-## Datos
+## Gemini y variables de entorno
 
-`src/data/cartas.json` es la **única fuente de verdad**: las 78 cartas con
-número, nombre, personaje, palo, elemento, palabras clave, significado al
-derecho y significado invertida. Los significados vienen de la guía pública de
-Elvi Tarot, traducidos al español. **Prohibido inventar significados,
-personajes o cartas.**
+La aplicación funciona sin clave. Para habilitar IA, configura únicamente en el
+servidor el archivo `.env` copiado desde `.env.example`:
 
-La guía oficial del creador (*Completely Traversing the Unknown*, Quarter Press,
-2024) NO es parte del proyecto: es de pago y no se incluye.
+| Variable            | Uso                                                                   |
+| ------------------- | --------------------------------------------------------------------- |
+| `GEMINI_API_KEY`    | Clave de Google AI Studio; solo servidor                              |
+| `PORT`              | Puerto Express; 3001 por defecto; el proveedor puede establecerlo     |
+| `CORS_ORIGIN`       | Orígenes del frontend separados por coma, cuando se despliega aparte  |
+| `GEMINI_MODELS`     | Modelos separados por coma, en orden de respaldo                      |
+| `VITE_API_BASE_URL` | Opcional: URL pública del proxy cuando frontend y API están separados |
 
-## Estructura
+**Nunca subas `.env` al repositorio.** `.env` y `.env.*` están ignorados salvo
+`.env.example`. La clave no tiene prefijo `VITE_`, no se solicita en la interfaz,
+no viaja al navegador y no se guarda en localStorage. `VITE_API_BASE_URL` es una
+URL pública de servicio y nunca debe contener claves.
 
-```text
-src/
-  data/cartas.json     # las 78 cartas (única fuente de verdad)
-  App.tsx              # pantalla inicial del scaffold
-  main.tsx             # entrada
-  index.css            # Tailwind + tokens del tema (bosque, ámbar, crema)
-public/cartas/         # imágenes de las cartas (se descargan, no se suben)
-scripts/download-images.mjs
-server/                # (lo crea Codex) proxy mínimo para la API de Gemini
+Orden predeterminado de respaldo:
+`gemini-2.5-flash → gemini-2.0-flash → gemini-2.5-flash-lite`. Cada intento tiene
+un límite de 20 segundos. Errores de cuota, red, timeout o disponibilidad pasan
+al siguiente modelo. Una credencial rechazada detiene los intentos. Si todos
+fallan, la lectura de la guía permanece visible.
+
+La IA se consulta solo al pulsar el botón correspondiente. Se envían pregunta,
+tipo, enfoque, nombres, orientaciones y posiciones. El servidor recupera los
+significados originales; el cliente no puede suministrar significados alternos.
+La respuesta aparece identificada como generada por IA. Existe caché de 24 horas
+en cliente y servidor; el servidor mantiene hasta 200 entradas con expulsión LRU
+y agrupa consultas simultáneas idénticas. El endpoint limita 20 solicitudes por
+dirección de conexión cada 10 minutos para contener consumo accidental.
+
+### API
+
+- `GET /api/health`: `{ "status": "ok", "aiConfigured": false }`; nunca expone claves.
+- `POST /api/interpretar`: JSON de hasta 16 KB con `tipoTirada`, `modo`,
+  `pregunta` opcional de hasta 300 caracteres y `cartas` con `nombre`,
+  `orientacion` y `posicion`. Valida cartas reales, cantidad, ausencia de
+  duplicados, posiciones exactas, orientaciones y campos permitidos.
+- Respuesta correcta: `texto`, `modelo`, `cached`. Errores controlados en español:
+  400 por entrada inválida, 429 por límite y 503 por IA no disponible.
+
+## Uso
+
+- **Inicio:** carta determinística por fecha local, siempre al derecho. Se
+  revela una vez al día y cambia al cruzar la medianoche, incluso sin recargar.
+- **Tiradas:** 1, 3 o 10 cartas. Fisher–Yates sin repeticiones, invertidas
+  opcionales con probabilidad de 30 %, revelado individual o completo. La Cruz
+  Celta incluye mapa de posiciones y lista de cartas. El guardado ocurre una
+  sola vez al revelar toda la tirada.
+- **Escanear:** cámara trasera bajo permiso explícito o archivo de hasta 20 MB.
+  dHash 64 bits e histograma RGB de 64 bins en un Worker comparan las firmas de
+  las 78 cartas al derecho e invertidas. Se muestran tres candidatas; siempre
+  debes confirmar carta y orientación antes de interpretar. También hay
+  selección manual con la misma búsqueda y filtros de la guía.
+- **Guía:** búsqueda sin distinción de acentos o mayúsculas; filtros por palo,
+  fichas con ambos significados y giro visual.
+- **Historial:** diario local, reapertura completa, respuestas IA asociadas y
+  eliminación individual o total con confirmación accesible.
+- **Aprende:** cinco secciones introductorias; acceso en la cabecera junto al tema.
+
+Los modos offline Clásica, Sombra y Consejo reutilizan los textos literales del
+JSON. Las preguntas reflexivas se construyen a partir de esas palabras clave,
+la posición y el ámbito del palo. La lectura conjunta cuenta elementos,
+Mayores/Menores e invertidas y muestra el recorrido de palabras clave.
+
+## PWA y privacidad
+
+```bash
+npm run build
+npm start
 ```
+
+En producción, Express sirve `dist/` y `/api` desde el mismo origen.
+El service worker se genera **en el build**, no en desarrollo. Workbox precarga
+el shell, las fuentes locales, los datos, el Worker, los iconos y las 78 imágenes;
+usa `CacheFirst` para las cartas. Espera a que termine la primera carga con
+conexión antes de desconectarte. La instalación depende del menú del navegador
+y requiere HTTPS, salvo la excepción local de localhost.
+
+No hay cuentas ni base de datos externa. La cámara y las fotos se procesan
+localmente. Historial, preferencias y respuestas IA cacheadas usan el espacio
+`totu:v1:*` de localStorage. Borrar los datos del sitio elimina este diario.
+Solo una consulta IA explícita comparte la pregunta y cartas con el servidor y
+Google. El almacenamiento offline ocupa aproximadamente 6 MB con las imágenes
+aportadas; el tamaño cambia si se descargan imágenes de otra resolución.
+
+## Pruebas y calidad
+
+```bash
+npm test                    # Dominio, datos, firmas y proxy (proveedor simulado)
+npm run build               # Integridad, firmas, TypeScript estricto, Vite y PWA
+npm run test:e2e            # Chromium headless contra Express de producción
+npm run audit:security      # Búsqueda de secretos en src/ y dist/
+npm run lint
+npm run format:check
+```
+
+`npm run test:e2e` inicia su propio servidor en 4173. No modifica el diario de tu
+navegador habitual. Las capturas y trazas quedan en `test-results/`; el reporte
+HTML, en `playwright-report/`. Si Chromium tiene otra ruta:
+
+```bash
+CHROMIUM_PATH=/ruta/a/chromium npm run test:e2e
+```
+
+Los comandos `npm run generar-firmas` y `npm run preparar-datos` pueden ejecutarse
+por separado. El segundo verifica el SHA-256 original de `cartas.json`, 78 IDs
+únicos, 22 Mayores, 14 cartas por palo y 78 JPG decodificables. No modifica los
+datos. El formateador excluye ambos JSON del mazo y de firmas.
+
+## Despliegue en Render: un servicio Node
+
+1. Sube este repositorio a tu GitHub, conservando el `.gitignore`.
+2. Crea un **Web Service** conectado al repositorio, con entorno Node 24.
+3. Comando de build:
+
+   ```bash
+   npm ci --include=dev && npm run build
+   ```
+
+4. Comando de inicio: `npm start`. Las dependencias de desarrollo se conservan
+   porque `tsx` ejecuta el servidor TypeScript.
+5. Define `GEMINI_API_KEY` como variable secreta en Render si quieres IA.
+   Opcionalmente define `GEMINI_MODELS`. Render suministra `PORT`; no lo fijes a
+   3001 en el proveedor.
+6. Configura `/api/health` como comprobación de salud. Abre el dominio HTTPS del
+   servicio y confirma la primera carga completa antes de instalar o desconectar.
+
+El proceso sirve todas las rutas SPA y la API. Los modelos disponibles y su cuota
+dependen de la cuenta de Google; no es necesario habilitar IA para usar la PWA.
+No se ha publicado ningún servicio remoto durante esta implementación.
+
+### Frontend y proxy separados
+
+1. Despliega el servidor con Node, `npm ci --include=dev` y `npm start`.
+2. Configura en ese servidor `GEMINI_API_KEY` y
+   `CORS_ORIGIN=https://tu-frontend.example.com`.
+3. En el entorno de build del frontend define únicamente
+   `VITE_API_BASE_URL=https://tu-proxy.example.com` y ejecuta `npm run build`.
+4. Publica `dist/` en tu alojamiento estático. Configura la reescritura de rutas
+   SPA a `index.html` y sirve `sw.js` y `manifest.webmanifest` sin caché larga.
+5. Sirve ambos orígenes por HTTPS. Comprueba que `/api/health` del proxy indica
+   configuración y que CORS permite exclusivamente tu origen previsto.
+
+## Arquitectura
+
+`src/data/cartas.json` es la única fuente de verdad. Sus bytes no se han cambiado.
+`scripts/` valida integridad y genera firmas/iconos. `src/lib/` contiene selección
+diaria, barajado, búsqueda, interpretación, caché, persistencia y Worker.
+`src/components/` reúne controles, ficha, cartas, cámara y vista de lectura.
+`src/pages/` contiene las seis rutas. `server/` valida la API, consulta Gemini y
+sirve la compilación. Las decisiones y la autoevaluación están en [DESIGN.md](DESIGN.md);
+los resultados de esta entrega, en [VERIFICACION.md](VERIFICACION.md).
 
 ## Atribución
 
-Mazo Tarot of the Unknown e ilustraciones: Chris Smith / Quarter Press.
-Inspirado en *Over the Garden Wall* (Cartoon Network). Proyecto personal, sin
-afiliación con el creador.
-
-## Autoría
+Mazo e ilustraciones: Chris Smith / Quarter Press. Inspirado en _Over the Garden
+Wall_ (Cartoon Network). Proyecto personal sin afiliación. Los textos se conservan
+tal como se entregaron en `cartas.json`. La guía oficial de pago no forma parte
+del proyecto. El reverso ornamental de la app es propio; no se proporcionó el
+reverso original en los archivos.
 
 Hecho por [Samuel Pech Ek](https://github.com/SamPechEk).
