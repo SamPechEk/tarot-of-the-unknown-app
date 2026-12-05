@@ -26,6 +26,52 @@ it('health responde sin Express, sin puertos y sin exponer la clave', async () =
   expect(await res.json()).toEqual({ status: 'ok', aiConfigured: true })
   expect(res.headers.get('Cache-Control')).toBe('no-store')
 })
+
+it.each([
+  [429, 'cuota'],
+  [404, 'modelo_no_disponible'],
+  [503, 'no_disponible'],
+] as const)(
+  'identifica el error %s de Gemini sin exponer el cuerpo del proveedor',
+  async (status, codigo) => {
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(
+      async () =>
+        new Response(JSON.stringify({ error: { message: 'detalle-privado-del-proveedor' } }), {
+          status,
+        }),
+    )
+    const api = crearApiNetlify({ apiKey: 'clave-privada-de-prueba', fetcher })
+    const res = await api(request(), 'ip-prueba')
+    const texto = await res.text()
+    expect(res.status).toBe(503)
+    expect(JSON.parse(texto)).toMatchObject({ codigo, statusProveedor: status })
+    expect(texto).not.toContain('detalle-privado-del-proveedor')
+    expect(texto).not.toContain('clave-privada-de-prueba')
+    expect(fetcher).toHaveBeenCalledTimes(3)
+  },
+)
+
+it('identifica API_KEY_INVALID sin devolver la clave ni mensajes de Google', async () => {
+  const fetcher = vi.fn<typeof fetch>().mockImplementation(
+    async () =>
+      new Response(
+        JSON.stringify({
+          error: { message: 'clave-privada-de-prueba', details: [{ reason: 'API_KEY_INVALID' }] },
+        }),
+        { status: 400 },
+      ),
+  )
+  const api = crearApiNetlify({ apiKey: 'clave-privada-de-prueba', fetcher })
+  const res = await api(request(), 'ip-prueba')
+  const texto = await res.text()
+  expect(JSON.parse(texto)).toMatchObject({
+    codigo: 'credenciales',
+    statusProveedor: 400,
+    motivoProveedor: 'API_KEY_INVALID',
+  })
+  expect(texto).not.toContain('clave-privada-de-prueba')
+  expect(fetcher).toHaveBeenCalledTimes(1)
+})
 it('el POST válido responde con fallback y la caché evita la siguiente llamada', async () => {
   const fetcher = vi
     .fn<typeof fetch>()

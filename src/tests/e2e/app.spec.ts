@@ -344,3 +344,24 @@ test('el interruptor de invertidas persiste y gobierna las orientaciones visible
   )
   expect(orientaciones).toEqual(['invertida', 'invertida', 'invertida'])
 })
+
+test('el error de cuota se explica sin ocultar la interpretación offline', async ({ page }) => {
+  await page.route('**/api/interpretar', (route) =>
+    route.fulfill({
+      status: 503,
+      contentType: 'application/json',
+      body: JSON.stringify({ codigo: 'cuota', statusProveedor: 429 }),
+    }),
+  )
+  await page.goto('/escanear')
+  await page.getByRole('button', { name: 'Selección manual', exact: true }).click()
+  await page.getByRole('button', { name: 'Ver El Loco', exact: true }).click()
+  await page.getByRole('button', { name: 'Confirmar e interpretar' }).click()
+  await page.getByRole('button', { name: 'Interpretar con IA', exact: true }).click()
+  await expect(
+    page.getByText('Gemini no tiene cuota disponible en este momento.', { exact: false }),
+  ).toBeVisible()
+  await expect(
+    page.locator('.reading-meaning').getByText(cartas[0].al_derecho, { exact: true }),
+  ).toBeVisible()
+})

@@ -3,6 +3,16 @@ import { claveIA } from './claveIA'
 import { leer, guardar } from './storage'
 export const avisoIA =
   'La lectura por IA no está disponible en este momento. Puedes seguir consultando la interpretación completa de la guía sin conexión.'
+const detallesIA: Record<string, string> = {
+  sin_configurar: 'Falta configurar Gemini en el servidor.',
+  credenciales: 'Gemini rechazó la clave o sus permisos. Revisa su configuración.',
+  cuota: 'Gemini no tiene cuota disponible en este momento.',
+  modelo_no_disponible: 'Los modelos configurados no están disponibles.',
+  timeout: 'Gemini no respondió dentro del tiempo disponible.',
+  red: 'No se pudo conectar con Gemini.',
+  respuesta_vacia: 'Gemini no devolvió una lectura.',
+  solicitud_rechazada: 'Gemini rechazó la solicitud. Revisa los modelos configurados.',
+}
 export async function interpretarIA(peticion: PeticionIA): Promise<RespuestaIA> {
   const clave = claveIA(peticion)
   const raw = leer<Record<string, { fecha: number; respuesta: RespuestaIA }> | null>('ia', {})
@@ -23,7 +33,14 @@ export async function interpretarIA(peticion: PeticionIA): Promise<RespuestaIA> 
       body: JSON.stringify(peticion),
       signal: AbortSignal.timeout(65000),
     })
-    if (!res.ok) throw new Error(avisoIA)
+    if (!res.ok) {
+      const datos = (await res.json().catch(() => null)) as { codigo?: string } | null
+      const detalle =
+        typeof datos?.codigo === 'string' && Object.hasOwn(detallesIA, datos.codigo)
+          ? detallesIA[datos.codigo]
+          : ''
+      throw new Error(`${avisoIA}${detalle ? ` ${detalle}` : ''}`)
+    }
     const respuesta: RespuestaIA = await res.json()
     if (!respuesta.texto || !respuesta.modelo) throw new Error(avisoIA)
     const vigentes = Object.entries(cache)
@@ -31,7 +48,8 @@ export async function interpretarIA(peticion: PeticionIA): Promise<RespuestaIA> 
       .slice(-199)
     guardar('ia', { ...Object.fromEntries(vigentes), [clave]: { fecha: Date.now(), respuesta } })
     return respuesta
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith(avisoIA)) throw error
     throw new Error(avisoIA)
   }
 }

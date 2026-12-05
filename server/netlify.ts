@@ -1,4 +1,4 @@
-import { crearGemini } from './gemini.ts'
+import { crearGemini, diagnosticoIA } from './gemini.ts'
 import { mazo, validarPeticion } from './solicitud.ts'
 
 export function crearApiNetlify(
@@ -68,9 +68,10 @@ export function crearApiNetlify(
     limites.set(ip, limite)
     try {
       return json(await gemini.generar(body))
-    } catch {
+    } catch (error) {
       return json(
         {
+          ...diagnosticoIA(error),
           error:
             'La lectura por IA no está disponible en este momento. Puedes seguir consultando la guía sin conexión.',
         },

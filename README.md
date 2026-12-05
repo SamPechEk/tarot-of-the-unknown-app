@@ -180,6 +180,12 @@ contador en memoria se conservan mientras la instancia de la función está
 caliente; no se comparten entre instancias ni sobreviven a un arranque en frío.
 La caché persistente del navegador sigue evitando consultas repetidas.
 
+Si health indica configuración pero la lectura falla, el JSON de `/api/interpretar`
+incluye un diagnóstico seguro: `codigo` (por ejemplo, `cuota` o `credenciales`),
+`statusProveedor` y, solo para motivos conocidos, `motivoProveedor`. Nunca incluye
+la clave ni mensajes sin filtrar de Google. La interfaz explica el motivo y
+conserva la interpretación offline.
+
 Referencia oficial: [configuración de Functions](https://docs.netlify.com/build/functions/configuration/)
 y [variables en Functions](https://docs.netlify.com/build/functions/environment-variables/).
 

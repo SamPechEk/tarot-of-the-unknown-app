@@ -3,7 +3,7 @@ import cors from 'cors'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { crearGemini, MODELOS } from './gemini.ts'
+import { crearGemini, MODELOS, diagnosticoIA } from './gemini.ts'
 import { mazo, validarPeticion } from './solicitud.ts'
 export { validarPeticion } from './solicitud.ts'
 export const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
@@ -61,8 +61,9 @@ export function crearApp(
     limites.set(ip, limite)
     try {
       res.json(await gemini.generar(req.body))
-    } catch {
+    } catch (error) {
       res.status(503).json({
+        ...diagnosticoIA(error),
         error:
           'La lectura por IA no está disponible en este momento. Puedes seguir consultando la guía sin conexión.',
       })

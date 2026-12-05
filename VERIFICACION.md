@@ -20,10 +20,17 @@ La reproducción con Netlify CLI 27.23.0, sin publicar desde el CLI, confirma:
 - `/api/desconocida`: 404 JSON, sin caer en el HTML del frontend.
 - `POST /api/interpretar` sin clave: 503 controlado; la guía offline sigue disponible.
 - Manifest con `Content-Type: application/manifest+json` y service worker sin caché larga.
-- **26 pruebas unitarias/integración aprobadas**, incluidas ocho nuevas para la
-  API serverless, validación, caché, tiempo máximo, CORS y límite por IP.
-- **14 pruebas E2E aprobadas contra Netlify Dev**, incluidos los cinco tamaños,
-  ambos temas, escáner real y recorrido PWA sin conexión.
+- **30 pruebas unitarias/integración aprobadas**, incluidas doce para la API
+  serverless, validación, caché, tiempo máximo, CORS, límite por IP y diagnóstico
+  de errores sin revelar cuerpos del proveedor ni secretos.
+- **15 pruebas E2E aprobadas contra Netlify Dev**, incluidos los cinco tamaños,
+  ambos temas, escáner real, recorrido PWA sin conexión y aviso explícito de cuota.
+
+Tras desplegar el arreglo se verificó en producción que `/api/health` y `/guia`
+responden 200, y que la función recibe configuración de IA. La primera consulta
+real devolvió un 503 del proveedor; se añadieron códigos de diagnóstico seguros
+para distinguir cuota, credenciales, modelos y red. La presencia de una clave en
+health no certifica que Google la acepte o que su proyecto tenga cuota.
 
 La configuración del usuario debe usar `CORS_ORIGIN=https://totuapp.netlify.app`,
 sin `:3000`. `PORT` no se utiliza en Netlify, y `VITE_API_BASE_URL` puede permanecer
