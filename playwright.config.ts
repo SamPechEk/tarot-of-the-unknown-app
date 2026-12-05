@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test'
+const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:4173'
 export default defineConfig({
   testDir: './src/tests/e2e',
   timeout: 60000,
@@ -7,7 +8,7 @@ export default defineConfig({
   fullyParallel: false,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL,
     headless: true,
     launchOptions: {
       executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
@@ -15,10 +16,12 @@ export default defineConfig({
     },
     trace: 'retain-on-failure',
   },
-  webServer: {
-    command: 'PORT=4173 npm start',
-    url: 'http://localhost:4173/api/health',
-    reuseExistingServer: !process.env.CI,
-    timeout: 30000,
-  },
+  webServer: process.env.PLAYWRIGHT_BASE_URL
+    ? undefined
+    : {
+        command: 'PORT=4173 npm start',
+        url: 'http://localhost:4173/api/health',
+        reuseExistingServer: !process.env.CI,
+        timeout: 30000,
+      },
 })

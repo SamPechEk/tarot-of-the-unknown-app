@@ -16,12 +16,16 @@ export function crearGemini({
   fetcher = fetch,
   ahora = Date.now,
   mazo,
+  timeoutMs = 20000,
+  presupuestoMs = Infinity,
 }: {
   apiKey?: string
   modelos?: string[]
   fetcher?: typeof fetch
   ahora?: () => number
   mazo: Carta[]
+  timeoutMs?: number
+  presupuestoMs?: number
 }) {
   const cache = new Map<string, EntradaCache>()
   const pendientes = new Map<string, Promise<RespuestaIA>>()
@@ -45,6 +49,7 @@ export function crearGemini({
     }
   }
   async function consultar(p: PeticionIA, clave: string): Promise<RespuestaIA> {
+    const limite = ahora() + presupuestoMs
     const contexto = p.cartas.map((c) => {
       const ref = mazo.find((m) => m.nombre === c.nombre)!
       return {
@@ -56,13 +61,15 @@ export function crearGemini({
       }
     })
     for (const modelo of modelos) {
+      const restante = limite - ahora()
+      if (restante <= 0) throw new GeminiNoDisponible()
       try {
         const respuesta = await fetcher(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey! },
-            signal: AbortSignal.timeout(20000),
+            signal: AbortSignal.timeout(Math.min(timeoutMs, restante)),
             body: JSON.stringify({
               systemInstruction: {
                 parts: [

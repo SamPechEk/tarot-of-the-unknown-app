@@ -1,5 +1,44 @@
 # Reporte de entrega
 
+## Corrección del despliegue en Netlify
+
+Se reprodujo el fallo en `https://totuapp.netlify.app`: la portada y las imágenes
+respondían 200, pero `/api/health`, `/api/interpretar` y la entrada directa a
+`/guia` respondían 404. Faltaban una función backend desplegable y las reglas SPA;
+las variables de entorno no crean por sí mismas un proceso Express en Netlify.
+
+Se añadieron `netlify.toml` y `netlify/functions/api.mts` con ruta `/api/*`. La
+API reutiliza el validador y los datos originales como módulos empaquetables,
+sin lecturas de archivos que falten al ejecutar la función. Se conservan la
+caché, el respaldo entre modelos y las respuestas controladas en español.
+En Netlify se limitan los intentos a 15 s y el presupuesto global a 50 s.
+
+La reproducción con Netlify CLI 27.23.0, sin publicar desde el CLI, confirma:
+
+- `/api/health`: 200 con JSON y sin exponer secretos.
+- Las cinco rutas internas: 200 con la aplicación, incluso al entrar directamente.
+- `/api/desconocida`: 404 JSON, sin caer en el HTML del frontend.
+- `POST /api/interpretar` sin clave: 503 controlado; la guía offline sigue disponible.
+- Manifest con `Content-Type: application/manifest+json` y service worker sin caché larga.
+- **26 pruebas unitarias/integración aprobadas**, incluidas ocho nuevas para la
+  API serverless, validación, caché, tiempo máximo, CORS y límite por IP.
+- **14 pruebas E2E aprobadas contra Netlify Dev**, incluidos los cinco tamaños,
+  ambos temas, escáner real y recorrido PWA sin conexión.
+
+La configuración del usuario debe usar `CORS_ORIGIN=https://totuapp.netlify.app`,
+sin `:3000`. `PORT` no se utiliza en Netlify, y `VITE_API_BASE_URL` puede permanecer
+sin definir. La clave y los modelos deben estar disponibles en el alcance
+**Functions**. El README contiene los pasos y las referencias oficiales.
+
+Para repetir la auditoría de navegador contra el emulador, después de generar
+`dist/` e iniciar Netlify Dev en 8888:
+
+```bash
+PLAYWRIGHT_BASE_URL=http://localhost:8888 npm run test:e2e
+```
+
+El reporte original de la implementación se conserva a continuación.
+
 Fecha: 4 de diciembre de 2026. Repositorio: `tarot-of-the-unknown-app`, versión 1.0.0.
 
 ## Resultado

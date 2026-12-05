@@ -146,6 +146,43 @@ por separado. El segundo verifica el SHA-256 original de `cartas.json`, 78 IDs
 únicos, 22 Mayores, 14 cartas por palo y 78 JPG decodificables. No modifica los
 datos. El formateador excluye ambos JSON del mazo y de firmas.
 
+## Despliegue en Netlify: frontend y API incluidos
+
+El repositorio contiene `netlify.toml` y `netlify/functions/api.mts`. Netlify
+publica `dist/`, envía `/api/*` a una función segura y reescribe las rutas internas
+a `index.html`. No ejecuta `npm start` ni abre los puertos 3000/3001 en el dominio
+público. Abre **https://totuapp.netlify.app**, sin puerto.
+
+1. Conecta la rama `main` en Netlify. Directorio base: raíz del repositorio;
+   comando de build: `npm run build`; directorio de publicación: `dist`;
+   funciones: `netlify/functions`. El archivo de configuración ya define estos valores.
+2. En **Environment variables**, configura los valores siguientes para producción:
+
+   | Variable            | Valor en Netlify                                                                     |
+   | ------------------- | ------------------------------------------------------------------------------------ |
+   | `GEMINI_API_KEY`    | Tu clave, con alcance **Functions**; nunca uses prefijo `VITE_`                      |
+   | `GEMINI_MODELS`     | `gemini-2.5-flash,gemini-2.0-flash,gemini-2.5-flash-lite`, con alcance **Functions** |
+   | `CORS_ORIGIN`       | Opcional: `https://totuapp.netlify.app`, sin `:3000` y sin ruta                      |
+   | `PORT`              | Eliminar; Netlify Functions no lo utiliza                                            |
+   | `VITE_API_BASE_URL` | Eliminar o dejar vacío para usar `/api` en el mismo sitio                            |
+
+3. Ejecuta un nuevo deploy después de cambiar variables. No pegues la clave en
+   el chat, en archivos versionados ni en una variable que empiece por `VITE_`.
+4. Abre `https://totuapp.netlify.app/api/health`: debe responder JSON con
+   `status: "ok"` y `aiConfigured: true` si la clave está disponible en la función.
+   El booleano confirma presencia de configuración, no validez ni cuota de Google.
+5. Comprueba que `/guia` abre también al recargar directamente y que la sección
+   **Functions** del deploy incluye `api`.
+
+Cada intento de Gemini en Netlify tiene 15 s de límite y un presupuesto global
+de 50 s, por debajo del límite síncrono de 60 s de la plataforma. La caché y el
+contador en memoria se conservan mientras la instancia de la función está
+caliente; no se comparten entre instancias ni sobreviven a un arranque en frío.
+La caché persistente del navegador sigue evitando consultas repetidas.
+
+Referencia oficial: [configuración de Functions](https://docs.netlify.com/build/functions/configuration/)
+y [variables en Functions](https://docs.netlify.com/build/functions/environment-variables/).
+
 ## Despliegue en Render: un servicio Node
 
 1. Sube este repositorio a tu GitHub, conservando el `.gitignore`.

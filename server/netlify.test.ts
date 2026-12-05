@@ -1,0 +1,123 @@
+import { expect, it, vi } from 'vitest'
+import { crearApiNetlify } from './netlify.ts'
+import { crearGemini } from './gemini.ts'
+import { mazo } from './solicitud.ts'
+
+const peticion = {
+  tipoTirada: 'dia',
+  modo: 'clasica',
+  cartas: [{ nombre: 'El Loco', orientacion: 'derecho', posicion: 'Mensaje principal' }],
+}
+const request = (body: unknown = peticion) =>
+  new Request('https://totuapp.netlify.app/api/interpretar', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+const exito = () =>
+  new Response(
+    JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Respuesta simulada.' }] } }] }),
+  )
+
+it('health responde sin Express, sin puertos y sin exponer la clave', async () => {
+  const api = crearApiNetlify({ apiKey: 'clave-artificial-para-pruebas' })
+  const res = await api(new Request('https://totuapp.netlify.app/api/health'), 'ip-prueba')
+  expect(res.status).toBe(200)
+  expect(await res.json()).toEqual({ status: 'ok', aiConfigured: true })
+  expect(res.headers.get('Cache-Control')).toBe('no-store')
+})
+it('el POST válido responde con fallback y la caché evita la siguiente llamada', async () => {
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(new Response('', { status: 429 }))
+    .mockResolvedValueOnce(exito())
+  const api = crearApiNetlify({ apiKey: 'prueba', fetcher })
+  const uno = await api(request(), 'ip-prueba')
+  expect(uno.status).toBe(200)
+  expect(await uno.json()).toEqual({
+    texto: 'Respuesta simulada.',
+    modelo: 'gemini-2.0-flash',
+    cached: false,
+  })
+  const dos = await api(request(), 'ip-prueba')
+  expect(((await dos.json()) as { cached: boolean }).cached).toBe(true)
+  expect(fetcher).toHaveBeenCalledTimes(2)
+})
+it('sin clave devuelve 503 JSON controlado, conservando la guía offline', async () => {
+  const api = crearApiNetlify()
+  const res = await api(request(), 'ip-prueba')
+  expect(res.status).toBe(503)
+  expect(((await res.json()) as { error: string }).error).toContain('sin conexión')
+})
+it('rechaza JSON corrupto, payload grande y cartas inventadas sin consultar al proveedor', async () => {
+  const fetcher = vi.fn<typeof fetch>()
+  const api = crearApiNetlify({ apiKey: 'prueba', fetcher })
+  const malo = await api(
+    new Request('https://totuapp.netlify.app/api/interpretar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{',
+    }),
+    'ip',
+  )
+  expect(malo.status).toBe(400)
+  expect((await api(request({ ...peticion, pregunta: 'x'.repeat(17000) }), 'ip')).status).toBe(413)
+  expect(
+    (
+      await api(
+        request({ ...peticion, cartas: [{ ...peticion.cartas[0], nombre: 'Inventada' }] }),
+        'ip',
+      )
+    ).status,
+  ).toBe(400)
+  expect(fetcher).not.toHaveBeenCalled()
+})
+it('reserva /api: rutas y métodos desconocidos nunca devuelven index.html', async () => {
+  const api = crearApiNetlify()
+  const res = await api(new Request('https://totuapp.netlify.app/api/desconocida'), 'ip')
+  expect(res.status).toBe(404)
+  expect(res.headers.get('Content-Type')).toContain('application/json')
+  expect((await api(new Request('https://totuapp.netlify.app/api/interpretar'), 'ip')).status).toBe(
+    405,
+  )
+})
+it('preflight permite el origen HTTPS sin puerto cuando está configurado', async () => {
+  const api = crearApiNetlify({ corsOrigin: 'https://otro-frontend.example.com' })
+  const res = await api(
+    new Request('https://totuapp.netlify.app/api/interpretar', {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://otro-frontend.example.com' },
+    }),
+    'ip',
+  )
+  expect(res.status).toBe(204)
+  expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://otro-frontend.example.com')
+  expect(res.headers.get('Access-Control-Allow-Methods')).toContain('POST')
+})
+it('limita llamadas por IP y no comparte el contador entre visitantes', async () => {
+  const api = crearApiNetlify({
+    apiKey: 'prueba',
+    fetcher: vi.fn<typeof fetch>().mockImplementation(async () => exito()),
+  })
+  for (let i = 0; i < 20; i++) expect((await api(request(), 'ip-uno')).status).toBe(200)
+  expect((await api(request(), 'ip-uno')).status).toBe(429)
+  expect((await api(request(), 'ip-dos')).status).toBe(200)
+})
+it('respeta el presupuesto total de tiempo del entorno serverless', async () => {
+  let ahora = 0
+  const fetcher = vi.fn<typeof fetch>().mockImplementation(async () => {
+    ahora += 16000
+    throw new Error('tiempo agotado')
+  })
+  const g = crearGemini({
+    apiKey: 'prueba',
+    fetcher,
+    mazo,
+    ahora: () => ahora,
+    modelos: ['uno', 'dos', 'tres', 'cuatro', 'cinco'],
+    timeoutMs: 15000,
+    presupuestoMs: 50000,
+  })
+  await expect(g.generar(peticion as Parameters<typeof g.generar>[0])).rejects.toThrow('offline')
+  expect(fetcher).toHaveBeenCalledTimes(4)
+})

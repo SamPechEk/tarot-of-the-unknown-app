@@ -26,6 +26,7 @@
     "vitest.config.ts",
     "playwright.config.ts",
     "server",
+    "netlify",
     "scripts",
     "src/data/types.ts",
     "src/lib/claveIA.ts",
