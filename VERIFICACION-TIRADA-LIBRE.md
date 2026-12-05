@@ -36,6 +36,12 @@ El diálogo propio protege el abandono y la navegación dentro de la app. Deshac
 en digital devuelve la carta a la parte superior del mazo restante; puede volver
 a salir, pero ninguna carta se repite entre las que permanecen en la lectura.
 
+La comprobación del sitio publicado detectó que la insignia inyectada por Netlify
+tapaba los accesos inferiores a Escanear, Guía e Historial. Se conserva visible
+encima de la navegación, dejando también espacio para los avisos y la autoría.
+Dos regresiones adicionales reproducen el iframe con sus estilos inline en 360
+y 430 px y verifican la navegación y el cierre del aviso mediante clics normales.
+
 ## Validaciones
 
 | Comprobación                | Resultado                                                                                                                                                            |
@@ -44,7 +50,7 @@ a salir, pero ninguna carta se repite entre las que permanecen en la lectura.
 | Build final                 | TypeScript estricto, Vite, firmas y PWA correctos; 78 imágenes incluidas                                                                                             |
 | Desarrollo                  | Frontend 3000 y proxy 3001 del `npm run dev` existente; `/api/health` responde correctamente a través de Vite                                                        |
 | Vitest                      | 38 pruebas aprobadas: dominio, datos, escáner, almacenamiento y API                                                                                                  |
-| Playwright                  | 36 pruebas aprobadas: 13 de tirada libre y 23 regresiones existentes                                                                                                 |
+| Playwright                  | 38 casos aprobados: suite completa de 36 (13 libres y 23 regresiones) + 2 regresiones de la insignia de Netlify                                                      |
 | Libre digital, 360 y 430 px | Una carta y terminar; cinco, deshacer a cuatro y terminar; diez, bloqueo de once, deshacer y volver a sacar; ficha, foco, unicidad y reapertura                      |
 | Libre física, 360 y 430 px  | Tres cartas manuales, duplicado bloqueado, un toast, reescaneo, quitar última, completar, insignia y reapertura                                                      |
 | Libre física, límite        | Diez cartas, botón de añadir deshabilitado, orientación al derecho forzada si se desactivan invertidas                                                               |

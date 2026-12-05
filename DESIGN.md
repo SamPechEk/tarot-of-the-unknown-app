@@ -96,6 +96,12 @@ con las estadísticas existentes de elementos, Mayores/Menores e invertidas.
 El Historial incluye la cantidad de cartas y conserva la insignia física.
 Los textos literales y las imágenes del mazo se mantienen sin cambios.
 
+Netlify inyecta una insignia con posición fija y estilos inline que cubría los
+últimos accesos inferiores en el sitio publicado. Se mantiene visible encima de
+la barra; los avisos y el pie reservan espacio cuando existe ese iframe.
+Una regla específica prevalece sobre su `bottom` inline sin ocultar la insignia.
+La regresión reproduce el iframe en 360/430 px y comprueba los clics en la barra.
+
 1. **Critique:** revisión del scaffold y primera pasada de la app completa;
    jerarquía editorial, seis rutas, estados y accesos sin menús ocultos.
 2. **Simplify:** galería reutilizada en Guía y selección manual; una sola ficha,

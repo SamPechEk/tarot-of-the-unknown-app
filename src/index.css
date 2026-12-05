@@ -2876,6 +2876,16 @@ blockquote p {
   margin: 0 0 6px;
   font-size: 0.6rem;
 }
+/* Netlify añade esta insignia al publicar; conserva libre la barra de navegación. */
+#nl-badge-frame {
+  bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+}
+body:has(#nl-badge-frame) .toast-host {
+  bottom: calc(160px + env(safe-area-inset-bottom));
+}
+body:has(#nl-badge-frame) .footer {
+  padding-bottom: calc(176px + env(safe-area-inset-bottom));
+}
 /* Tirada libre: secuencia abierta hasta diez cartas, sin posiciones prefijadas. */
 .spread-types {
   grid-template-columns: repeat(4, minmax(0, 1fr));
