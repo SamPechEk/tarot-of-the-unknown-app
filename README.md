@@ -101,6 +101,43 @@ JSON. Las preguntas reflexivas se construyen a partir de esas palabras clave,
 la posición y el ámbito del palo. La lectura conjunta cuenta elementos,
 Mayores/Menores e invertidas y muestra el recorrido de palabras clave.
 
+## Lectura con mazo físico
+
+1. En **Tiradas**, elige **Usar mi mazo físico**. La app recuerda este modo en
+   `totu:v1:modo-tirada`; puedes volver a **Barajar en la app** al preparar otra lectura.
+2. Elige 1 carta, Pasado · Presente · Futuro (3) o Cruz Celta (10), escribe tu
+   pregunta opcional y decide si permitir cartas invertidas. Pulsa **Preparar mi tirada**.
+3. Baraja tus cartas reales y colócalas en el orden de la tirada. Verás una ranura
+   por posición y el contador de cartas identificadas.
+4. Toca una ranura o **Escanear carta**. Usa **Activar cámara**, **Subir foto** o
+   **Selección manual**. El permiso de cámara solo se solicita al pulsar su botón;
+   cerrar el escáner detiene la cámara y el análisis en curso.
+5. Confirma la carta y su orientación con **Asignar a esta posición**. Si las
+   invertidas están desactivadas, la carta queda al derecho. Una carta ya usada
+   en otra posición se bloquea con un único aviso; elige otra carta o foto.
+6. Puedes **Volver a escanear** cualquier posición o **Quitar** una asignación.
+   El contador refleja el progreso y todavía no se guarda nada en el historial.
+7. Al llenar todas las posiciones, pulsa **Ver interpretación**. La app reutiliza
+   la lectura offline y la IA opcional, y guarda una sola lectura con su tipo
+   original y `origen: 'fisico'`. En **Historial** aparece **Mazo físico** y puedes
+   reabrirla completa, incluida la pregunta y las orientaciones.
+
+**Abandonar tirada** descarta el borrador. Si ya asignaste cartas, se pide
+confirmación con un diálogo propio; también se protege la navegación dentro de
+la app y el botón Atrás del navegador. Cancelar la salida conserva las posiciones.
+Los borradores viven en memoria y no se guardan en el historial ni persisten al
+recargar. Las lecturas antiguas sin `origen` se consideran digitales.
+
+El escáner individual de **Escanear** mantiene su lectura de una carta y tipo
+`escaneo`. Ambos flujos usan el mismo identificador, cámara y Worker. Después de
+una primera carga completa, el modo físico también funciona sin conexión.
+
+Para probar en local: `npm run dev` y abre `/tiradas`. Para el móvil, abre
+`https://totuapp.netlify.app/tiradas` tras desplegar. La cámara necesita HTTPS
+o localhost; la selección manual y la subida de fotos permiten probar el flujo
+sin acceso a cámara. Las pruebas y sus límites están en
+[VERIFICACION-MAZO-FISICO.md](VERIFICACION-MAZO-FISICO.md).
+
 ## PWA y privacidad
 
 ```bash

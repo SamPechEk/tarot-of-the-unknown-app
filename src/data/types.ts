@@ -11,6 +11,7 @@ export type Lectura = {
   id: string
   fechaISO: string
   tipo: TipoTirada
+  origen?: 'digital' | 'fisico'
   pregunta: string
   cartas: CartaLectura[]
   ia: Partial<Record<Modo, RespuestaIA>>

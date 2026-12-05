@@ -4,8 +4,9 @@ import { type Carta, type Lectura, type TipoTirada } from '../data/types'
 import { barajar } from '../lib/baraja'
 import { leer, guardar } from '../lib/storage'
 import { enfocar } from '../lib/uiContract'
-import { Button } from '../components/ui'
+import { Button, Tabs } from '../components/ui'
 import LecturaView from '../components/tarot/LecturaView'
+import MazoFisico from '../components/tarot/MazoFisico'
 const tipos = [
   { tipo: 'dia', titulo: 'Carta del día', n: '01', texto: 'Una pausa. Un mensaje principal.' },
   {
@@ -18,15 +19,30 @@ const tipos = [
 ] as const
 export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }) {
   const [tipo, setTipo] = useState<TipoTirada>('tres_cartas')
+  const [modo, setModo] = useState<'digital' | 'fisico'>(() =>
+    leer<string>('modo-tirada', 'digital') === 'fisico' ? 'fisico' : 'digital',
+  )
+  const [fisica, setFisica] = useState<{
+    id: string
+    tipo: TipoTirada
+    pregunta: string
+    invertidas: boolean
+  } | null>(null)
   const [pregunta, setPregunta] = useState('')
   const [invertidas, setInvertidas] = useState(() => leer<boolean>('invertidas', false) === true)
   const [busy, setBusy] = useState(false)
   const [lectura, setLectura] = useState<Lectura | null>(null)
   const resultado = useRef<HTMLHeadingElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const bloqueado = busy || fisica !== null
   useEffect(() => () => clearTimeout(timer.current), [])
   function tirar() {
     if (busy) return
+    if (modo === 'fisico') {
+      setLectura(null)
+      setFisica({ id: crypto.randomUUID(), tipo, pregunta: pregunta.trim(), invertidas })
+      return
+    }
     setBusy(true)
     timer.current = setTimeout(
       () => {
@@ -34,6 +50,7 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
           id: crypto.randomUUID(),
           fechaISO: new Date().toISOString(),
           tipo,
+          origen: 'digital',
           pregunta: pregunta.trim(),
           cartas: barajar(tipo, invertidas),
           ia: {},
@@ -56,6 +73,22 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
         </h1>
         <p>Elige una tirada, respira y deja que las cartas encuentren su lugar.</p>
       </header>
+      <div className="spread-mode">
+        <Tabs
+          label="Origen de las cartas"
+          value={modo}
+          disabled={bloqueado}
+          options={[
+            { value: 'digital', label: 'Barajar en la app' },
+            { value: 'fisico', label: 'Usar mi mazo físico' },
+          ]}
+          onChange={(value) => {
+            setModo(value)
+            guardar('modo-tirada', value)
+            setLectura(null)
+          }}
+        />
+      </div>
       <section className={`spread-setup ${busy ? 'shuffling' : ''}`}>
         <div className="spread-types" role="group" aria-label="Tipo de tirada">
           {tipos.map((t) => (
@@ -63,7 +96,7 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
               type="button"
               className={tipo === t.tipo ? 'selected' : ''}
               aria-pressed={tipo === t.tipo}
-              disabled={busy}
+              disabled={bloqueado}
               key={t.tipo}
               onClick={() => setTipo(t.tipo)}
             >
@@ -86,7 +119,7 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
               rows={2}
               value={pregunta}
               onChange={(e) => setPregunta(e.target.value)}
-              disabled={busy}
+              disabled={bloqueado}
             />
             <small>{pregunta.length}/300</small>
           </label>
@@ -96,7 +129,7 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
                 type="checkbox"
                 role="switch"
                 checked={invertidas}
-                disabled={busy}
+                disabled={bloqueado}
                 onChange={(e) => {
                   setInvertidas(e.target.checked)
                   guardar('invertidas', e.target.checked)
@@ -104,29 +137,58 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
               />
               <span className="switch-track" />
               <span>
-                Incluir cartas invertidas<small>Un 30 % de probabilidad por carta</small>
+                Incluir cartas invertidas
+                <small>
+                  {modo === 'fisico'
+                    ? 'Tú indicas cómo está cada carta en la mesa'
+                    : 'Un 30 % de probabilidad por carta'}
+                </small>
               </span>
             </label>
-            <Button onClick={tirar} busy={busy}>
+            <Button onClick={tirar} busy={busy} disabled={fisica !== null}>
               <Shuffle size={18} />
-              {busy ? 'Barajando…' : lectura ? 'Volver a barajar' : 'Barajar y comenzar'}
+              {modo === 'fisico'
+                ? 'Preparar mi tirada'
+                : busy
+                  ? 'Barajando…'
+                  : lectura
+                    ? 'Volver a barajar'
+                    : 'Barajar y comenzar'}
             </Button>
           </div>
         </div>
       </section>
-      {lectura ? (
+      {fisica ? (
+        <MazoFisico
+          key={fisica.id}
+          {...fisica}
+          onCancelar={() => setFisica(null)}
+          onCompletar={(nueva) => {
+            setFisica(null)
+            setLectura(nueva)
+          }}
+        />
+      ) : lectura ? (
         <section className="spread-results">
           <div className="section-divider">
             <span>Las cartas sobre la mesa</span>
             <ArrowDown size={16} />
           </div>
           <h2 ref={resultado} tabIndex={-1} className="results-title">
-            Descúbrelas <em>a tu ritmo.</em>
+            {lectura.origen === 'fisico' ? (
+              <>
+                Las cartas de <em>tu mazo.</em>
+              </>
+            ) : (
+              <>
+                Descúbrelas <em>a tu ritmo.</em>
+              </>
+            )}
           </h2>
           <LecturaView
             key={lectura.id}
             lectura={lectura}
-            bocaAbajo
+            bocaAbajo={lectura.origen !== 'fisico'}
             guardarAlCompletar
             onFicha={onFicha}
           />

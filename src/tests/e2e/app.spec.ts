@@ -216,6 +216,14 @@ test('worker real: foto, tres candidatas, confirmación obligatoria y selección
   expect(
     await page.evaluate(() => JSON.parse(localStorage.getItem('totu:v1:historial') || '[]').length),
   ).toBe(2)
+  const individuales = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('totu:v1:historial') || '[]'),
+  )
+  expect(
+    individuales.every(
+      (l: { tipo: string; cartas: unknown[] }) => l.tipo === 'escaneo' && l.cartas.length === 1,
+    ),
+  ).toBe(true)
 })
 test('permiso denegado y error de IA conservan la alternativa offline', async ({ page }) => {
   await page.addInitScript(() => {

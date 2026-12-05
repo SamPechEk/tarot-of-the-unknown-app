@@ -2660,3 +2660,219 @@ blockquote p {
   outline-offset: 8px;
   border-radius: 5px;
 }
+/* Tiradas con el mazo físico: mismas superficies, foco y escala táctil. */
+.spread-mode .tabs {
+  display: flex;
+  width: fit-content;
+}
+.physical-reading {
+  margin-top: 36px;
+}
+.physical-reading > h2 {
+  font-size: 2.5rem;
+  margin: 22px 0 12px;
+}
+.physical-intro {
+  color: var(--muted);
+  font-size: 0.82rem;
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+.physical-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  margin: 24px 0;
+}
+.physical-progress progress {
+  width: min(260px, 100%);
+  height: 7px;
+  accent-color: var(--accent-fill);
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.physical-progress progress::-webkit-progress-bar {
+  background: var(--surface);
+}
+.physical-progress progress::-webkit-progress-value {
+  background: var(--accent-fill);
+}
+.physical-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.physical-1 {
+  max-width: 330px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: auto;
+}
+.physical-slot {
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-alt);
+  text-align: center;
+  min-width: 0;
+}
+.physical-slot:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.physical-slot > h3 {
+  font:
+    500 0.8rem/1.5 Inter,
+    sans-serif;
+  color: var(--accent);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.empty-slot {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--subtle);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+.empty-slot > svg {
+  color: var(--accent);
+}
+.empty-slot > span {
+  font: 1.6rem var(--font-display);
+}
+.empty-slot small {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.physical-slot > img {
+  width: min(160px, 100%);
+  aspect-ratio: 400/698;
+  object-fit: cover;
+  margin: 0 auto 18px;
+  border-radius: 7px;
+}
+.physical-card-name {
+  font: 500 1.65rem/1.2 var(--font-display);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  margin: 12px 0;
+}
+.physical-slot-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 18px;
+}
+.physical-slot-actions .button {
+  padding: 10px 8px;
+  font-size: 0.72rem;
+}
+.physical-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px 0 14px;
+}
+.physical-reading > .privacy-note {
+  text-align: center;
+}
+.physical-step {
+  color: var(--accent);
+  font-size: 0.72rem;
+  margin-bottom: 18px;
+}
+.orientation-fixed {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 20px 0;
+}
+.scanner-confirm:focus,
+.scanner-candidates:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 5px;
+}
+@media (hover: hover) {
+  .empty-slot:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+}
+@media (max-width: 700px) {
+  .spread-mode .tabs {
+    width: 100%;
+  }
+  .spread-mode .tabs button {
+    flex: 1;
+    padding: 10px 8px;
+  }
+  .physical-reading > h2 {
+    font-size: 2.2rem;
+  }
+  .physical-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .physical-1 {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 260px;
+  }
+  .physical-slot {
+    padding: 12px;
+  }
+  .physical-slot > h3 {
+    font-size: 0.67rem;
+  }
+  .empty-slot {
+    min-height: 200px;
+  }
+  .empty-slot > span {
+    font-size: 1.3rem;
+  }
+  .empty-slot small {
+    font-size: 0.6rem;
+  }
+  .physical-card-name {
+    font-size: 1.4rem;
+  }
+  .physical-slot-actions .button {
+    font-size: 0.65rem;
+    padding: 10px 4px;
+    gap: 5px;
+  }
+  .physical-slot-actions .button svg {
+    width: 14px;
+  }
+  .physical-progress {
+    font-size: 0.72rem;
+  }
+  .physical-actions {
+    flex-direction: column;
+  }
+  .physical-actions .button {
+    width: 100%;
+  }
+}
+.history-copy > .badge {
+  display: inline-flex;
+  margin: 0 0 6px;
+  font-size: 0.6rem;
+}

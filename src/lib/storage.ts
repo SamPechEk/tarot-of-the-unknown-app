@@ -41,7 +41,7 @@ export function historial(): Lectura[] {
             typeof c.posicion === 'string',
         ),
     )
-    .map((l) => ({ ...l, ia: l.ia || {} }))
+    .map((l) => ({ ...l, origen: l.origen === 'fisico' ? 'fisico' : 'digital', ia: l.ia || {} }))
 }
 export function guardarLectura(lectura: Lectura): boolean {
   const actual = historial()

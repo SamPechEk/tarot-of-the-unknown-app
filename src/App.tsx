@@ -9,6 +9,7 @@ import TiradasPage from './pages/TiradasPage'
 import EscanearPage from './pages/EscanearPage'
 import HistorialPage from './pages/HistorialPage'
 import AprendePage from './pages/AprendePage'
+import { escucharNavegacion } from './lib/navegacion'
 const titulos: Record<string, string> = {
   '/': 'Inicio',
   '/guia': 'Guía',
@@ -26,8 +27,7 @@ export default function App() {
       setPath(location.pathname.replace(/\/$/, '') || '/')
       setCarta(null)
     }
-    window.addEventListener('popstate', cambio)
-    return () => window.removeEventListener('popstate', cambio)
+    return escucharNavegacion(cambio)
   }, [])
   useEffect(() => {
     document.title = `${titulos[path] || 'Página no encontrada'} · Tarot of the Unknown`

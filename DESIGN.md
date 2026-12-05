@@ -54,6 +54,27 @@ radios de 3–12 px. Ancho máximo de lectura de 800 px y de página de 1200 px.
 
 ## Flujo Impeccable aplicado
 
+### Lecturas con mazo físico
+
+El selector de origen aparece antes de preparar la tirada y recuerda la elección.
+Una tirada física mantiene su pregunta, tipo e invertidas como configuración fija
+mientras se asignan las posiciones, evitando cambiar su significado a mitad del flujo.
+Las ranuras comparten superficies y acentos del sistema, muestran el progreso y
+ofrecen acciones táctiles para identificar, reemplazar y quitar cartas.
+
+`IdentificadorCarta` comparte cámara, Worker, galería y confirmación entre la ruta
+Escanear y las ranuras. Una devolución `false` del receptor conserva la confirmación
+cuando la carta está repetida. El escáner se abre en `Sheet`, con foco contenido;
+al cerrarlo se enfoca la posición completada y se liberan cámara y Worker.
+Los toasts centralizados se trasladan al diálogo activo para permanecer visibles
+en la capa modal del navegador, manteniendo un único aviso.
+
+El borrador se guarda solo al abrir la interpretación completa. La salida por
+navegación, Atrás o el botón de abandono muestra un diálogo propio si existen
+asignaciones. Historial usa una insignia discreta para el origen físico y conserva
+las entradas antiguas como digitales. Las pruebas cubren reemplazo, eliminación,
+duplicados, cancelación de salida, foco, guardado único, reapertura y uso offline.
+
 1. **Critique:** revisión del scaffold y primera pasada de la app completa;
    jerarquía editorial, seis rutas, estados y accesos sin menús ocultos.
 2. **Simplify:** galería reutilizada en Guía y selección manual; una sola ficha,

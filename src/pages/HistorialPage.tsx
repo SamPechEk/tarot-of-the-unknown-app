@@ -3,7 +3,7 @@ import { ArrowRight, Trash2 } from 'lucide-react'
 import { cartaPorId, imagenCarta, nombresTirada, type Carta, type Lectura } from '../data/types'
 import { guardar, historial } from '../lib/storage'
 import { avisar } from '../lib/uiContract'
-import { Button, EmptyState, Sheet } from '../components/ui'
+import { Badge, Button, EmptyState, Sheet } from '../components/ui'
 import { Link } from '../components/layout/AppShell'
 import LecturaView from '../components/tarot/LecturaView'
 export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void }) {
@@ -80,6 +80,7 @@ export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void
                       })}
                     </time>
                     <h2>{nombresTirada[l.tipo]}</h2>
+                    {l.origen === 'fisico' && <Badge>Mazo físico</Badge>}
                     <p>
                       {l.pregunta || l.cartas.map((c) => cartaPorId(c.cartaId).nombre).join(' · ')}
                     </p>
@@ -114,6 +115,11 @@ export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void
       {abierta && (
         <Sheet title={nombresTirada[abierta.tipo]} onClose={() => setAbierta(null)}>
           <p className="muted">{new Date(abierta.fechaISO).toLocaleString('es-MX')}</p>
+          {abierta.origen === 'fisico' && (
+            <div className="keywords">
+              <Badge>Mazo físico</Badge>
+            </div>
+          )}
           <LecturaView lectura={abierta} onFicha={onFicha} />
         </Sheet>
       )}

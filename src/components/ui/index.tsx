@@ -8,6 +8,7 @@ import {
 } from 'react'
 import { LoaderCircle, X, Leaf } from 'lucide-react'
 import { enfocar } from '../../lib/uiContract'
+import { createPortal } from 'react-dom'
 
 export function Button({
   children,
@@ -40,17 +41,20 @@ export function Tabs<T extends string>({
   value,
   options,
   onChange,
+  disabled = false,
 }: {
   label: string
   value: T
   options: readonly { value: T; label: string }[]
   onChange: (v: T) => void
+  disabled?: boolean
 }) {
   return (
     <div className="tabs" role="group" aria-label={label}>
       {options.map((o) => (
         <button
           type="button"
+          disabled={disabled}
           key={o.value}
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
@@ -79,10 +83,12 @@ export function Sheet({
     const dialog = ref.current!
     dialog.showModal()
     document.body.classList.add('modal-open')
+    window.dispatchEvent(new Event('totu:modal'))
     return () => {
       dialog.close()
       document.body.classList.toggle('modal-open', Boolean(document.querySelector('dialog[open]')))
       enfocar(previo)
+      window.dispatchEvent(new Event('totu:modal'))
     }
   }, [])
   return (
@@ -129,9 +135,15 @@ export function EmptyState({
   )
 }
 export function ToastHost() {
+  const [contenedor, setContenedor] = useState<HTMLElement>(document.body)
   const [toast, setToast] = useState<{ mensaje: string; id: string } | null>(null)
   const last = useRef({ id: '', time: 0 })
   useEffect(() => {
+    const modal = () => {
+      const abiertos = document.querySelectorAll<HTMLDialogElement>('dialog[open]')
+      setContenedor(abiertos[abiertos.length - 1] || document.body)
+    }
+    window.addEventListener('totu:modal', modal)
     const escuchar = (e: Event) => {
       const detail = (e as CustomEvent<{ mensaje: string; id: string }>).detail
       if (last.current.id === detail.id && Date.now() - last.current.time < 1500) return
@@ -139,7 +151,10 @@ export function ToastHost() {
       setToast(detail)
     }
     window.addEventListener('totu:aviso', escuchar)
-    return () => window.removeEventListener('totu:aviso', escuchar)
+    return () => {
+      window.removeEventListener('totu:aviso', escuchar)
+      window.removeEventListener('totu:modal', modal)
+    }
   }, [])
   useEffect(() => {
     if (toast) {
@@ -147,7 +162,7 @@ export function ToastHost() {
       return () => clearTimeout(timer)
     }
   }, [toast])
-  return (
+  return createPortal(
     <div className="toast-host" role="status" aria-live="polite" aria-atomic="true">
       {toast && (
         <div className="toast">
@@ -157,6 +172,7 @@ export function ToastHost() {
           </button>
         </div>
       )}
-    </div>
+    </div>,
+    contenedor,
   )
 }
