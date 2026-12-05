@@ -60,6 +60,17 @@ export default function App() {
           ))}
         </div>
       </main>
+      <footer className="border-t border-ambar/20 py-6 text-center text-xs text-crema/60">
+        Hecho por{' '}
+        <a
+          href="https://github.com/SamPechEk"
+          target="_blank"
+          rel="noreferrer"
+          className="text-ambar underline underline-offset-2"
+        >
+          Samuel Pech Ek
+        </a>
+      </footer>
     </div>
   )
 }

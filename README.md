@@ -84,3 +84,7 @@ server/                # (lo crea Codex) proxy mínimo para la API de Gemini
 Mazo Tarot of the Unknown e ilustraciones: Chris Smith / Quarter Press.
 Inspirado en *Over the Garden Wall* (Cartoon Network). Proyecto personal, sin
 afiliación con el creador.
+
+## Autoría
+
+Hecho por [Samuel Pech Ek](https://github.com/SamPechEk).

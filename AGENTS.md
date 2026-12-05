@@ -31,6 +31,9 @@ Convenciones del repo para Codex y para quien trabaje en él.
   interpretación offline con un mensaje amable, sin romper la pantalla.
 - Las imágenes de las cartas no se suben al repo (`public/cartas/*.jpg` en
   `.gitignore`); se descargan con `npm run download-images`.
+- Firma de autoría: pie discreto en todas las pantallas, «Hecho por
+  Samuel Pech Ek» con enlace a https://github.com/SamPechEk (abre en pestaña
+  nueva).
 
 ## Estructura
 
