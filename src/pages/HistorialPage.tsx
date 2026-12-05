@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Trash2 } from 'lucide-react'
-import { cartaPorId, imagenCarta, nombresTirada, type Carta, type Lectura } from '../data/types'
+import { cartaPorId, imagenCarta, tituloLectura, type Carta, type Lectura } from '../data/types'
 import { guardar, historial } from '../lib/storage'
 import { avisar } from '../lib/uiContract'
 import { Badge, Button, EmptyState, Sheet } from '../components/ui'
@@ -53,7 +53,7 @@ export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void
                 <button
                   className="history-open"
                   onClick={() => setAbierta(l)}
-                  aria-label={`Reabrir ${nombresTirada[l.tipo]} del ${new Date(l.fechaISO).toLocaleDateString('es-MX')}`}
+                  aria-label={`Reabrir ${tituloLectura(l)} del ${new Date(l.fechaISO).toLocaleDateString('es-MX')}`}
                 >
                   <div className="history-thumbs">
                     {l.cartas.slice(0, 3).map((c) => (
@@ -79,7 +79,7 @@ export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void
                         minute: '2-digit',
                       })}
                     </time>
-                    <h2>{nombresTirada[l.tipo]}</h2>
+                    <h2>{tituloLectura(l)}</h2>
                     {l.origen === 'fisico' && <Badge>Mazo físico</Badge>}
                     <p>
                       {l.pregunta || l.cartas.map((c) => cartaPorId(c.cartaId).nombre).join(' · ')}
@@ -113,7 +113,7 @@ export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void
         </EmptyState>
       )}
       {abierta && (
-        <Sheet title={nombresTirada[abierta.tipo]} onClose={() => setAbierta(null)}>
+        <Sheet title={tituloLectura(abierta)} onClose={() => setAbierta(null)}>
           <p className="muted">{new Date(abierta.fechaISO).toLocaleString('es-MX')}</p>
           {abierta.origen === 'fisico' && (
             <div className="keywords">

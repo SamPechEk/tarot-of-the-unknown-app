@@ -1,5 +1,6 @@
 import { cartas, type Lectura } from '../data/types'
 import { avisar } from './uiContract'
+import { MAX_LIBRE, posicionLibre } from './baraja'
 
 const prefix = 'totu:v1:'
 export function leer<T>(clave: string, defecto: T): T {
@@ -31,15 +32,23 @@ export function historial(): Lectura[] {
         typeof l.fechaISO === 'string' &&
         Number.isFinite(Date.parse(l.fechaISO)) &&
         typeof l.pregunta === 'string' &&
-        ['dia', 'tres_cartas', 'cruz_celta', 'escaneo'].includes(l.tipo) &&
+        ['dia', 'tres_cartas', 'cruz_celta', 'escaneo', 'libre'].includes(l.tipo) &&
         Array.isArray(l.cartas) &&
         l.cartas.length > 0 &&
         l.cartas.every(
           (c: Record<string, unknown>) =>
+            c &&
+            typeof c === 'object' &&
             cartas.some((ref) => ref.id === c.cartaId) &&
             ['derecho', 'invertida'].includes(c.orientacion as string) &&
             typeof c.posicion === 'string',
-        ),
+        ) &&
+        (l.tipo !== 'libre' ||
+          (l.cartas.length <= MAX_LIBRE &&
+            new Set(l.cartas.map((c: { cartaId: string }) => c.cartaId)).size === l.cartas.length &&
+            l.cartas.every(
+              (c: { posicion: string }, i: number) => c.posicion === posicionLibre(i),
+            ))),
     )
     .map((l) => ({ ...l, origen: l.origen === 'fisico' ? 'fisico' : 'digital', ia: l.ia || {} }))
 }

@@ -9,11 +9,12 @@ import {
   type Orientacion,
   type TipoTirada,
 } from '../../data/types'
-import { posiciones } from '../../lib/baraja'
+import { posiciones, posicionLibre, MAX_LIBRE, PISTA_LIBRE, LIMITE_LIBRE } from '../../lib/baraja'
 import { avisar, enfocar } from '../../lib/uiContract'
-import type { IntentoNavegacion } from '../../lib/navegacion'
+import { useAbandonoBorrador } from '../../lib/useAbandonoBorrador'
 import { Badge, Button, Sheet } from '../ui'
 import IdentificadorCarta from '../scanner/IdentificadorCarta'
+import ConfirmarAbandono from '../ui/ConfirmarAbandono'
 
 export default function MazoFisico({
   id,
@@ -30,29 +31,26 @@ export default function MazoFisico({
   onCompletar: (lectura: Lectura) => void
   onCancelar: () => void
 }) {
-  const nombres = posiciones[tipo]
-  const [cartas, setCartas] = useState<(CartaLectura | null)[]>(() => nombres.map(() => null))
+  const esLibre = tipo === 'libre'
+  const [cartas, setCartas] = useState<(CartaLectura | null)[]>(() =>
+    esLibre ? [] : posiciones[tipo].map(() => null),
+  )
+  const nombres = esLibre ? cartas.map((_, i) => posicionLibre(i)) : posiciones[tipo]
+  const nombrePosicion = (i: number) => (esLibre ? posicionLibre(i) : nombres[i])
   const [activa, setActiva] = useState<number | null>(null)
-  const [salida, setSalida] = useState<(() => void) | null>(null)
   const cabecera = useRef<HTMLHeadingElement>(null)
   const finalizando = useRef(false)
   const identificadas = cartas.filter(Boolean).length
-  const todas = identificadas === nombres.length
+  const todas = esLibre ? identificadas >= 1 : identificadas === nombres.length
+  const maximo = esLibre && cartas.length >= MAX_LIBRE
+  const abandono = useAbandonoBorrador(identificadas > 0, onCancelar)
   useEffect(() => enfocar(cabecera.current), [])
-  useEffect(() => {
-    if (!identificadas) return
-    const alSalir = (event: Event) => {
-      event.preventDefault()
-      setSalida(() => (event as IntentoNavegacion).detail.continuar)
-    }
-    window.addEventListener('totu:antes-de-salir', alSalir)
-    return () => window.removeEventListener('totu:antes-de-salir', alSalir)
-  }, [identificadas])
   function enfocarPosicion(i: number) {
     requestAnimationFrame(() => enfocar(document.getElementById(`fisica-${id}-${i}`)))
   }
   function asignar(carta: Carta, orientacion: Orientacion) {
     if (activa === null) return false
+    if (esLibre && activa >= MAX_LIBRE) return false
     const repetida = cartas.findIndex((c, i) => i !== activa && c?.cartaId === carta.id)
     if (repetida !== -1) {
       avisar(
@@ -62,16 +60,15 @@ export default function MazoFisico({
       return false
     }
     const indice = activa
+    const asignada: CartaLectura = {
+      cartaId: carta.id,
+      orientacion: invertidas ? orientacion : 'derecho',
+      posicion: nombrePosicion(indice),
+    }
     setCartas((prev) =>
-      prev.map((c, i) =>
-        i === indice
-          ? {
-              cartaId: carta.id,
-              orientacion: invertidas ? orientacion : 'derecho',
-              posicion: nombres[i],
-            }
-          : c,
-      ),
+      esLibre && indice === prev.length
+        ? [...prev, asignada]
+        : prev.map((c, i) => (i === indice ? asignada : c)),
     )
     setActiva(null)
     enfocarPosicion(indice)
@@ -100,21 +97,24 @@ export default function MazoFisico({
         Cada carta, <em>en su lugar.</em>
       </h2>
       <p className="physical-intro">
-        Baraja tu mazo real y coloca las cartas en orden. Identifica una carta por posición y
-        confirma su orientación.
+        {esLibre
+          ? PISTA_LIBRE
+          : 'Baraja tu mazo real y coloca las cartas en orden. Identifica una carta por posición y confirma su orientación.'}
       </p>
       {pregunta && <p className="reading-question">«{pregunta}»</p>}
       <div className="physical-progress" role="status">
         <span>
-          {identificadas} de {nombres.length} cartas identificadas
+          {esLibre
+            ? `${identificadas} cartas en tu secuencia · Máximo ${MAX_LIBRE}`
+            : `${identificadas} de ${nombres.length} cartas identificadas`}
         </span>
         <progress
-          max={nombres.length}
+          max={esLibre ? MAX_LIBRE : nombres.length}
           value={identificadas}
           aria-label="Progreso de identificación"
         />
       </div>
-      <ol className={`physical-slots physical-${nombres.length}`}>
+      <ol className={`physical-slots ${esLibre ? 'physical-libre' : `physical-${nombres.length}`}`}>
         {cartas.map((asignada, i) => (
           <li key={nombres[i]}>
             <article
@@ -146,18 +146,26 @@ export default function MazoFisico({
                       <Camera size={16} />
                       Volver a escanear
                     </Button>
-                    <Button
-                      variant="ghost"
-                      aria-label={`Quitar carta de posición ${i + 1}`}
-                      onClick={() => {
-                        setCartas((prev) => prev.map((c, j) => (j === i ? null : c)))
-                        enfocarPosicion(i)
-                        avisar(`Carta quitada de la posición ${i + 1}.`)
-                      }}
-                    >
-                      <Trash2 size={16} />
-                      Quitar
-                    </Button>
+                    {(!esLibre || i === cartas.length - 1) && (
+                      <Button
+                        variant="ghost"
+                        aria-label={
+                          esLibre ? 'Quitar última carta' : `Quitar carta de posición ${i + 1}`
+                        }
+                        onClick={() => {
+                          setCartas((prev) =>
+                            esLibre ? prev.slice(0, -1) : prev.map((c, j) => (j === i ? null : c)),
+                          )
+                          if (esLibre && i === 0)
+                            requestAnimationFrame(() => enfocar(cabecera.current))
+                          else enfocarPosicion(esLibre ? i - 1 : i)
+                          avisar(`Carta quitada de la posición ${i + 1}.`)
+                        }}
+                      >
+                        <Trash2 size={16} />
+                        {esLibre ? 'Quitar última carta' : 'Quitar'}
+                      </Button>
+                    )}
                   </div>
                 </>
               ) : (
@@ -175,32 +183,42 @@ export default function MazoFisico({
           </li>
         ))}
       </ol>
+      {maximo && (
+        <p className="free-limit" role="status">
+          {LIMITE_LIBRE}
+        </p>
+      )}
       <div className="physical-actions">
-        {todas ? (
+        {todas && (
           <Button onClick={terminar}>
             <Check size={18} />
             Ver interpretación
           </Button>
-        ) : (
-          <Button onClick={() => setActiva(cartas.findIndex((c) => c === null))}>
+        )}
+        {(!todas || esLibre) && (
+          <Button
+            disabled={maximo}
+            onClick={() => setActiva(esLibre ? cartas.length : cartas.findIndex((c) => c === null))}
+          >
             <Camera size={18} />
-            Escanear carta <ArrowRight size={16} />
+            {esLibre ? 'Añadir carta' : 'Escanear carta'} <ArrowRight size={16} />
           </Button>
         )}
-        <Button
-          variant="ghost"
-          onClick={() => (identificadas ? setSalida(() => onCancelar) : onCancelar())}
-        >
+        <Button variant="ghost" onClick={abandono.pedirSalida}>
           Abandonar tirada
         </Button>
       </div>
       <p className="privacy-note">
-        La lectura se guarda cuando completas las posiciones y eliges «Ver interpretación».
+        {esLibre
+          ? 'La lectura se guarda cuando eliges «Ver interpretación». Puedes cerrar tu historia desde la primera carta.'
+          : 'La lectura se guarda cuando completas las posiciones y eliges «Ver interpretación».'}
       </p>
       {activa !== null && (
-        <Sheet title={`Identificar · ${nombres[activa]}`} onClose={() => setActiva(null)}>
+        <Sheet title={`Identificar · ${nombrePosicion(activa)}`} onClose={() => setActiva(null)}>
           <p className="physical-step">
-            Posición {activa + 1} de {nombres.length}
+            {esLibre
+              ? `${nombrePosicion(activa)} · Máximo ${MAX_LIBRE} cartas`
+              : `Posición ${activa + 1} de ${nombres.length}`}
           </p>
           <IdentificadorCarta
             permitirInvertidas={invertidas}
@@ -210,29 +228,7 @@ export default function MazoFisico({
           />
         </Sheet>
       )}
-      {salida && (
-        <Sheet title="¿Abandonar esta tirada?" onClose={() => setSalida(null)} narrow>
-          <p>
-            Las cartas asignadas se descartarán. Esta tirada todavía no está guardada en el
-            historial.
-          </p>
-          <div className="dialog-actions">
-            <Button variant="secondary" onClick={() => setSalida(null)}>
-              Seguir con mi tirada
-            </Button>
-            <Button
-              variant="danger"
-              onClick={() => {
-                const continuar = salida
-                setSalida(null)
-                continuar()
-              }}
-            >
-              Descartar tirada
-            </Button>
-          </div>
-        </Sheet>
-      )}
+      <ConfirmarAbandono accion={abandono.salida} onClose={abandono.cerrarSalida} />
     </section>
   )
 }

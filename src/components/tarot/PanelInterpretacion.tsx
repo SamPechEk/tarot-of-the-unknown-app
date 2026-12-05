@@ -105,10 +105,10 @@ export default function PanelInterpretacion({ lectura }: { lectura: Lectura }) {
           )
         })}
       </div>
-      {lectura.cartas.length > 1 && (
+      {(lectura.cartas.length > 1 || lectura.tipo === 'libre') && (
         <section className="joint-reading">
           <p className="eyebrow">LAS CARTAS EN CONJUNTO</p>
-          <h3>El hilo de tu tirada</h3>
+          <h3>{lectura.tipo === 'libre' ? 'La historia de tu lectura' : 'El hilo de tu tirada'}</h3>
           <p>{lecturaConjunta.resumen}</p>
           <div className="keywords">
             {Object.entries(lecturaConjunta.elementos).map(([e, n]) => (
@@ -118,7 +118,9 @@ export default function PanelInterpretacion({ lectura }: { lectura: Lectura }) {
             ))}
           </div>
           <p className="muted">
-            Observa cómo se conectan estas palabras desde el inicio hasta el desenlace:
+            {lectura.tipo === 'libre'
+              ? 'La primera carta abre el relato y la última lo cierra. Lee en orden las palabras de cada carta y observa cómo se desarrolla tu historia:'
+              : 'Observa cómo se conectan estas palabras desde el inicio hasta el desenlace:'}
           </p>
           <ol className="keyword-path">
             {lecturaConjunta.recorrido.map((c, i) => (
@@ -129,6 +131,12 @@ export default function PanelInterpretacion({ lectura }: { lectura: Lectura }) {
               </li>
             ))}
           </ol>
+          {lectura.tipo === 'libre' && lectura.cartas.length > 1 && (
+            <p className="reflection">
+              Del comienzo al cierre, ¿cómo se relacionan «{lecturaConjunta.recorrido[0].palabras}»
+              y «{lecturaConjunta.recorrido.at(-1)!.palabras}» con tu pregunta?
+            </p>
+          )}
         </section>
       )}
       <section className="ai-panel">

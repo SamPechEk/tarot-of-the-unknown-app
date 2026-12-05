@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Layers, ArrowDown, Shuffle } from 'lucide-react'
 import { type Carta, type Lectura, type TipoTirada } from '../data/types'
-import { barajar } from '../lib/baraja'
+import { barajar, iniciarBarajaLibre, sacarCartaLibre, type BarajaLibre } from '../lib/baraja'
 import { leer, guardar } from '../lib/storage'
 import { enfocar } from '../lib/uiContract'
 import { Button, Tabs } from '../components/ui'
 import LecturaView from '../components/tarot/LecturaView'
 import MazoFisico from '../components/tarot/MazoFisico'
+import TiradaLibreDigital from '../components/tarot/TiradaLibreDigital'
 const tipos = [
   { tipo: 'dia', titulo: 'Carta del día', n: '01', texto: 'Una pausa. Un mensaje principal.' },
   {
@@ -16,6 +17,12 @@ const tipos = [
     texto: 'El camino que te trajo hasta aquí.',
   },
   { tipo: 'cruz_celta', titulo: 'Cruz Celta', n: '10', texto: 'Una mirada amplia a tu momento.' },
+  {
+    tipo: 'libre',
+    titulo: 'Tirada libre',
+    n: '↝',
+    texto: 'Pregunta y ve sacando cartas, una por una, hasta que sientas que tienes tu respuesta',
+  },
 ] as const
 export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }) {
   const [tipo, setTipo] = useState<TipoTirada>('tres_cartas')
@@ -29,12 +36,18 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
     invertidas: boolean
   } | null>(null)
   const [pregunta, setPregunta] = useState('')
+  const [libreDigital, setLibreDigital] = useState<{
+    id: string
+    pregunta: string
+    invertidas: boolean
+    inicial: BarajaLibre
+  } | null>(null)
   const [invertidas, setInvertidas] = useState(() => leer<boolean>('invertidas', false) === true)
   const [busy, setBusy] = useState(false)
   const [lectura, setLectura] = useState<Lectura | null>(null)
   const resultado = useRef<HTMLHeadingElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const bloqueado = busy || fisica !== null
+  const bloqueado = busy || fisica !== null || libreDigital !== null
   useEffect(() => () => clearTimeout(timer.current), [])
   function tirar() {
     if (busy) return
@@ -46,15 +59,24 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
     setBusy(true)
     timer.current = setTimeout(
       () => {
-        setLectura({
-          id: crypto.randomUUID(),
-          fechaISO: new Date().toISOString(),
-          tipo,
-          origen: 'digital',
-          pregunta: pregunta.trim(),
-          cartas: barajar(tipo, invertidas),
-          ia: {},
-        })
+        if (tipo === 'libre') {
+          setLectura(null)
+          setLibreDigital({
+            id: crypto.randomUUID(),
+            pregunta: pregunta.trim(),
+            invertidas,
+            inicial: sacarCartaLibre(iniciarBarajaLibre(), invertidas),
+          })
+        } else
+          setLectura({
+            id: crypto.randomUUID(),
+            fechaISO: new Date().toISOString(),
+            tipo,
+            origen: 'digital',
+            pregunta: pregunta.trim(),
+            cartas: barajar(tipo, invertidas),
+            ia: {},
+          })
         setBusy(false)
         requestAnimationFrame(() => {
           enfocar(resultado.current)
@@ -102,7 +124,9 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
             >
               <span className="type-number">
                 {t.n}
-                <small>{t.n === '01' ? 'CARTA' : 'CARTAS'}</small>
+                <small>
+                  {t.tipo === 'libre' ? 'A TU RITMO' : t.n === '01' ? 'CARTA' : 'CARTAS'}
+                </small>
               </span>
               <strong>{t.titulo}</strong>
               <span>{t.texto}</span>
@@ -145,20 +169,35 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
                 </small>
               </span>
             </label>
-            <Button onClick={tirar} busy={busy} disabled={fisica !== null}>
+            <Button onClick={tirar} busy={busy} disabled={fisica !== null || libreDigital !== null}>
               <Shuffle size={18} />
               {modo === 'fisico'
                 ? 'Preparar mi tirada'
                 : busy
                   ? 'Barajando…'
-                  : lectura
-                    ? 'Volver a barajar'
-                    : 'Barajar y comenzar'}
+                  : libreDigital
+                    ? 'Lectura en curso'
+                    : tipo === 'libre'
+                      ? 'Sacar una carta'
+                      : lectura
+                        ? 'Volver a barajar'
+                        : 'Barajar y comenzar'}
             </Button>
           </div>
         </div>
       </section>
-      {fisica ? (
+      {libreDigital ? (
+        <TiradaLibreDigital
+          key={libreDigital.id}
+          {...libreDigital}
+          onCancelar={() => setLibreDigital(null)}
+          onFicha={onFicha}
+          onCompletar={(nueva) => {
+            setLibreDigital(null)
+            setLectura(nueva)
+          }}
+        />
+      ) : fisica ? (
         <MazoFisico
           key={fisica.id}
           {...fisica}
@@ -179,6 +218,10 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
               <>
                 Las cartas de <em>tu mazo.</em>
               </>
+            ) : lectura.tipo === 'libre' ? (
+              <>
+                Tu historia, <em>carta a carta.</em>
+              </>
             ) : (
               <>
                 Descúbrelas <em>a tu ritmo.</em>
@@ -188,7 +231,7 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
           <LecturaView
             key={lectura.id}
             lectura={lectura}
-            bocaAbajo={lectura.origen !== 'fisico'}
+            bocaAbajo={lectura.origen !== 'fisico' && lectura.tipo !== 'libre'}
             guardarAlCompletar
             onFicha={onFicha}
           />
@@ -199,7 +242,11 @@ export default function TiradasPage({ onFicha }: { onFicha: (c: Carta) => void }
           <p>
             No hay prisa por conocer la respuesta.
             <br />
-            <span>Tus lecturas se guardan cuando revelas todas las cartas.</span>
+            <span>
+              {tipo === 'libre'
+                ? 'En la tirada libre, tú decides cuándo terminar y guardar.'
+                : 'Tus lecturas se guardan cuando revelas todas las cartas.'}
+            </span>
           </p>
         </div>
       )}

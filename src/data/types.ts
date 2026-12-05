@@ -3,7 +3,7 @@ import datos from './cartas.json'
 export type Carta = (typeof datos.cartas)[number]
 export const cartas: Carta[] = datos.cartas
 export type Orientacion = 'derecho' | 'invertida'
-export type TipoTirada = 'dia' | 'tres_cartas' | 'cruz_celta' | 'escaneo'
+export type TipoTirada = 'dia' | 'tres_cartas' | 'cruz_celta' | 'escaneo' | 'libre'
 export type Modo = 'clasica' | 'sombra' | 'consejo' | 'libre'
 export type CartaLectura = { cartaId: string; orientacion: Orientacion; posicion: string }
 export type RespuestaIA = { texto: string; modelo: string; cached?: boolean }
@@ -29,4 +29,10 @@ export const nombresTirada: Record<TipoTirada, string> = {
   tres_cartas: 'Pasado · Presente · Futuro',
   cruz_celta: 'Cruz Celta',
   escaneo: 'Carta escaneada',
+  libre: 'Tirada libre',
+}
+export function tituloLectura(lectura: Pick<Lectura, 'tipo' | 'cartas'>) {
+  return lectura.tipo === 'libre'
+    ? `Tirada libre (${lectura.cartas.length} ${lectura.cartas.length === 1 ? 'carta' : 'cartas'})`
+    : nombresTirada[lectura.tipo]
 }

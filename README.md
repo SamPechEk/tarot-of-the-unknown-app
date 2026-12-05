@@ -81,10 +81,12 @@ dirección de conexión cada 10 minutos para contener consumo accidental.
 
 - **Inicio:** carta determinística por fecha local, siempre al derecho. Se
   revela una vez al día y cambia al cruzar la medianoche, incluso sin recargar.
-- **Tiradas:** 1, 3 o 10 cartas. Fisher–Yates sin repeticiones, invertidas
+- **Tiradas:** Carta del día (1), Pasado · Presente · Futuro (3), Cruz Celta (10)
+  y **Tirada libre** (de 1 a 10 cartas, una por una), en modo digital o físico.
+  Fisher–Yates sin repeticiones, invertidas
   opcionales con probabilidad de 30 %, revelado individual o completo. La Cruz
   Celta incluye mapa de posiciones y lista de cartas. El guardado ocurre una
-  sola vez al revelar toda la tirada.
+  sola vez al revelar toda una tirada fija; la libre se guarda al terminar.
 - **Escanear:** cámara trasera bajo permiso explícito o archivo de hasta 20 MB.
   dHash 64 bits e histograma RGB de 64 bins en un Worker comparan las firmas de
   las 78 cartas al derecho e invertidas. Se muestran tres candidatas; siempre
@@ -94,7 +96,8 @@ dirección de conexión cada 10 minutos para contener consumo accidental.
   fichas con ambos significados y giro visual.
 - **Historial:** diario local, reapertura completa, respuestas IA asociadas y
   eliminación individual o total con confirmación accesible.
-- **Aprende:** cinco secciones introductorias; acceso en la cabecera junto al tema.
+- **Aprende:** seis secciones introductorias, incluida la tirada libre;
+  acceso en la cabecera junto al tema.
 
 Los modos offline Clásica, Sombra y Consejo reutilizan los textos literales del
 JSON. Las preguntas reflexivas se construyen a partir de esas palabras clave,
@@ -137,6 +140,47 @@ Para probar en local: `npm run dev` y abre `/tiradas`. Para el móvil, abre
 o localhost; la selección manual y la subida de fotos permiten probar el flujo
 sin acceso a cámara. Las pruebas y sus límites están en
 [VERIFICACION-MAZO-FISICO.md](VERIFICACION-MAZO-FISICO.md).
+
+## Tirada libre
+
+Una pregunta abierta y una secuencia sin posiciones prefijadas. Saca cartas hasta
+que sientas que tienes tu respuesta; puedes parar desde la primera. Como límite
+de la app, cada lectura admite **hasta 10 cartas**, sin repetir ninguna.
+
+1. En **Tiradas**, elige **Tirada libre**, escribe tu pregunta opcional y decide
+   si incluir invertidas. Elige uno de los dos modos habituales.
+2. Con **Barajar en la app**, pulsa **Sacar una carta**. Se baraja el mazo una
+   vez y cada pulsación posterior toma una carta del mazo restante, boca abajo.
+   Tócala para revelarla y vuelve a tocar su imagen o **Ver ficha** para consultar
+   sus textos completos. Las cartas se leen como **Carta 1**, **Carta 2**…
+3. **Deshacer última carta** quita únicamente la última y la devuelve a la parte
+   superior del mazo restante. **Terminar lectura** está disponible desde una
+   carta y muestra la interpretación completa, revelando las que sigan boca abajo.
+4. Con **Usar mi mazo físico**, pulsa **Preparar mi tirada** y después **Añadir
+   carta**. Usa la cámara, sube una foto o selecciona manualmente; confirma carta
+   y orientación. La secuencia crece solo al confirmar, sin ranuras fijas.
+   Puedes reescanear cualquier carta o **Quitar última carta**; los duplicados se
+   bloquean. **Ver interpretación** está disponible desde la primera carta.
+5. Al llegar a diez, el botón de añadir/sacar queda deshabilitado con un aviso.
+   Puedes deshacer la última o terminar. **Abandonar tirada** pide confirmación
+   propia si quedan cartas, también al navegar dentro de la app; no guarda el borrador.
+
+Revelar o identificar cartas no guarda lecturas parciales. Solo terminar guarda
+el tipo `libre`, la pregunta, el orden y las orientaciones. El Historial muestra
+**Tirada libre (N cartas)** y **Mazo físico** cuando corresponda, y reabre todo.
+
+La interpretación conjunta sigue la secuencia como una historia: palabras clave
+de la primera a la última, elementos, Mayores/Menores e invertidas. Los modos
+Clásica, Sombra y Consejo conservan los textos del JSON. La IA opcional recibe
+ese mismo orden y una indicación de leer una historia sin posiciones fijas.
+En **Aprende** encontrarás cuándo usarla y cuándo cerrar la lectura.
+
+Para probar: `npm install && npm run dev` y abre
+`http://localhost:3000/tiradas`. En el móvil, abre
+`https://totuapp.netlify.app/tiradas`. La selección manual permite comprobar el
+flujo físico sin permiso de cámara. Tras una primera carga completa, ambos modos
+y su interpretación local funcionan sin conexión. Los resultados están en
+[VERIFICACION-TIRADA-LIBRE.md](VERIFICACION-TIRADA-LIBRE.md).
 
 ## PWA y privacidad
 

@@ -95,6 +95,30 @@ it('sin clave devuelve 503 JSON controlado, conservando la guía offline', async
   expect(res.status).toBe(503)
   expect(((await res.json()) as { error: string }).error).toContain('sin conexión')
 })
+it('acepta una tirada libre y envía la secuencia con sus textos originales a Gemini', async () => {
+  const fetcher = vi.fn<typeof fetch>().mockImplementation(async () => exito())
+  const api = crearApiNetlify({ apiKey: 'prueba', fetcher })
+  const res = await api(
+    request({
+      tipoTirada: 'libre',
+      modo: 'clasica',
+      pregunta: 'Mi pregunta abierta',
+      cartas: [
+        { nombre: mazo[0].nombre, orientacion: 'derecho', posicion: 'Carta 1' },
+        { nombre: mazo[1].nombre, orientacion: 'invertida', posicion: 'Carta 2' },
+      ],
+    }),
+    'ip-prueba',
+  )
+  expect(res.status).toBe(200)
+  expect(fetcher).toHaveBeenCalledTimes(1)
+  const enviada = JSON.parse(String(fetcher.mock.calls[0][1]?.body))
+  expect(enviada.systemInstruction.parts[0].text).toContain('como una historia que se desarrolla')
+  const contenido = enviada.contents[0].parts[0].text
+  expect(contenido.indexOf('Carta 1')).toBeLessThan(contenido.indexOf('Carta 2'))
+  expect(contenido).toContain(mazo[0].al_derecho)
+  expect(contenido).toContain(mazo[1].invertida)
+})
 it('rechaza JSON corrupto, payload grande y cartas inventadas sin consultar al proveedor', async () => {
   const fetcher = vi.fn<typeof fetch>()
   const api = crearApiNetlify({ apiKey: 'prueba', fetcher })

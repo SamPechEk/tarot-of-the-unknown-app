@@ -29,6 +29,8 @@ export default function LecturaView({
       if (guardarLectura(lectura))
         avisar('Tu lectura se guardó en el historial.', `guardada-${lectura.id}`)
       enfocar(panel.current)
+      if (lectura.tipo === 'libre')
+        panel.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
     }
   }, [todas, guardarAlCompletar, lectura])
   function revelar(id: string) {
@@ -65,7 +67,9 @@ export default function LecturaView({
           </div>
         </section>
       )}
-      <div className={`spread-grid spread-${lectura.cartas.length}`}>
+      <div
+        className={`spread-grid ${lectura.tipo === 'libre' && lectura.cartas.length > 1 ? 'spread-libre' : `spread-${lectura.cartas.length}`}`}
+      >
         {lectura.cartas.map((c, i) => {
           const carta = cartaPorId(c.cartaId),
             abierta = reveladas.includes(c.cartaId)

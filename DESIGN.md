@@ -75,6 +75,27 @@ asignaciones. Historial usa una insignia discreta para el origen físico y conse
 las entradas antiguas como digitales. Las pruebas cubren reemplazo, eliminación,
 duplicados, cancelación de salida, foco, guardado único, reapertura y uso offline.
 
+### Tirada libre
+
+La cuarta opción ofrece una secuencia abierta de hasta diez cartas en ambos
+modos. Las etiquetas «Carta 1»… muestran el orden sin asignar significados a
+posiciones fijas. En digital se comparte el reverso y volteo 3D de `CartaVisual`;
+al revelar, la misma imagen abre la ficha. El foco acompaña la nueva carta y el
+cierre lleva a la interpretación completa. Los controles de sacar, deshacer y
+terminar usan los estados y dimensiones del sistema.
+
+El mazo digital conserva un Fisher–Yates por lectura y consume su lista restante.
+Deshacer devuelve la última carta a esa lista. En físico, `MazoFisico` reutiliza
+el identificador y añade la siguiente posición solo al confirmar una carta.
+Ambos modos muestran el límite de diez y permiten cerrar desde la primera.
+El borrador no se guarda al revelar ni identificar: solo al terminar. La salida
+protegida se comparte mediante `useAbandonoBorrador` y `ConfirmarAbandono`.
+
+La interpretación conjunta presenta el orden de palabras clave como historia,
+con las estadísticas existentes de elementos, Mayores/Menores e invertidas.
+El Historial incluye la cantidad de cartas y conserva la insignia física.
+Los textos literales y las imágenes del mazo se mantienen sin cambios.
+
 1. **Critique:** revisión del scaffold y primera pasada de la app completa;
    jerarquía editorial, seis rutas, estados y accesos sin menús ocultos.
 2. **Simplify:** galería reutilizada en Guía y selección manual; una sola ficha,

@@ -2876,3 +2876,101 @@ blockquote p {
   margin: 0 0 6px;
   font-size: 0.6rem;
 }
+/* Tirada libre: secuencia abierta hasta diez cartas, sin posiciones prefijadas. */
+.spread-types {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.free-reading {
+  margin-top: 36px;
+}
+.free-reading > h2 {
+  margin: 22px 0 12px;
+  font-size: 2.5rem;
+}
+.free-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  max-width: 650px;
+  margin: 0 0 24px;
+}
+.free-count {
+  color: var(--accent);
+  font-size: 0.8rem;
+  margin: 24px 0;
+}
+.spread-libre {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 780px;
+  gap: 26px;
+}
+.free-sequence .spread-position {
+  font-family: Inter, sans-serif;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.free-sequence .spread-position:focus,
+.free-actions:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+.free-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 16px;
+}
+.free-limit {
+  padding: 12px 16px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  background: var(--subtle);
+  color: var(--accent);
+  font-size: 0.8rem;
+  border-radius: 5px;
+}
+.free-reading > .privacy-note {
+  text-align: center;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .spread-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .spread-types {
+    grid-template-columns: 1fr;
+  }
+  .spread-libre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 18px;
+  }
+  .free-reading > h2 {
+    font-size: 2.2rem;
+  }
+  .free-actions {
+    flex-direction: column;
+  }
+  .free-actions .button {
+    width: 100%;
+  }
+  .free-hint,
+  .free-limit {
+    font-size: 0.78rem;
+  }
+  .spread-libre .back-emblem {
+    width: 60px;
+    height: 70px;
+    margin-bottom: 8px;
+  }
+  .spread-libre .back-emblem svg {
+    width: 40px;
+    height: 40px;
+  }
+  .spread-libre .back-name {
+    font-size: 1.1rem;
+  }
+  .spread-libre .back-star {
+    margin-top: 10px;
+  }
+}

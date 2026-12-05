@@ -22,6 +22,11 @@ export const lecciones = [
   {
     titulo: 'Glosario esencial',
     texto:
-      'Mazo: conjunto de 78 cartas. Palo: cada una de las cuatro familias de los Arcanos Menores. Tirada: disposición de cartas con posiciones definidas. Al derecho e invertida: orientación de una carta. Trabajo de sombra: reflexión sobre aspectos que podrías estar evitando. La lectura es una herramienta personal de reflexión.',
+      'Mazo: conjunto de 78 cartas. Palo: cada una de las cuatro familias de los Arcanos Menores. Tirada: disposición de cartas con posiciones definidas o como una secuencia libre. Al derecho e invertida: orientación de una carta. Trabajo de sombra: reflexión sobre aspectos que podrías estar evitando. La lectura es una herramienta personal de reflexión.',
+  },
+  {
+    titulo: 'La tirada libre: una historia abierta',
+    texto:
+      'La tirada libre no parte de posiciones fijas: formula una pregunta abierta con tus palabras y saca cartas una por una. Úsala cuando quieras explorar un tema sin un esquema previo. Lee la secuencia como una historia y detente cuando la respuesta se sienta completa o las cartas empiecen a repetirse en tema. Puedes parar desde la primera carta; en esta app el máximo es de diez. El modo digital y el mazo físico permiten deshacer la última carta antes de terminar.',
   },
 ]

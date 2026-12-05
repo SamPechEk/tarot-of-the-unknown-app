@@ -6,12 +6,14 @@ export default function CartaVisual({
   revelada = true,
   invertida = false,
   onReveal,
+  onSelect,
   className = '',
 }: {
   carta: Carta
   revelada?: boolean
   invertida?: boolean
   onReveal?: () => void
+  onSelect?: () => void
   className?: string
 }) {
   const contenido = (
@@ -56,6 +58,15 @@ export default function CartaVisual({
       className={`tarot-card ${className}`}
       onClick={onReveal}
       aria-label="Revelar carta"
+    >
+      {contenido}
+    </button>
+  ) : onSelect ? (
+    <button
+      type="button"
+      className={`tarot-card ${className}`}
+      onClick={onSelect}
+      aria-label={`Ver ficha de ${carta.nombre}`}
     >
       {contenido}
     </button>
