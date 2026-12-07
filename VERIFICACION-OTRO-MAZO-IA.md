@@ -29,7 +29,9 @@ offline, cancelación y descarte de respuestas tardías, máximo de 20 MB y cám
 con permiso explícito y vista previa antes de enviar. Incluyen revisión AA con
 axe y comprobaciones de ancho y almacenamiento sin fotos ni claves.
 
-La suite completa termina con **61/61 pruebas de navegador correctas**. Las siete
+La suite general termina con **61 pruebas de navegador correctas y una omitida**:
+el caso remoto de cámara requiere sus variables y se ejecuta por separado, con
+**1/1 correcto contra el proveedor real**. Las siete
 pruebas nuevas se repitieron contra Netlify con **7/7 correctas**, en 360/430 px.
 La API de esas pruebas de interfaz está simulada; la medición siguiente sí usa el
 proveedor real. Lint, formato, auditoría de secretos e integridad también pasan.
@@ -151,8 +153,33 @@ Sin esas variables el caso remoto se omite en la suite normal para no consumir
 el proveedor ni depender de fotos privadas; se ejecuta explícitamente al validar
 el despliegue. Las evidencias detalladas y las fotografías no se suben al repo.
 
-La medición del despliegue y los resultados finales de la regresión se completarán
-tras publicar la corrección.
+Se ejecutó esa regresión contra el despliegue de la corrección `ca82a3a`, a 360 px,
+con captura manual y una fotografía real del Kitten Tarot recibida en
+`Desktop.zip`: se aisló el Cinco de Oros de la foto de cartas sobre una mesa.
+No se utilizó una lámina digital para esta prueba. La cámara es un stream
+controlado de Chromium; **no se ha probado el hardware de un teléfono**.
+
+| Medición de cámara publicada  | Resultado                                                     |
+| ----------------------------- | ------------------------------------------------------------- |
+| Endpoint real                 | `https://totuapp.netlify.app/api/identificar`                 |
+| JPEG que salió del cliente    | **585×1024 px, 80 507 bytes**                                 |
+| Respuesta HTTP                | **200**                                                       |
+| Identificación                | **`identificada: true`**                                      |
+| Carta esperada y recibida     | **`T68_FiveOfPentacles` (Cinco de Oros)**                     |
+| Orientación                   | Al derecho                                                    |
+| Confianza declarada           | **95/100**                                                    |
+| Modelo observado              | `gemini-3.5-flash-lite`                                       |
+| Solicitudes reales / aciertos | **1 / 1**, sin repetir la solicitud para mejorar el resultado |
+
+La interfaz mostró también la candidata equivalente del dataset antes de
+confirmar. Una muestra prueba este camino de transporte y reconocimiento; no es
+una estimación de precisión general ni sustituye pruebas de cámara en móviles.
+
+La regresión completa quedó en **80/80 unitarias**, **61 e2e generales correctas**
+y el caso remoto omitido en esa ejecución, después **1/1 e2e remoto correcto**
+ejecutado expresamente. Pasan build, lint, formato y auditoría de secretos.
+Las pruebas generales incluyen cámara local, galería, tiradas físicas y digitales,
+duplicados, orientación, Historial y viewports de 360/430 px.
 
 ### Prueba manual
 

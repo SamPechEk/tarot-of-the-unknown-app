@@ -47,7 +47,17 @@ test('cámara → JPEG completo → endpoint con Gemini real', async ({ page }, 
         value: {
           getUserMedia: async () => {
             estado.permisos++
-            return canvas.captureStream(30)
+            const stream = canvas.captureStream(30)
+            // Una cámara sigue entregando frames aunque el motivo esté quieto.
+            const reloj = setInterval(() => ctx.fillRect(0, 0, 1, 1), 33)
+            for (const track of stream.getTracks()) {
+              const stop = track.stop.bind(track)
+              track.stop = () => {
+                clearInterval(reloj)
+                stop()
+              }
+            }
+            return stream
           },
         },
       })
