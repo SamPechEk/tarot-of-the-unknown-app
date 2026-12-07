@@ -16,11 +16,37 @@ export async function prepararFotoIA(blob: Blob, region?: Region): Promise<Petic
     )
   }
   try {
-    const r = region || { x: 0, y: 0, ancho: imagen.width, alto: imagen.height }
+    const completa = { x: 0, y: 0, ancho: imagen.width, alto: imagen.height }
+    // Como en el worker, el encuadre es normalizado. La cámara ya recortada usa 0,0,1,1.
+    let r = region
+      ? {
+          x: region.x * imagen.width,
+          y: region.y * imagen.height,
+          ancho: region.ancho * imagen.width,
+          alto: region.alto * imagen.height,
+        }
+      : completa
+    const escalaRecorte = Math.min(1, 1024 / Math.max(r.ancho, r.alto))
+    if (
+      !Object.values(r).every(Number.isFinite) ||
+      r.x < 0 ||
+      r.y < 0 ||
+      r.x + r.ancho > imagen.width ||
+      r.y + r.alto > imagen.height ||
+      r.ancho < Math.max(50, imagen.width * 0.1) ||
+      r.alto < Math.max(50, imagen.height * 0.1) ||
+      Math.round(r.ancho * escalaRecorte) < 50 ||
+      Math.round(r.alto * escalaRecorte) < 50
+    )
+      r = completa
     const escala = Math.min(1, 1024 / Math.max(r.ancho, r.alto))
     const canvas = document.createElement('canvas')
     canvas.width = Math.max(1, Math.round(r.ancho * escala))
     canvas.height = Math.max(1, Math.round(r.alto * escala))
+    if (canvas.width < 50 || canvas.height < 50)
+      throw new FotoNoPreparada(
+        'La foto es demasiado pequeña. Usa una imagen de al menos 50 × 50 px o elige tu carta manualmente.',
+      )
     const ctx = canvas.getContext('2d')
     if (!ctx)
       throw new FotoNoPreparada('No se pudo preparar la foto. Puedes elegir la carta manualmente.')

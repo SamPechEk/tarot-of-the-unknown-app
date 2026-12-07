@@ -308,6 +308,10 @@ test('otro mazo con cámara: permiso explícito, vista previa y envío solo al u
   let peticiones = 0
   await page.route('**/api/identificar', async (r) => {
     peticiones++
+    const jpeg = Buffer.from(r.request().postDataJSON().imagen, 'base64')
+    const meta = await sharp(jpeg).metadata()
+    expect([meta.width, meta.height]).toEqual([585, 1024])
+    expect(jpeg.length).toBeGreaterThan(5000)
     await r.fulfill({ json: resultado() })
   })
   await page.setViewportSize({ width: 360, height: 900 })

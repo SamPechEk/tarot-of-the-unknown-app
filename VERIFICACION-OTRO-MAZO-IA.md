@@ -21,7 +21,7 @@ Base: `main` en `d6debc7`. `npm install` y build inicial correctos antes de edit
 
 ## Validación técnica
 
-El build y las 70 pruebas Vitest pasan. Las siete pruebas nuevas de Playwright
+El build y las 80 pruebas Vitest pasan. Las siete pruebas nuevas de Playwright
 pasan en 360/430 px: equivalencia, compresión real de una imagen grande, corrección
 de orientación, derecho forzado, duplicados y reasignación propia, mezcla con
 selección manual, reapertura y procedencia, incertidumbre, cuota simulada, red,
@@ -107,6 +107,54 @@ genérico y nunca su contenido privado. El aviso de la cámara se adapta al mét
 el modo IA no conserva el texto que promete análisis exclusivamente local.
 
 ## Cómo probar
+
+### Corrección del recorte de cámara
+
+Se confirmó la causa del fallo de cámara: `CamaraScanner` entrega una foto ya
+recortada de 720×1260 y la región **normalizada** `{ x: 0, y: 0, ancho: 1, alto: 1 }`.
+El worker local la convierte a píxeles, pero `prepararFotoIA` la trataba como un
+recorte literal de 1×1 px. La galería no pasaba región y por eso conservaba la foto.
+La prueba anterior de cámara simulaba la respuesta del proveedor y no comprobaba
+las dimensiones enviadas; no demostraba reconocimiento real por esa ruta.
+
+El cliente ahora multiplica la región por las dimensiones del bitmap. Si el
+recorte es inválido, queda fuera de la imagen, mide menos de 50 px por lado o del
+10 % de la imagen, utiliza la foto completa. Comprueba también el tamaño después
+de reducir a 1024: si ni la imagen completa puede alcanzar 50×50, no la envía.
+La prueba de región completa demuestra que el JPEG de cámara es idéntico al de
+galería para la misma imagen: **585×1024 px**, no 1×1. El worker, el endpoint y el
+umbral 75 no se modifican.
+
+Diez pruebas unitarias ejecutan `prepararFotoIA` con Canvas e ImageBitmap nativos
+en Chromium, decodifican su JPEG y comprueban tamaño, región y contenido. Incluyen
+la región exacta de cámara, un recorte parcial, límites de 50 px y 10 %, datos
+inválidos y originales demasiado pequeños. El test de cámara existente ahora
+comprueba también las dimensiones y el peso del JPEG enviado, aunque simule la IA.
+Esas unidades usan el mismo Chromium de las pruebas e2e (`CHROMIUM_PATH` o
+`/usr/bin/chromium`), sin añadir dependencias ni simular la codificación JPEG.
+
+La regresión con proveedor real está en `camara-gemini-real.spec.ts`. Requiere una
+fotografía y el ID esperado fuera del repo. Alimenta un stream de cámara
+controlado con esa fotografía, alineada dentro de la guía; pulsa Capturar y Usar
+esta foto. **No intercepta ni simula `/api/identificar`**. Verifica el JPEG enviado
+y exige HTTP 200, `identificada: true` y el `cartaId` esperado. No equivale a probar
+hardware de cámara de un teléfono.
+
+```bash
+PLAYWRIGHT_BASE_URL=https://totuapp.netlify.app \
+PRUEBA_CAMARA_REAL_FOTO=/ruta/fotografia.jpg \
+PRUEBA_CAMARA_REAL_CARTA=T68_FiveOfPentacles \
+npm run test:e2e -- camara-gemini-real.spec.ts
+```
+
+Sin esas variables el caso remoto se omite en la suite normal para no consumir
+el proveedor ni depender de fotos privadas; se ejecuta explícitamente al validar
+el despliegue. Las evidencias detalladas y las fotografías no se suben al repo.
+
+La medición del despliegue y los resultados finales de la regresión se completarán
+tras publicar la corrección.
+
+### Prueba manual
 
 `npm install && npm run dev`; abre `http://localhost:3000/escanear` y selecciona
 «Otro mazo (IA)». Para usar Gemini localmente configura la clave solo en el `.env`
