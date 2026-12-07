@@ -39,6 +39,10 @@ conserva los cuatro PNG originales aportados. No se añadieron dependencias.
 - Instalación y build inicial: correctos. Build con la integración: correcto,
   sin errores de TypeScript.
 - `npm test`: **99/99 correctas**.
+- Suite completa final de navegador: **91 correctas y 1 omitida**, de 92.
+  La omitida es la prueba opcional anterior de cámara con Gemini real, que necesita
+  una foto y variables explícitas. Se actualizó la prueba de la ficha para distinguir
+  su imagen frontal del nuevo reverso; el giro y el foco siguen verificados.
 - Pruebas específicas nuevas: **8/8 correctas**. Verifican los 15 recursos HTTP
   200, medidas y hashes de los iconos después del build, manifiesto, etiquetas
   sociales, reverso en Inicio y tiradas 1/3/10/libre, ranuras físicas, ambas páginas
@@ -59,6 +63,17 @@ conserva los cuatro PNG originales aportados. No se añadieron dependencias.
 - No quedan clases `back-emblem`, `back-name`, `back-star`, `back-corner` ni el
   pseudo-elemento decorativo del reverso. Lint, formato y auditoría de secretos:
   correctos.
+
+## Comprobación de la web publicada
+
+En `https://totuapp.netlify.app` se descargaron los **15 recursos** con HTTP 200
+y se compararon con el ZIP: todos conservan exactamente los mismos bytes.
+También se verificaron el manifiesto maskable y las etiquetas sociales publicadas.
+Chromium completó **3 pruebas de interfaz reales en la web publicada**: las seis
+referencias a 360 px, ambas tarjetas de Créditos y el recorrido sin conexión con
+los 15 recursos y ocho tarjetas. El cliente HTTP de Playwright no alcanzó el sitio
+desde este entorno; para los archivos y metadatos se usó el cliente HTTP de Python,
+que sí accede por la conexión disponible. La verificación no simula esas descargas.
 
 ## Revisión visual y alcance
 
