@@ -2,14 +2,16 @@ import { cartaPorId, type PeticionIdentificar, type RespuestaIdentificar } from 
 import type { Region } from './scannerImagen'
 import { avisoIA, mensajeErrorIA } from './iaClient'
 
+class FotoNoPreparada extends Error {}
+
 export async function prepararFotoIA(blob: Blob, region?: Region): Promise<PeticionIdentificar> {
   if (blob.size > 20 * 1024 * 1024)
-    throw new Error('La foto es muy grande. Elige una imagen de hasta 20 MB.')
+    throw new FotoNoPreparada('La foto es muy grande. Elige una imagen de hasta 20 MB.')
   let imagen: ImageBitmap
   try {
     imagen = await createImageBitmap(blob, { imageOrientation: 'from-image' })
   } catch {
-    throw new Error(
+    throw new FotoNoPreparada(
       'No pudimos abrir la foto. Prueba un JPG, PNG o WebP o elige tu carta manualmente.',
     )
   }
@@ -20,13 +22,14 @@ export async function prepararFotoIA(blob: Blob, region?: Region): Promise<Petic
     canvas.width = Math.max(1, Math.round(r.ancho * escala))
     canvas.height = Math.max(1, Math.round(r.alto * escala))
     const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('No se pudo preparar la foto. Puedes elegir la carta manualmente.')
+    if (!ctx)
+      throw new FotoNoPreparada('No se pudo preparar la foto. Puedes elegir la carta manualmente.')
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(imagen, r.x, r.y, r.ancho, r.alto, 0, 0, canvas.width, canvas.height)
     const jpeg = canvas.toDataURL('image/jpeg', 0.8)
     if (!jpeg.startsWith('data:image/jpeg;base64,') || jpeg.length > 1900000)
-      throw new Error(
+      throw new FotoNoPreparada(
         'No pudimos reducir la foto. Prueba otra imagen o elige tu carta manualmente.',
       )
     return { mimeType: 'image/jpeg', imagen: jpeg.split(',')[1] }
@@ -77,10 +80,7 @@ export async function identificarFotoIA(
     return d
   } catch (e) {
     if (signal.aborted) throw new DOMException('Cancelado', 'AbortError')
-    if (
-      e instanceof Error &&
-      (e.message.startsWith(avisoIA) || /foto|imagen|JPG|carta manualmente/.test(e.message))
-    )
+    if (e instanceof FotoNoPreparada || (e instanceof Error && e.message.startsWith(avisoIA)))
       throw e
     throw new Error(avisoIA)
   } finally {

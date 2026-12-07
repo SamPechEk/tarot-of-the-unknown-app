@@ -13,6 +13,7 @@ export default function CamaraScanner({
   habilitada = true,
   reinicio = 0,
   onActiveChange,
+  analisisRemoto = false,
 }: {
   onCapture: (blob: Blob, encuadre: Region) => void
   disabled: boolean
@@ -20,6 +21,7 @@ export default function CamaraScanner({
   habilitada?: boolean
   reinicio?: number
   onActiveChange?: (activa: boolean) => void
+  analisisRemoto?: boolean
 }) {
   const video = useRef<HTMLVideoElement>(null),
     marco = useRef<HTMLDivElement>(null),
@@ -358,8 +360,9 @@ export default function CamaraScanner({
         )}
       </div>
       <p className="privacy-note">
-        La cámara se usa únicamente para reconocer tu carta. La imagen se analiza en este
-        dispositivo y no se envía a ningún servidor.
+        {analisisRemoto
+          ? 'La cámara se usa para reconocer tu carta. Solo al usar la foto se envía a Gemini para identificarla.'
+          : 'La cámara se usa únicamente para reconocer tu carta. La imagen se analiza en este dispositivo y no se envía a ningún servidor.'}
       </p>
       {error && (
         <p role="status" className="inline-error">

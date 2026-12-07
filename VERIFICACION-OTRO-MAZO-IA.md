@@ -29,6 +29,13 @@ offline, cancelación y descarte de respuestas tardías, máximo de 20 MB y cám
 con permiso explícito y vista previa antes de enviar. Incluyen revisión AA con
 axe y comprobaciones de ancho y almacenamiento sin fotos ni claves.
 
+La suite completa termina con **61/61 pruebas de navegador correctas**. Las siete
+pruebas nuevas se repitieron contra Netlify con **7/7 correctas**, en 360/430 px.
+La API de esas pruebas de interfaz está simulada; la medición siguiente sí usa el
+proveedor real. Lint, formato, auditoría de secretos e integridad también pasan.
+El SHA-256 de `cartas.json` sigue siendo
+`82615bd4d9abab2c9132d61245d3b5864e586a5b5a1da149bc6c64e98848beb8`.
+
 Las pruebas de transporte con proveedor simulado no demuestran por sí solas que
 un modelo remoto acepte imágenes. Se distinguirán de las peticiones reales.
 
@@ -44,6 +51,60 @@ propio. En cada grupo siete conservan su imagen y tres reciben giro, inversión 
 poca luz sintéticos. Los originales, recortes, manifiestos y respuestas se mantienen fuera
 del repositorio; aquí se publicarán únicamente las métricas resumidas. Este banco
 no sustituye la medición pedida con diez fotografías reales por mazo.
+
+Se hizo **una solicitud por muestra, sin repetir para mejorar el resultado**, al
+endpoint publicado del commit `7348442`. Un error o una carta no identificada
+contaría como fallo. Las veinte peticiones devolvieron HTTP 200:
+
+| Banco disponible     | Top-1 | Orientación correcta | Composición                                                       |
+| -------------------- | ----- | -------------------- | ----------------------------------------------------------------- |
+| Kitten Tarot         | 10/10 | 10/10                | 7 recortes frontales, 1 invertida, 1 giro de 12°, 1 oscurecida    |
+| Tarot of the Unknown | 10/10 | 10/10                | 7 originales digitales, 1 invertida, 1 giro de −12°, 1 oscurecida |
+
+Los giros, inversiones y cambios de luz son sintéticos. No hubo fallos de identidad
+u orientación en este banco pequeño. Las diez cartas del Kitten proceden de una
+sola lámina con títulos legibles: **esto no demuestra un 100 % de acierto con el
+mazo físico en condiciones reales**. Queda pendiente ese banco de fotos de celular.
+
+Los JPEG enviados pesaron entre **21 753 y 61 691 bytes**, sin contar el envoltorio
+base64/JSON. Se observaron 17 respuestas de `gemini-3.5-flash-lite` y tres de
+`gemini-3.1-flash-lite`. La orientación invertida se probó en ambos mazos.
+
+## Compatibilidad de imagen y respaldo
+
+Las fichas oficiales de Google declaran entrada de imagen y salida estructurada
+para los tres modelos de la cadena:
+
+| Modelo                                                                                 | Compatibilidad documentada | Uso real observado en el banco                                                  |
+| -------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------- |
+| [gemini-3.5-flash-lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) | Imagen y JSON estructurado | 17 respuestas con imagen                                                        |
+| [gemini-3.1-flash-lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) | Imagen y JSON estructurado | 3 respuestas con imagen                                                         |
+| [gemini-3.6-flash](https://aistudio.google.com/docs/models/gemini-3.6-flash)           | Imagen y JSON estructurado | No fue necesario llegar al tercero; no se afirma una llamada real a este modelo |
+
+Las pruebas del transporte ejercitan los tres modelos con `inlineData` y el salto
+en orden tras rechazos de imagen, cuota, timeout y respuesta vacía. Esto es
+independiente de la compatibilidad documentada y de las dos versiones observadas
+en solicitudes reales. Las credenciales inválidas no se reintentan ni se exponen.
+
+## Controles negativos
+
+Cuota del proveedor, sin conexión y red fallida están cubiertos en pruebas
+simuladas, con salida local/manual y sin carga infinita. Al iniciar el control real
+sin carta, el propio proxy devolvió **HTTP 429** tras veinte consultas: el banco
+se detuvo. Se esperó a que venciera la ventana del límite y se hicieron los
+controles reales siguientes, sin eludirlo:
+
+| Control                                      | Respuesta del endpoint    | Resultado esperado |
+| -------------------------------------------- | ------------------------- | ------------------ |
+| Fondo vacío, sin carta                       | HTTP 200, no identificada | Correcto           |
+| Carta sintéticamente muy borrosa             | HTTP 200, no identificada | Correcto           |
+| Foto recibida con varias cartas superpuestas | HTTP 200, no identificada | Correcto           |
+
+Los tres controles devolvieron «no identificada», sin proponer una carta. En la
+interfaz esa respuesta ofrece repetir, usar foto local o seleccionar manualmente.
+Las pruebas también incluyen un JSON de respuesta inválido: se muestra el aviso
+genérico y nunca su contenido privado. El aviso de la cámara se adapta al método;
+el modo IA no conserva el texto que promete análisis exclusivamente local.
 
 ## Cómo probar
 

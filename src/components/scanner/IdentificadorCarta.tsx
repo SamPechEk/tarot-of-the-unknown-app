@@ -247,6 +247,7 @@ export default function IdentificadorCarta({
       {resultado}
       <div className="scan-layout" hidden={!mostrarFoto} ref={camaraRef}>
         <CamaraScanner
+          analisisRemoto={modo === 'ia'}
           onCapture={analizar}
           disabled={busy}
           visible={mostrarFoto}

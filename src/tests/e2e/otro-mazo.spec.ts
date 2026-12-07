@@ -204,11 +204,19 @@ test('otro mazo: sin carta, borrosa, cuota, red y offline siempre ofrecen salida
       await route.fulfill({ status: 503, json: { codigo: 'cuota' } })
       return
     }
+    if (caso === 'respuesta-invalida') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: 'foto detalle-privado-que-no-debe-mostrarse',
+      })
+      return
+    }
     await route.fulfill({ json: { identificada: false, modelo: 'simulado' } })
   })
   await page.goto('/escanear')
   await elegirIA(page)
-  for (const c of ['sin-carta', 'borrosa', 'cuota', 'red', 'offline']) {
+  for (const c of ['sin-carta', 'borrosa', 'cuota', 'red', 'respuesta-invalida', 'offline']) {
     caso = c
     if (c === 'offline') await context.setOffline(true)
     await subir(page)
@@ -221,6 +229,7 @@ test('otro mazo: sin carta, borrosa, cuota, red y offline siempre ofrecen salida
       await expect(page.locator('.inline-error')).toContainText(
         'La lectura por IA no está disponible en este momento',
       )
+      await expect(page.locator('.inline-error')).not.toContainText('detalle-privado')
       await expect(page.getByRole('button', { name: 'Usar foto local', exact: true })).toBeVisible()
       await expect(
         page.getByRole('button', { name: 'Elegir manualmente', exact: true }),
@@ -228,7 +237,7 @@ test('otro mazo: sin carta, borrosa, cuota, red y offline siempre ofrecen salida
     }
     await expect(page.locator('.analysis-status')).toHaveCount(0)
   }
-  expect(llamadas).toBe(4)
+  expect(llamadas).toBe(5)
   await page.getByRole('button', { name: 'Elegir manualmente', exact: true }).click()
   await expect(page.getByRole('searchbox')).toBeVisible()
   await sinDesbordar(page)
@@ -311,6 +320,9 @@ test('otro mazo con cámara: permiso explícito, vista previa y envío solo al u
   ).toBe(0)
   await page.getByRole('button', { name: 'Activar cámara', exact: true }).click()
   await expect(page.getByRole('img', { name: 'Guía de encuadre de la carta' })).toBeVisible()
+  await expect(page.locator('.camera-block .privacy-note')).toContainText(
+    'Solo al usar la foto se envía a Gemini',
+  )
   await page.getByRole('button', { name: 'Capturar foto', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Volver a tomar', exact: true })).toBeVisible()
   expect(peticiones).toBe(0)
