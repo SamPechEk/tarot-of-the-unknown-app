@@ -112,6 +112,12 @@ La validación móvil se hizo en Chromium con viewports de teléfono, no en hard
 Android/iOS. La instalación depende del menú del navegador y el PDF puede paginar
 de forma distinta en otros motores. El manual documenta estas diferencias.
 
+El despliegue `45bc4c4` se comprobó en
+`https://totuapp.netlify.app/manual`. Se repitieron **4/4 pruebas correctas contra
+la web publicada**: ruta y catorce anclas con sus imágenes, accesos desde Aprende
+y el pie de las ocho rutas, y lectura móvil con AA y navegación en 360/430 px,
+en ambos temas. Estas comprobaciones no simulan el frontend publicado.
+
 Para repetir:
 
 ```bash
