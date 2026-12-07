@@ -17,7 +17,8 @@
     "audit:security": "tsx scripts/auditar-secreto.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "benchmark:scanner": "tsx scripts/evaluar-scanner.ts"
+    "benchmark:scanner": "tsx scripts/evaluar-scanner.ts",
+    "benchmark:otro-mazo": "tsx scripts/evaluar-otro-mazo.ts"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

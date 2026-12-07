@@ -49,7 +49,7 @@ radios de 3–12 px. Ancho máximo de lectura de 800 px y de página de 1200 px.
 - Controles de al menos 44×44 px; navegación inferior y cabecera respetan las
   áreas seguras. Hover únicamente en dispositivos con hover. Animaciones de
   `transform`/`opacity`, desactivadas con `prefers-reduced-motion`.
-- Las fotos se procesan en un Worker local. La cámara solo se solicita mediante
+- En «Escanear con foto», las fotos se procesan en un Worker local. La cámara solo se solicita mediante
   una acción explícita y sus pistas se detienen al salir, capturar o apagarla.
 
 ## Flujo Impeccable aplicado
@@ -152,6 +152,26 @@ la firma de autoría. Sus enlaces externos usan únicamente las URLs proporciona
 La autoevaluación interna se mantiene en 94/100. Las nuevas verificaciones incluyen
 captura con stream controlado, siete rutas en ambos temas y un banco sintético;
 no reemplazan validación con cámaras y fotos reales de dispositivos móviles.
+
+## Otro mazo con IA
+
+Los tres métodos del identificador comparten cámara, vista previa, confirmación
+y controles de duplicados. «Otro mazo (IA)» muestra el aviso de envío a Gemini a
+tamaño de lectura antes de capturar o subir. En móvil, ocupa su propia fila del
+selector. No activa la cámara por sí solo. El envío ocurre al usar la captura o
+seleccionar un archivo. El JPEG se reduce antes de subir; no se guardan fotos.
+
+El resultado muestra una sola equivalencia con la imagen original de Tarot of the
+Unknown, sin sustituirla por el arte del mazo externo. La confianza se etiqueta
+como orientativa. La confirmación conserva la orientación sugerida, con corrección
+manual o derecho forzado según las invertidas. Una carta usada sigue explorable
+para explicar su bloqueo, sin seleccionarse. La procedencia se guarda por carta;
+la insignia del Historial refleja también tiradas que mezclan métodos.
+
+El estado de análisis admite cancelar y cambiar de método; aborta la petición y
+descarta respuestas tardías. Resultados y errores reciben foco con desplazamiento
+respetuoso del movimiento reducido. La incertidumbre y los fallos ofrecen salidas
+a la foto local y a la selección manual. La navegación conserva las safe areas.
 
 ## Cuatro enfoques y pregunta visible
 

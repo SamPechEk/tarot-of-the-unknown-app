@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Trash2 } from 'lucide-react'
-import { cartaPorId, imagenCarta, tituloLectura, type Carta, type Lectura } from '../data/types'
+import {
+  cartaPorId,
+  imagenCarta,
+  tituloLectura,
+  usaOtroMazoIA,
+  type Carta,
+  type Lectura,
+} from '../data/types'
 import { guardar, historial } from '../lib/storage'
 import { avisar } from '../lib/uiContract'
 import { Badge, Button, EmptyState, Sheet } from '../components/ui'
@@ -81,6 +88,7 @@ export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void
                     </time>
                     <h2>{tituloLectura(l)}</h2>
                     {l.origen === 'fisico' && <Badge>Mazo físico</Badge>}
+                    {usaOtroMazoIA(l) && <Badge>Otro mazo · IA</Badge>}
                     <p>
                       {l.pregunta || l.cartas.map((c) => cartaPorId(c.cartaId).nombre).join(' · ')}
                     </p>
@@ -121,6 +129,11 @@ export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void
           {abierta.origen === 'fisico' && (
             <div className="keywords">
               <Badge>Mazo físico</Badge>
+            </div>
+          )}
+          {usaOtroMazoIA(abierta) && (
+            <div className="keywords">
+              <Badge>Otro mazo · IA</Badge>
             </div>
           )}
           <LecturaView lectura={abierta} onFicha={onFicha} />

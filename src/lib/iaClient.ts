@@ -13,6 +13,11 @@ const detallesIA: Record<string, string> = {
   respuesta_vacia: 'Gemini no devolvió una lectura.',
   solicitud_rechazada: 'Gemini rechazó la solicitud. Revisa los modelos configurados.',
 }
+export function mensajeErrorIA(codigo?: string) {
+  const detalle =
+    typeof codigo === 'string' && Object.hasOwn(detallesIA, codigo) ? detallesIA[codigo] : ''
+  return `${avisoIA}${detalle ? ` ${detalle}` : ''}`
+}
 export async function interpretarIA(peticion: PeticionIA): Promise<RespuestaIA> {
   const clave = claveIA(peticion)
   const raw = leer<Record<string, { fecha: number; respuesta: RespuestaIA }> | null>('ia', {})
@@ -35,11 +40,7 @@ export async function interpretarIA(peticion: PeticionIA): Promise<RespuestaIA> 
     })
     if (!res.ok) {
       const datos = (await res.json().catch(() => null)) as { codigo?: string } | null
-      const detalle =
-        typeof datos?.codigo === 'string' && Object.hasOwn(detallesIA, datos.codigo)
-          ? detallesIA[datos.codigo]
-          : ''
-      throw new Error(`${avisoIA}${detalle ? ` ${detalle}` : ''}`)
+      throw new Error(mensajeErrorIA(datos?.codigo))
     }
     const respuesta: RespuestaIA = await res.json()
     if (!respuesta.texto || !respuesta.modelo) throw new Error(avisoIA)

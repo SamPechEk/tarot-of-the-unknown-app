@@ -7,6 +7,7 @@ import {
   type CartaLectura,
   type Lectura,
   type Orientacion,
+  type ProcedenciaCarta,
   type TipoTirada,
 } from '../../data/types'
 import { posiciones, posicionLibre, MAX_LIBRE, PISTA_LIBRE, LIMITE_LIBRE } from '../../lib/baraja'
@@ -59,7 +60,12 @@ export default function MazoFisico({
   function enfocarPosicion(i: number) {
     requestAnimationFrame(() => enfocar(document.getElementById(`fisica-${id}-${i}`)))
   }
-  function asignar(carta: Carta, orientacion: Orientacion) {
+  function asignar(
+    carta: Carta,
+    orientacion: Orientacion,
+    _pregunta: string,
+    procedencia?: ProcedenciaCarta,
+  ) {
     if (activa === null) return false
     if (esLibre && activa >= MAX_LIBRE) return false
     const repetida = cartas.findIndex((c, i) => i !== activa && c?.cartaId === carta.id)
@@ -75,6 +81,7 @@ export default function MazoFisico({
       cartaId: carta.id,
       orientacion: invertidas ? orientacion : 'derecho',
       posicion: nombrePosicion(indice),
+      ...(procedencia ? { procedencia } : {}),
     }
     const nuevas =
       esLibre && indice === cartas.length

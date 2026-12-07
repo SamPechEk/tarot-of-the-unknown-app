@@ -16,13 +16,20 @@ export default function EscanearPage({ onFicha }: { onFicha: (c: Carta) => void 
         <p>Reconoce una carta de tu mazo y abre su interpretación.</p>
       </header>
       <IdentificadorCarta
-        onConfirmar={(carta, orientacion, pregunta) => {
+        onConfirmar={(carta, orientacion, pregunta, procedencia) => {
           setLectura({
             id: crypto.randomUUID(),
             fechaISO: new Date().toISOString(),
             tipo: 'escaneo',
             pregunta: pregunta.trim(),
-            cartas: [{ cartaId: carta.id, orientacion, posicion: 'Carta confirmada' }],
+            cartas: [
+              {
+                cartaId: carta.id,
+                orientacion,
+                posicion: 'Carta confirmada',
+                ...(procedencia ? { procedencia } : {}),
+              },
+            ],
             ia: {},
           })
         }}

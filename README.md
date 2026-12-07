@@ -278,6 +278,56 @@ esta entrega detalla los números y errores observados.
 
 Resultados y límites de esta entrega: [VERIFICACION-ESCANER-Y-CREDITOS.md](VERIFICACION-ESCANER-Y-CREDITOS.md).
 
+## Identificar cartas de otro mazo con IA
+
+En **Escanear** y en cualquier ranura del **mazo físico**, elige **Otro mazo (IA)**.
+Activa la cámara cuando quieras o sube una foto de una sola carta. La vista previa
+permite repetirla antes de enviarla. La interfaz avisa: «La foto se envía a Gemini
+solo para identificar la carta y no se guarda».
+
+La imagen se reduce en el dispositivo a JPEG, lado mayor de 1024 px y calidad 0,8.
+El original no puede superar 20 MB. El proxy `POST /api/identificar` recibe como
+máximo 2 MB de JSON y acepta únicamente JPEG base64, sin URLs ni campos extra.
+La clave, los modelos y los errores controlados son los mismos del servidor de
+interpretación; cada intento lleva `inlineData`. Si un modelo rechaza imágenes,
+se prueba el siguiente. Las fotos no se escriben en disco ni se cachean en la app
+o el proxy. Solo se envían a Gemini para esta identificación.
+
+El servidor exige una equivalencia entre las 78 cartas Rider-Waite-Smith y el
+dataset, con nombre español o inglés, palo y rango coherentes. **Espadas/Swords**
+se corresponde con **Hachas** en este mazo. Nunca se cambian los significados.
+La interfaz muestra la **imagen y el nombre equivalentes de Tarot of the Unknown**
+antes de aceptar. La confianza declarada por la IA es orientativa: el umbral de
+75/100 es una regla de admisión, no una probabilidad de acierto calibrada.
+
+Si la imagen es incierta, no hay coincidencia segura o faltan conexión, cuota o
+servicio, puedes reintentar, usar **foto local** o **selección manual**. Se puede
+cancelar el análisis y cambiar de modo; las respuestas tardías se descartan.
+Las invertidas desactivadas fuerzan el derecho. Si están activadas, puedes corregir
+la orientación propuesta. Las cartas usadas siguen bloqueadas, salvo en su propia
+posición. Cada carta confirmada por este modo conserva `procedencia: 'otro_mazo_ia'`;
+el Historial muestra **Otro mazo · IA**, también en lecturas mixtas. Las lecturas
+antiguas siguen abriéndose.
+
+Para probar en local: `npm install && npm run dev`, con la clave únicamente en el
+`.env` del servidor. Abre `/escanear` o prepara una tirada física. En móvil usa
+`https://totuapp.netlify.app/escanear`. Las regresiones específicas se ejecutan con
+`npm run test:e2e -- otro-mazo.spec.ts`.
+
+Para medir fotos etiquetadas con el proveedor real:
+
+```bash
+BENCHMARK_API_URL=https://totuapp.netlify.app npm run benchmark:otro-mazo -- /ruta/muestras.json /ruta/resultados.json
+```
+
+El manifiesto es un array de `{ archivo, mazo, esperada, orientacion, condicion,
+origen }`; `esperada` es el ID del dataset o `null` para una imagen sin carta
+identificable. Mantén las fotos, el manifiesto y las respuestas detalladas fuera
+del repositorio. Los errores se cuentan; un 429 detiene el banco sin eludir el
+límite de consultas. Distingue fotos de celular de originales, recortes y
+transformaciones sintéticas. Los resultados se documentan en
+[VERIFICACION-OTRO-MAZO-IA.md](VERIFICACION-OTRO-MAZO-IA.md).
+
 ## Créditos
 
 Abre `/creditos` desde el pie o Aprende. Incluye Chris Smith / Quarter Press y la
@@ -299,8 +349,9 @@ usa `CacheFirst` para las cartas. Espera a que termine la primera carga con
 conexión antes de desconectarte. La instalación depende del menú del navegador
 y requiere HTTPS, salvo la excepción local de localhost.
 
-No hay cuentas ni base de datos externa. La cámara y las fotos se procesan
-localmente. Historial, preferencias y respuestas IA cacheadas usan el espacio
+No hay cuentas ni base de datos externa. La foto local se procesa en el dispositivo;
+**Otro mazo (IA)** envía únicamente la foto comprimida al proxy y a Gemini, con
+aviso visible y sin guardarla en la app o el servidor. Historial, preferencias y respuestas IA cacheadas usan el espacio
 `totu:v1:*` de localStorage. Borrar los datos del sitio elimina este diario.
 Solo una consulta IA explícita comparte la pregunta y cartas con el servidor y
 Google. El almacenamiento offline ocupa aproximadamente 7 MB con las imágenes

@@ -17,7 +17,23 @@ export const descripcionesModo: Record<Modo, string> = {
   consejo: 'Qué hacer con lo que salió: pasos concretos y pequeños.',
   libre: 'Sin un enfoque fijo: deja que las cartas y tu pregunta guíen la lectura.',
 }
-export type CartaLectura = { cartaId: string; orientacion: Orientacion; posicion: string }
+export type ProcedenciaCarta = 'otro_mazo_ia'
+export type CartaLectura = {
+  cartaId: string
+  orientacion: Orientacion
+  posicion: string
+  procedencia?: ProcedenciaCarta
+}
+export type PeticionIdentificar = { mimeType: 'image/jpeg'; imagen: string }
+export type RespuestaIdentificar =
+  | {
+      identificada: true
+      cartaId: string
+      orientacion: Orientacion
+      confianza: number
+      modelo: string
+    }
+  | { identificada: false; modelo: string }
 export type RespuestaIA = { texto: string; modelo: string; cached?: boolean }
 export type Lectura = {
   id: string
@@ -48,3 +64,5 @@ export function tituloLectura(lectura: Pick<Lectura, 'tipo' | 'cartas'>) {
     ? `Tirada libre (${lectura.cartas.length} ${lectura.cartas.length === 1 ? 'carta' : 'cartas'})`
     : nombresTirada[lectura.tipo]
 }
+export const usaOtroMazoIA = (lectura: Pick<Lectura, 'cartas'>) =>
+  lectura.cartas.some((c) => c.procedencia === 'otro_mazo_ia')

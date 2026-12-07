@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { crearGemini, MODELOS, diagnosticoIA } from './gemini.ts'
 import { mazo, validarPeticion } from './solicitud.ts'
+import { crearIdentificador, validarFoto, LIMITE_SOLICITUD_FOTO } from './identificar.ts'
 export { validarPeticion } from './solicitud.ts'
 export const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
 export function crearApp(
@@ -23,12 +24,14 @@ export function crearApp(
     .map((s) => s.trim())
     .filter(Boolean)
   app.use(cors({ origin: permitidos.length ? permitidos : false }))
-  app.use(express.json({ limit: '16kb' }))
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+    if (_req.path.startsWith('/api/')) res.setHeader('Cache-Control', 'no-store')
     next()
   })
+  app.use('/api/identificar', express.json({ limit: LIMITE_SOLICITUD_FOTO }))
+  app.use(express.json({ limit: '16kb' }))
   const gemini = crearGemini({
     apiKey: opciones.apiKey,
     modelos: opciones.modelos || MODELOS,
@@ -36,6 +39,46 @@ export function crearApp(
     mazo,
   })
   const limites = new Map<string, { inicio: number; n: number }>()
+  const identificar = crearIdentificador({
+    ...opciones,
+    mazo,
+    timeoutMs: 15000,
+    presupuestoMs: 50000,
+  })
+  function permitir(ip: string) {
+    const ahora = Date.now()
+    for (const [k, v] of limites) if (ahora - v.inicio > 600000) limites.delete(k)
+    const limite = limites.get(ip) || { inicio: ahora, n: 0 }
+    if (limite.n >= 20 || (!limites.has(ip) && limites.size >= 1000)) return false
+    limite.n++
+    limites.set(ip, limite)
+    return true
+  }
+  app.post('/api/identificar', async (req, res) => {
+    if (!req.is('application/json')) {
+      res.status(415).json({ error: 'Envía la solicitud como JSON.' })
+      return
+    }
+    if (!validarFoto(req.body)) {
+      res.status(400).json({ error: 'Envía una foto JPEG válida y comprimida.' })
+      return
+    }
+    if (!permitir(req.ip || 'local')) {
+      res
+        .status(429)
+        .json({ codigo: 'cuota', error: 'Espera unos minutos o elige la carta manualmente.' })
+      return
+    }
+    try {
+      res.json(await identificar(req.body))
+    } catch (error) {
+      res.status(503).json({
+        ...diagnosticoIA(error),
+        error:
+          'La lectura por IA no está disponible en este momento. Puedes usar foto local o selección manual.',
+      })
+    }
+  })
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', aiConfigured: Boolean(opciones.apiKey) })
   })
@@ -46,19 +89,13 @@ export function crearApp(
       })
       return
     }
-    const ip = req.ip || 'local'
-    const ahora = Date.now()
-    for (const [k, v] of limites) if (ahora - v.inicio > 600000) limites.delete(k)
-    const limite = limites.get(ip) || { inicio: ahora, n: 0 }
-    if (limite.n >= 20 || (!limites.has(ip) && limites.size >= 1000)) {
+    if (!permitir(req.ip || 'local')) {
       res.status(429).json({
         error:
           'Has consultado varias lecturas. Espera unos minutos; la guía offline sigue disponible.',
       })
       return
     }
-    limite.n++
-    limites.set(ip, limite)
     try {
       res.json(await gemini.generar(req.body))
     } catch (error) {
@@ -88,13 +125,16 @@ export function crearApp(
   app.use(
     (
       error: { status?: number },
-      _req: express.Request,
+      req: express.Request,
       res: express.Response,
       _next: express.NextFunction,
     ) => {
-      res
-        .status(error.status === 413 ? 413 : 400)
-        .json({ error: 'No se pudo procesar la solicitud. Envía un JSON válido de hasta 16 KB.' })
+      res.status(error.status === 413 ? 413 : 400).json({
+        error:
+          req.path === '/api/identificar'
+            ? 'No se pudo procesar la foto. Envía un JPEG comprimido de hasta 2 MB como JSON.'
+            : 'No se pudo procesar la solicitud. Envía un JSON válido de hasta 16 KB.',
+      })
     },
   )
   return app
