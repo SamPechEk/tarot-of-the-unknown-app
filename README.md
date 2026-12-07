@@ -335,6 +335,37 @@ guía oficial, Over the Garden Wall (Cartoon Network), Elvi Tarot, Rider-Waite-S
 y Samuel Pech Ek, con los enlaces proporcionados y aviso de app no oficial.
 La firma de autoría permanece en todas las pantallas.
 
+## Compartir una lectura
+
+Al completar y guardar una lectura aparece **Compartir lectura**, también al
+reabrirla desde Historial. Los borradores, las tiradas sin revelar y las lecturas
+que no se pudieron guardar no ofrecen esta acción. La vista previa permite volver
+sin compartir, **Compartir** con las aplicaciones del dispositivo o **Descargar
+imagen**. Si el navegador no admite compartir archivos, ofrece la descarga con
+una explicación. Cancelar la hoja del sistema conserva la vista previa.
+
+Se crea un único PNG de **1080×1350** con Canvas 2D en el dispositivo, sin añadir
+dependencias. Incluye fecha original, tipo, pregunta si existe, imágenes completas
+de las cartas, nombres, posiciones y orientación. Una carta queda centrada, tres
+en fila, la libre adapta su cuadrícula y Cruz Celta muestra diez cartas numeradas.
+Usa las fuentes locales y la paleta bosque, ámbar y crema.
+
+Si la lectura tiene IA, se añade solo su último párrafo, hasta 200 caracteres con
+elipsis. Se marca **Generada por IA**; no se exporta el resto de la respuesta.
+Cuando hay varias respuestas guardadas, **Cierre de IA** permite elegir una. Sin
+IA se omite el bloque y su espacio. El pie de la imagen solo lleva la dirección
+de la app; la firma del pie de las pantallas se conserva.
+
+No hay endpoint de exportación, cargas de imágenes, registros ni copias en el
+servidor. Preparar y descargar no modifica el Historial ni guarda el PNG en
+localStorage. Tras la primera carga de la PWA también funciona sin conexión.
+La entrega a otras aplicaciones usa Web Share con un archivo PNG; compartirlo
+requiere la acción expresa de la persona.
+
+Regresión específica: `npm run test:e2e -- compartir.spec.ts` después del build.
+Casos visuales y alcance de las pruebas en
+[VERIFICACION-COMPARTIR.md](VERIFICACION-COMPARTIR.md).
+
 ## Manual
 
 Abre **Manual** en `/manual`, desde el pie de cualquier pantalla o desde
@@ -379,7 +410,8 @@ No hay cuentas ni base de datos externa. La foto local se procesa en el disposit
 aviso visible y sin guardarla en la app o el servidor. Historial, preferencias y respuestas IA cacheadas usan el espacio
 `totu:v1:*` de localStorage. Borrar los datos del sitio elimina este diario.
 Solo una consulta IA explícita comparte la pregunta y cartas con el servidor y
-Google. El almacenamiento offline ocupa aproximadamente 7 MB con las imágenes
+Google. Compartir una lectura entrega únicamente el PNG a la app elegida por la
+persona; prepararlo no lo sube a ningún servicio. El almacenamiento offline ocupa aproximadamente 7 MB con las imágenes
 aportadas; el tamaño cambia si se descargan imágenes de otra resolución.
 
 ## Pruebas y calidad

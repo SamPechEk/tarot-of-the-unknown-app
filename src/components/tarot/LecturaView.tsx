@@ -8,6 +8,7 @@ import CartaVisual from './CartaVisual'
 import PanelInterpretacion from './PanelInterpretacion'
 import MazoFisico from './MazoFisico'
 import TiradaLibreDigital from './TiradaLibreDigital'
+import CompartirLectura from './CompartirLectura'
 import { MAX_LIBRE, LIMITE_LIBRE, reanudarBarajaLibre, type BarajaLibre } from '../../lib/baraja'
 type Props = {
   lectura: Lectura
@@ -199,6 +200,7 @@ function LecturaContenido({
       )}
       {todas && (
         <div ref={panel} tabIndex={-1}>
+          <CompartirLectura lectura={lectura} />
           <PanelInterpretacion
             lectura={lectura}
             onBusyChange={onIaBusy}

@@ -651,6 +651,39 @@ const paradas: Parada[] = [
           abandonaste sin terminar. Si aún no guardaste ninguna, verás{' '}
           <strong>Todo camino deja una huella</strong> y <strong>Hacer mi primera tirada</strong>.
         </p>
+        <h3>Comparte una imagen de tu lectura</h3>
+        <ol>
+          <li>
+            Termina y guarda tu lectura. Después pulsa <strong>Compartir lectura</strong>. También
+            lo encontrarás al abrir una lectura desde <strong>Historial</strong>. No aparece
+            mientras falten cartas por descubrir o por elegir.
+          </li>
+          <li>
+            Mira la imagen antes de enviarla. Lleva la fecha, el tipo de tirada y tus cartas con sus
+            nombres y lugares. Las invertidas se ven giradas y dicen <strong>Invertida</strong>. Tu
+            pregunta aparece solo si escribiste una.
+          </li>
+          <li>
+            Si guardaste una respuesta de IA, la imagen incluye únicamente su último párrafo,
+            abreviado si es largo, con la marca <strong>Generada por IA</strong>. Si tienes varias,
+            elige cuál usar en <strong>Cierre de IA</strong>. Si no hay respuesta de IA, no aparece
+            ese apartado.
+          </li>
+          <li>
+            Pulsa <strong>Compartir</strong> para elegir dónde enviarla. También puedes usar{' '}
+            <strong>Descargar imagen</strong> y compartirla después desde tu galería. Si tu
+            navegador no ofrece compartir directamente, verás la opción de descargar.
+          </li>
+          <li>
+            Si prefieres no enviarla, pulsa <strong>Volver a mi lectura</strong>. No se comparte
+            nada por abrir la vista previa.
+          </li>
+        </ol>
+        <p>
+          La imagen se prepara en tu celular. Nada se sube para crearla ni se guarda una copia fuera
+          de él. Solo se envía a la app que tú elijas al compartir. La lectura completa sigue en tu
+          diario.
+        </p>
         <h3>Si quieres borrar una lectura</h3>
         <ol>
           <li>
@@ -795,8 +828,9 @@ const paradas: Parada[] = [
     contenido: (
       <>
         <p>
-          Tu diario es tuyo. Vive en tu celular, en este navegador. Solo compartes una pregunta o
-          una foto cuando eliges una de las ayudas de IA que se explican aquí.
+          Tu diario es tuyo. Vive en tu celular, en este navegador. Al pedir ayuda a la IA compartes
+          lo que se explica aquí. Si eliges compartir una lectura como imagen, tú decides a qué app
+          enviarla.
         </p>
         <dl className="manual-definitions">
           <div>
@@ -829,6 +863,14 @@ const paradas: Parada[] = [
               Cuando pulsas Interpretar con IA, compartes tu pregunta y las cartas de esa lectura
               con sus significados. No se manda la foto ni todo tu diario. La respuesta queda
               guardada con tu lectura para que puedas volver a ella.
+            </dd>
+          </div>
+          <div>
+            <dt>Compartir lectura</dt>
+            <dd>
+              La imagen se crea en tu celular con esa lectura. No se sube nada para prepararla.
+              Puedes mirar la vista previa y volver sin enviar nada, descargarla o elegir con qué
+              app compartirla.
             </dd>
           </div>
           <div>

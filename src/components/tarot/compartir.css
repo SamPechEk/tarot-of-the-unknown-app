@@ -1,0 +1,71 @@
+.share-reading {
+  max-width: 800px;
+  margin: 28px auto;
+  text-align: center;
+}
+.share-preview {
+  max-width: 540px;
+  margin: auto;
+}
+.share-intro {
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.share-image {
+  width: 100%;
+  height: auto;
+  max-height: 52dvh;
+  object-fit: contain;
+  border-radius: 5px;
+}
+.share-result:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 5px;
+}
+.share-loading {
+  min-height: 200px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.share-preview .field-label {
+  margin-bottom: 18px;
+}
+.share-fallback {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 18px;
+}
+.share-preview .privacy-note {
+  margin-top: 16px;
+}
+.share-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 0 0;
+  background: var(--bg);
+}
+.share-actions .button {
+  flex: 1 1 auto;
+}
+.share-status {
+  flex-basis: 100%;
+  color: var(--accent);
+  font-size: 0.8rem;
+  text-align: center;
+}
+/* Los avisos anteriores, como el de guardado, tampoco cubren esta vista previa. */
+.sheet:has(.share-preview) .toast-host:has(.toast) {
+  position: static;
+  margin: 0 16px 16px;
+}
+@media (max-width: 700px) {
+  .share-actions .button {
+    width: 100%;
+  }
+}
