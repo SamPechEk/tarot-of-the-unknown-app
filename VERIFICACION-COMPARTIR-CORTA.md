@@ -56,6 +56,11 @@ No se envían fotos del escáner, otras lecturas, secretos ni el diario completo
 - Suite específica de compartir: **15/15 correctas**. Genera los cinco tipos,
   prueba 1–10 cartas libres, 360/430 px, objetivos táctiles y contraste AA,
   foco, PNG real en Web Share controlado, cancelación y descarga.
+- Suite completa final: **83 correctas y 1 omitida** de 84, tras el último build.
+  Incluye tiradas digitales y físicas, escáner, ampliación de libres, Historial,
+  los cuatro enfoques, Manual sin lenguaje técnico, impresión y modo sin conexión.
+  La omitida es la prueba opcional anterior de cámara con Gemini real, que necesita
+  fotografía y variables explícitas; no es una prueba de compartir.
 - Las pruebas observan el Canvas nativo: la interpretación ocupa 2–3 líneas y
   hasta 60 palabras; nombres, posiciones e imágenes siguen dentro del lienzo.
 - La descarga offline no hace peticiones que envíen datos ni altera el almacenamiento.
@@ -68,6 +73,40 @@ No se envían fotos del escáner, otras lecturas, secretos ni el diario completo
 Las respuestas de las pruebas automatizadas son controladas. No constituyen una
 medición de calidad del proveedor real. Web Share recibe un PNG real, pero no se
 afirma envío a WhatsApp/Instagram desde hardware Android/iOS.
+
+## Prueba real publicada y capturas
+
+Se recorrió Historial → Compartir lectura → Descargar imagen en
+`https://totuapp.netlify.app`, con tres cartas reales del dataset: El Loco al
+derecho en Pasado, El Mago invertido en Presente y La Sacerdotisa al derecho en
+Futuro. La pregunta de demostración fue «¿Qué necesito comprender al empezar un
+proyecto creativo?». Se hicieron dos consultas reales al endpoint publicado:
+ambas respondieron **HTTP 200** con `gemini-3.5-flash-lite`.
+
+| PNG descargado                  | Origen del texto                                | Palabras | Caracteres | Líneas |
+| ------------------------------- | ----------------------------------------------- | -------: | ---------: | -----: |
+| `con-interpretacion-previa.png` | Resumen de la interpretación de IA guardada     |       43 |        259 |      3 |
+| `sin-interpretacion-previa.png` | Nueva interpretación de las cartas              |       24 |        160 |      3 |
+| `sin-conexion.png`              | Sin conexión, aun existiendo una corta cacheada |        0 |          0 |      0 |
+
+Los tres PNG son **1080×1350**, descargados desde la app, y se abrieron para
+revisión visual. Con texto, la etiqueta y las tres líneas quedan bajo las cartas
+sin tapar imágenes ni nombres. Sin conexión desaparecen texto, etiqueta y
+separador, y las cartas aprovechan el espacio disponible. Se adjuntan los PNG,
+las vistas previas en 360/430 px y las mediciones en la entrega.
+
+Al cerrar y volver a abrir la primera vista previa se mantuvo **una sola consulta**.
+Abrirla sin conexión tampoco añadió consultas, y la segunda lectura, sin IA previa,
+produjo la segunda petición. No se enviaron otras lecturas ni la imagen generada.
+
+En la primera revisión real se detectó una frase que afirmaba un inicio personal.
+Se reforzó la instrucción para expresar también el pasado como invitación, y se
+versionó la caché de las cortas para no recuperar esa redacción. Los resultados
+de la tabla corresponden a la repetición final con esa corrección. Se revisaron
+contra los significados de estas tres orientaciones: comienzos y espontaneidad,
+uso del poder, intuición y sabiduría. Las respuestas observadas usan posibilidades,
+no afirman experiencias personales ni anuncian resultados ciertos. Esta revisión
+de dos respuestas no se presenta como garantía universal de las respuestas de IA.
 
 ## Cómo probar
 
