@@ -111,9 +111,14 @@ export default function AppShell({ path, children }: { path: string; children: R
             <ArrowUpRight size={12} />
           </a>
         </span>
-        <Link to="/creditos" className="footer-credits">
-          Créditos y atribuciones
-        </Link>
+        <div className="footer-links">
+          <Link to="/creditos" className="footer-credits">
+            Créditos y atribuciones
+          </Link>
+          <Link to="/manual" className="footer-manual">
+            Manual
+          </Link>
+        </div>
       </footer>
       <nav className="bottom-nav" aria-label="Navegación principal">
         <div>

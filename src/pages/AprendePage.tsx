@@ -25,6 +25,9 @@ export default function AprendePage() {
           <Link to="/tiradas" className="text-link">
             Mi primera tirada <ArrowRight size={17} />
           </Link>
+          <Link to="/manual" className="text-link">
+            Manual de la app <ArrowRight size={17} />
+          </Link>
         </aside>
         <div className="lessons">
           {lecciones.map((l, i) => (

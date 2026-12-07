@@ -10,6 +10,7 @@ import EscanearPage from './pages/EscanearPage'
 import HistorialPage from './pages/HistorialPage'
 import AprendePage from './pages/AprendePage'
 import CreditosPage from './pages/CreditosPage'
+import ManualPage from './pages/ManualPage'
 import { escucharNavegacion } from './lib/navegacion'
 const titulos: Record<string, string> = {
   '/': 'Inicio',
@@ -19,6 +20,7 @@ const titulos: Record<string, string> = {
   '/historial': 'Historial',
   '/aprende': 'Aprende',
   '/creditos': 'Créditos',
+  '/manual': 'Manual',
 }
 export default function App() {
   const [path, setPath] = useState(location.pathname.replace(/\/$/, '') || '/')
@@ -56,6 +58,8 @@ export default function App() {
         <AprendePage />
       ) : path === '/creditos' ? (
         <CreditosPage />
+      ) : path === '/manual' ? (
+        <ManualPage />
       ) : (
         <EmptyState
           title="Este sendero no aparece en el mapa"

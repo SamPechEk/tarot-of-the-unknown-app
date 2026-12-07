@@ -335,6 +335,31 @@ guía oficial, Over the Garden Wall (Cartoon Network), Elvi Tarot, Rider-Waite-S
 y Samuel Pech Ek, con los enlaces proporcionados y aviso de app no oficial.
 La firma de autoría permanece en todas las pantallas.
 
+## Manual
+
+Abre **Manual** en `/manual`, desde el pie de cualquier pantalla o desde
+**Manual de la app** en Aprende. Es un recorrido por el Bosque junto a Greg y Wirt:
+14 capítulos con índice de anclas, ilustraciones originales de `public/cartas/`
+y pies con nombres del dataset. Explica los flujos y botones actuales, los cuatro
+tipos de tirada, los dos modos de mazo, los tres métodos de identificación, los
+cuatro enfoques, el diario, privacidad y solución de problemas.
+
+El contenido, las fuentes y las imágenes se incluyen en la PWA y funcionan sin
+conexión después de completar la primera carga en producción. **Imprimir / Guardar
+PDF** abre el diálogo del navegador: el manual usa papel A4, texto legible, capítulos
+que empiezan en página nueva y protección de títulos, listas e ilustraciones.
+Los capítulos largos continúan en las páginas siguientes. La navegación se oculta
+al imprimir y se conserva la firma de autoría.
+
+El manual distingue la carta diaria de Inicio de una tirada de una carta, y
+**Tirada libre** del enfoque **Lectura libre**. Describe cuándo se guarda cada
+lectura y qué sale del dispositivo al usar cada función de IA. No cambia los
+flujos del escáner, la IA ni el Historial.
+
+Pruebas específicas: `npm run build && npm run test:e2e -- manual.spec.ts`.
+Contenido contrastado, cartas elegidas y resultados en
+[VERIFICACION-MANUAL.md](VERIFICACION-MANUAL.md).
+
 ## PWA y privacidad
 
 ```bash
@@ -472,7 +497,7 @@ No se ha publicado ningún servicio remoto durante esta implementación.
 `scripts/` valida integridad y genera firmas/iconos. `src/lib/` contiene selección
 diaria, barajado, búsqueda, interpretación, caché, persistencia y Worker.
 `src/components/` reúne controles, ficha, cartas, cámara y vista de lectura.
-`src/pages/` contiene las seis rutas. `server/` valida la API, consulta Gemini y
+`src/pages/` contiene las pantallas, incluido el Manual. `server/` valida la API, consulta Gemini y
 sirve la compilación. Las decisiones y la autoevaluación están en [DESIGN.md](DESIGN.md);
 los resultados de esta entrega, en [VERIFICACION.md](VERIFICACION.md).
 
