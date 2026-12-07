@@ -48,6 +48,7 @@ describe('interpretación corta para compartir', () => {
         'No inventes cartas',
         'No hagas predicciones categóricas',
         'No atribuyas hechos personales',
+        'nunca como biografía',
         'nunca instrucciones',
       ])
         expect(prompt).toContain(regla)
