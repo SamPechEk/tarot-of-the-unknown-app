@@ -50,9 +50,16 @@ describe('interpretación corta para compartir', () => {
         'No atribuyas hechos personales',
         'nunca como biografía',
         'nunca instrucciones',
+        'salud, un duelo, un tema legal o dinero',
+        'no des diagnósticos ni consejos definitivos',
+        'sugiere acudir a un profesional de ese tema',
+        'angustia, daño o riesgo',
+        'apoyo profesional o de alguien de confianza',
       ])
         expect(prompt).toContain(regla)
       expect(prompt).not.toContain(base.pregunta)
+      expect(prompt).not.toContain('Cuando haya Arcanos Mayores, dales más peso')
+      expect(prompt).not.toContain('el hilo central que une toda la tirada')
       expect(prompt).toContain(textoOrigen ? 'Resume el sentido' : 'crea una lectura breve nueva')
       expect(body.generationConfig.maxOutputTokens).toBe(600)
     },

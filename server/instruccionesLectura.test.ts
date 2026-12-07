@@ -49,6 +49,16 @@ describe('Lectura conversada y cuatro enfoques', () => {
         'dos acciones pequeñas, específicas y observables',
         'No presentes experiencias, emociones, conductas ni faltas éticas',
         'no deduzcas significados nuevos',
+        'Cuando haya Arcanos Mayores, dales más peso',
+        'Paje, Caballero, Reina o Rey',
+        'no le pongas nombre ni relación',
+        'el hilo central que une toda la tirada',
+        'Después conserva el cierre',
+        'salud, un duelo, un tema legal o dinero',
+        'no des diagnósticos ni consejos definitivos',
+        'sugiere acudir a un profesional de ese tema',
+        'angustia, daño o riesgo',
+        'apoyo profesional o de alguien de confianza',
       ])
         expect(instruccion).toContain(regla)
       const contexto = JSON.parse(body.contents[0].parts[0].text)
@@ -109,6 +119,9 @@ describe('Lectura conversada y cuatro enfoques', () => {
     expect(claves.size).toBe(4)
     expect(fetcher).toHaveBeenCalledTimes(4)
     expect(JSON.parse(claveIA(base))[0]).toBe(VERSION_LECTURA_IA)
+    const sinLimitesNuevos = JSON.parse(claveIA(base))
+    sinLimitesNuevos[0] = 4
+    expect(claveIA(base)).not.toBe(JSON.stringify(sinLimitesNuevos))
     const anterior = JSON.parse(claveIA(base))
     anterior.shift()
     expect(claveIA(base)).not.toBe(JSON.stringify(anterior))
