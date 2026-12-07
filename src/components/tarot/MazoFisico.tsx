@@ -212,6 +212,7 @@ export default function MazoFisico({
                   aria-label={`Identificar carta en posición ${i + 1}: ${nombres[i]}`}
                   onClick={() => setActiva(i)}
                 >
+                  <img src="/images/reverso-carta.jpg" alt="" loading="lazy" />
                   <Camera size={25} strokeWidth={1.2} />
                   <span>Carta pendiente</span>
                   <small>Escanear o elegir</small>

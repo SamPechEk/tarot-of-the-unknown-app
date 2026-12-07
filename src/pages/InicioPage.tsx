@@ -157,10 +157,23 @@ export default function InicioPage({ onFicha }: { onFicha: (c: Carta) => void })
             Explorar la guía <BookOpen size={17} />
           </Link>
         </div>
-        <div className="preview-fan" aria-hidden="true">
-          {[cartas[0], cartas[2], cartas[1]].map((c) => (
-            <img key={c.id} src={imagenCarta(c)} alt="" loading="lazy" decoding="async" />
-          ))}
+        <div className="collection-media">
+          <figure className="collection-box">
+            <img
+              src="/images/portada-caja.jpg"
+              alt="Portada de la caja de Tarot of the Unknown"
+              width="369"
+              height="608"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>La caja del mazo físico</figcaption>
+          </figure>
+          <div className="preview-fan" aria-hidden="true">
+            {[cartas[0], cartas[2], cartas[1]].map((c) => (
+              <img key={c.id} src={imagenCarta(c)} alt="" loading="lazy" decoding="async" />
+            ))}
+          </div>
         </div>
       </section>
     </>

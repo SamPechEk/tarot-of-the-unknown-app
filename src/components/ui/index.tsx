@@ -72,11 +72,13 @@ export function Sheet({
   children,
   onClose,
   narrow = false,
+  className = '',
 }: {
   title: string
   children: ReactNode
   onClose: () => void
   narrow?: boolean
+  className?: string
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -97,7 +99,7 @@ export function Sheet({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
-      className={`sheet ${narrow ? 'narrow' : ''}`}
+      className={`sheet ${narrow ? 'narrow' : ''} ${className}`}
       onCancel={(e) => {
         e.preventDefault()
         onClose()

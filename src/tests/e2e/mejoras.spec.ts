@@ -142,9 +142,7 @@ for (const fisico of [false, true])
       )
     })
 
-test('Créditos accesibles desde el pie y Aprende, con las cuatro URLs proporcionadas', async ({
-  page,
-}) => {
+test('Créditos accesibles desde el pie y Aprende, con las URLs de atribución', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 900 })
   await page.goto('/aprende')
   await page.locator('.attribution').getByRole('link', { name: 'Créditos y atribuciones' }).click()
@@ -153,6 +151,7 @@ test('Créditos accesibles desde el pie y Aprende, con las cuatro URLs proporcio
   const links = page.locator('.credits-list a')
   expect(await links.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual([
     'https://quarterpress.com/',
+    'https://www.quarterpress.com',
     'https://elvitarot.com/blog/tarot-of-the-unknown-card-meanings',
     'https://elvitarot.com/decks/tarot/tarot-of-the-unknown',
     'https://github.com/SamPechEk',

@@ -26,6 +26,30 @@ export default function CreditosPage() {
             Guía oficial: <em>Completely Traversing the Unknown</em>, Christopher Smith, Quarter
             Press, 2024. ISBN 9781952730122.
           </p>
+          <div className="credits-deck-extras">
+            <div>
+              <h3>Gracias a la comunidad</h3>
+              <TarjetaImagen
+                titulo="Agradecimiento a la comunidad"
+                src="/images/extras/extras-gracias.jpg"
+              />
+            </div>
+            <div>
+              <h3>Chris Smith, el artista</h3>
+              <TarjetaImagen
+                titulo="Sobre el artista: Chris Smith"
+                src="/images/extras/extras-artista.jpg"
+              />
+              <a
+                href="https://www.quarterpress.com"
+                target="_blank"
+                rel="noreferrer"
+                className="text-link"
+              >
+                Sitio de Chris Smith en Quarter Press
+              </a>
+            </div>
+          </div>
         </section>
         <section>
           <h2>Inspiración</h2>
@@ -82,3 +106,4 @@ export default function CreditosPage() {
     </>
   )
 }
+import TarjetaImagen from '../components/tarot/TarjetaImagen'

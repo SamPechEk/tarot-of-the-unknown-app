@@ -127,7 +127,7 @@ test('guía: acentos, filtros, vacío y ficha fiel con foco restaurado', async (
   await expect(dialog.getByText(cartas[1].al_derecho, { exact: true })).toBeVisible()
   await expect(dialog.getByText(cartas[1].invertida, { exact: true })).toBeVisible()
   await dialog.getByRole('button', { name: 'Girar 180°' }).click()
-  await expect(dialog.locator('img')).toHaveAttribute('alt', /invertida/)
+  await expect(dialog.locator('.card-front img')).toHaveAttribute('alt', /invertida/)
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
   await expect(ficha).toBeFocused()

@@ -7,9 +7,13 @@ linterna. Las ilustraciones originales del ZIP son las protagonistas. La portada
 combina una columna de lectura con la carta diaria; en móvil la carta ocupa el
 centro antes de su interpretación. La guía funciona como una colección visual.
 
-No se proporcionó una imagen del reverso original. El reverso de la aplicación es
-un diseño ornamental propio con hojas y un brote, sin atribuirlo al artista del mazo.
-Los iconos instalables se generan a partir del arte de El Sol.
+El reverso usa la fotografía real aportada del mazo, con el mismo giro de las
+cartas. Los iconos instalables y la imagen para redes usan la portada de la caja
+aportada; los iconos se versionan y el build conserva sus archivos originales.
+Aprende incluye las seis tarjetas de referencia del mazo físico y Créditos, las
+de agradecimiento y del artista. Comparten un visor a pantalla completa con
+ampliación, desplazamiento dentro de la foto, cierre y restauración del foco.
+El texto impreso permanece en inglés y la interfaz alrededor está en español.
 
 ## Tokens
 

@@ -1,7 +1,27 @@
+import { useEffect, useRef } from 'react'
 import { ArrowRight, BookOpen } from 'lucide-react'
 import { lecciones } from '../data/aprende'
 import { Link } from '../components/layout/AppShell'
+import TarjetaImagen from '../components/tarot/TarjetaImagen'
+import { enfocar } from '../lib/uiContract'
+const referencias = [
+  ['arcanos-mayores-1', 'Arcanos Mayores (0–X)'],
+  ['arcanos-mayores-2', 'Arcanos Mayores (XI–XXI)'],
+  ['copas', 'Copas'],
+  ['hachas', 'Hachas'],
+  ['pentaculos', 'Pentáculos'],
+  ['bastos', 'Bastos'],
+] as const
 export default function AprendePage() {
+  const referencia = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    if (location.hash !== '#referencia-rapida') return
+    const frame = requestAnimationFrame(() => {
+      referencia.current?.scrollIntoView({ block: 'start' })
+      enfocar(referencia.current)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
   return (
     <>
       <header className="page-heading">
@@ -42,6 +62,26 @@ export default function AprendePage() {
           ))}
         </div>
       </div>
+      <section className="quick-reference" aria-labelledby="referencia-rapida">
+        <p className="eyebrow">LAS TARJETAS QUE ACOMPAÑAN AL MAZO</p>
+        <h2 ref={referencia} id="referencia-rapida" tabIndex={-1}>
+          Referencia rápida del mazo
+        </h2>
+        <p>
+          Estas son las seis tarjetas de palabras clave que trae el mazo físico. Puedes consultarlas
+          mientras aprendes. Conservan su texto original en inglés; toca una tarjeta para verla
+          completa y ampliarla.
+        </p>
+        <div className="reference-gallery">
+          {referencias.map(([archivo, titulo]) => (
+            <TarjetaImagen
+              key={archivo}
+              titulo={titulo}
+              src={`/images/extras/extras-${archivo}.jpg`}
+            />
+          ))}
+        </div>
+      </section>
       <p className="attribution">
         <Link to="/creditos" className="text-link">
           Créditos y atribuciones <ArrowRight size={17} />

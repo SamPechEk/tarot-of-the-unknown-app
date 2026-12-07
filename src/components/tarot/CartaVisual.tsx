@@ -1,4 +1,3 @@
-import { Leaf, Sprout } from 'lucide-react'
 import { imagenCarta, type Carta } from '../../data/types'
 
 export default function CartaVisual({
@@ -19,27 +18,7 @@ export default function CartaVisual({
   const contenido = (
     <span className={`card-flipper ${revelada ? 'revealed' : ''}`}>
       <span className="card-back" aria-hidden="true">
-        <span className="back-corner one">
-          <Leaf />
-        </span>
-        <span className="back-corner two">
-          <Leaf />
-        </span>
-        <span className="back-corner three">
-          <Leaf />
-        </span>
-        <span className="back-corner four">
-          <Leaf />
-        </span>
-        <span className="back-emblem">
-          <Sprout size={58} strokeWidth={0.8} />
-        </span>
-        <span className="back-name">
-          Tarot of
-          <br />
-          <i>the Unknown</i>
-        </span>
-        <span className="back-star">✦</span>
+        <img src="/images/reverso-carta.jpg" alt="" />
       </span>
       <span className="card-front" aria-hidden={!revelada}>
         <img

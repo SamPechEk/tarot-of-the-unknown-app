@@ -451,78 +451,11 @@ button:active,
   object-fit: cover;
   transition: transform 0.4s;
 }
-.card-back {
-  background: #253c2d;
-  color: #e1bb76;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  border: 7px solid #d6c9a5;
-  box-shadow:
-    inset 0 0 0 2px #657344,
-    inset 0 0 0 8px #253c2d,
-    inset 0 0 0 9px #9f9863;
-  background-image: radial-gradient(#afab5c44 0.8px, transparent 0.8px);
-  background-size: 11px 11px;
-}
-.card-back::before {
-  content: '';
-  position: absolute;
-  inset: 32px 24px;
-  border: 1px solid #c0a45d88;
-  border-radius: 50%;
-}
-.back-emblem {
-  width: 100px;
-  height: 110px;
-  border: 1px solid #d1aa6277;
-  border-radius: 50% 50% 45% 45%;
-  display: grid;
-  place-items: center;
-  margin-bottom: 20px;
-  background: #253c2d;
-  z-index: 1;
-}
-.back-name {
-  font: 1.65rem/1.05 var(--font-display);
-  text-align: center;
-  z-index: 1;
-  background: #253c2d;
-  padding: 8px;
-}
-.back-star {
-  margin-top: 22px;
-  font-size: 1.2rem;
-}
-.back-corner {
-  position: absolute;
-  color: #c6ab6c;
-}
-.back-corner svg {
-  width: 25px;
-  height: 25px;
-  stroke-width: 1;
-}
-.back-corner.one {
-  top: 15px;
-  left: 15px;
-  transform: rotate(15deg);
-}
-.back-corner.two {
-  top: 15px;
-  right: 15px;
-  transform: rotate(80deg);
-}
-.back-corner.three {
-  bottom: 15px;
-  left: 15px;
-  transform: rotate(-80deg);
-}
-.back-corner.four {
-  bottom: 15px;
-  right: 15px;
-  transform: rotate(185deg);
+.card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .stage-orbit {
   position: absolute;
@@ -652,6 +585,39 @@ button:active,
 }
 .collection-preview .text-link {
   margin-top: 10px;
+}
+.collection-media {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.collection-box {
+  margin: 0;
+  text-align: center;
+}
+.collection-box img {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  margin: auto;
+  border-radius: 5px;
+}
+.collection-box figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.collection-media .preview-fan {
+  min-width: 0;
+  align-items: center;
+}
+.collection-media .preview-fan img {
+  width: 38%;
+  height: auto;
+  aspect-ratio: 400 / 698;
 }
 .preview-fan {
   display: flex;
@@ -2400,47 +2366,6 @@ blockquote p {
   .spread-info p {
     font-size: 0.56rem;
   }
-  .spread-grid .card-back {
-    border-width: 4px;
-  }
-  .spread-3 .card-back::before {
-    inset: 15px 7px;
-  }
-  .spread-3 .back-emblem {
-    width: 42px;
-    height: 46px;
-    margin-bottom: 5px;
-  }
-  .spread-3 .back-emblem svg {
-    width: 30px;
-    height: 30px;
-  }
-  .spread-3 .back-name {
-    font-size: 0.72rem;
-    padding: 4px;
-  }
-  .spread-3 .back-star {
-    margin-top: 6px;
-    font-size: 0.7rem;
-  }
-  .spread-3 .back-corner {
-    display: none;
-  }
-  .spread-10 .back-emblem {
-    width: 60px;
-    height: 70px;
-    margin-bottom: 8px;
-  }
-  .spread-10 .back-emblem svg {
-    width: 40px;
-    height: 40px;
-  }
-  .spread-10 .back-name {
-    font-size: 1.1rem;
-  }
-  .spread-10 .back-star {
-    margin-top: 10px;
-  }
   .celtic-section {
     padding: 16px 10px;
   }
@@ -2811,6 +2736,14 @@ blockquote p {
   background: var(--subtle);
   border: 1px dashed var(--border);
   border-radius: 6px;
+  padding: 12px;
+}
+.empty-slot > img {
+  width: min(110px, 75%);
+  height: auto;
+  aspect-ratio: 400 / 698;
+  object-fit: cover;
+  border-radius: 7px;
 }
 .empty-slot > svg {
   color: var(--accent);
@@ -3193,20 +3126,5 @@ body:has(#nl-badge-frame) .footer {
   .free-hint,
   .free-limit {
     font-size: 0.78rem;
-  }
-  .spread-libre .back-emblem {
-    width: 60px;
-    height: 70px;
-    margin-bottom: 8px;
-  }
-  .spread-libre .back-emblem svg {
-    width: 40px;
-    height: 40px;
-  }
-  .spread-libre .back-name {
-    font-size: 1.1rem;
-  }
-  .spread-libre .back-star {
-    margin-top: 10px;
   }
 }

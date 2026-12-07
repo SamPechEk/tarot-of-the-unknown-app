@@ -97,6 +97,7 @@ dirección de conexión cada 10 minutos para contener consumo accidental.
 - **Historial:** diario local, reapertura completa, respuestas IA asociadas y
   eliminación individual o total con confirmación accesible.
 - **Aprende:** seis secciones introductorias, incluida la tirada libre;
+  seis tarjetas de referencia del mazo físico con visor a pantalla completa;
   acceso en la cabecera junto al tema. **Créditos**, desde Aprende y el pie de todas
   las pantallas, reconoce el mazo, sus fuentes, la tradición y la autoría.
 
@@ -328,6 +329,32 @@ límite de consultas. Distingue fotos de celular de originales, recortes y
 transformaciones sintéticas. Los resultados se documentan en
 [VERIFICACION-OTRO-MAZO-IA.md](VERIFICACION-OTRO-MAZO-IA.md).
 
+## Reverso, tarjetas adicionales y portada de la caja
+
+Las cartas boca abajo muestran `/images/reverso-carta.jpg`, la foto real aportada,
+con el giro de siempre. Las ranuras vacías del mazo físico también la muestran.
+En Inicio, la foto de la caja acompaña al abanico de cartas. Los iconos de la app
+y las imágenes Open Graph/Twitter usan la portada de esa misma caja.
+
+En **Aprende → Referencia rápida del mazo** aparecen, en orden, Arcanos Mayores
+(0–X), Arcanos Mayores (XI–XXI), Copas, Hachas, Pentáculos y Bastos. El enlace al
+final de Guía lleva directamente a `/aprende#referencia-rapida`. Créditos incluye
+las tarjetas de agradecimiento y del artista, Chris Smith, con su sitio en
+Quarter Press. Las ocho fotos conservan su texto impreso en inglés y no forman
+parte de las 78 cartas que se barajan ni alteran los significados del dataset.
+
+Tocar una tarjeta abre el visor compartido a pantalla completa. **Ampliar imagen**
+permite desplazarse por la foto y **Ver imagen completa** restaura el encuadre.
+**Cerrar** o Escape devuelve el foco y conserva el lugar en la página. Hay estados
+de carga, error y reintento. El Manual explica estas novedades en lenguaje sencillo.
+
+Los 15 recursos del ZIP están versionados en `public/images/` y `public/icons/`.
+El build ya no sustituye los iconos con El Sol; la generación de firmas del escáner
+se conserva. El manifiesto usa un archivo maskable específico. El precache existente
+cubre todos estos recursos para consultarlos sin conexión tras la primera carga.
+
+Comprobaciones y alcance en [VERIFICACION-RECURSOS-MAZO.md](VERIFICACION-RECURSOS-MAZO.md).
+
 ## Créditos
 
 Abre `/creditos` desde el pie o Aprende. Incluye Chris Smith / Quarter Press y la
@@ -425,7 +452,7 @@ aviso visible y sin guardarla en la app o el servidor. Historial, preferencias y
 Solo una consulta IA explícita comparte la pregunta y cartas con el servidor y
 Google. Preparar una imagen para compartir solicita una interpretación corta a
 Gemini con esa lectura y su interpretación anterior si existe. El PNG solo se
-entrega a la app elegida por la persona; no se sube para crearlo. El almacenamiento offline ocupa aproximadamente 7 MB con las imágenes
+entrega a la app elegida por la persona; no se sube para crearlo. El almacenamiento offline ocupa aproximadamente 8 MB con las imágenes
 aportadas; el tamaño cambia si se descargan imágenes de otra resolución.
 
 ## Pruebas y calidad
@@ -540,7 +567,7 @@ No se ha publicado ningún servicio remoto durante esta implementación.
 ## Arquitectura
 
 `src/data/cartas.json` es la única fuente de verdad. Sus bytes no se han cambiado.
-`scripts/` valida integridad y genera firmas/iconos. `src/lib/` contiene selección
+`scripts/` valida integridad y genera firmas. `src/lib/` contiene selección
 diaria, barajado, búsqueda, interpretación, caché, persistencia y Worker.
 `src/components/` reúne controles, ficha, cartas, cámara y vista de lectura.
 `src/pages/` contiene las pantallas, incluido el Manual. `server/` valida la API, consulta Gemini y
@@ -552,7 +579,7 @@ los resultados de esta entrega, en [VERIFICACION.md](VERIFICACION.md).
 Mazo e ilustraciones: Chris Smith / Quarter Press. Inspirado en _Over the Garden
 Wall_ (Cartoon Network). Proyecto personal sin afiliación. Los textos se conservan
 tal como se entregaron en `cartas.json`. La guía oficial de pago no forma parte
-del proyecto. El reverso ornamental de la app es propio; no se proporcionó el
-reverso original en los archivos.
+del proyecto. El reverso real, las ocho tarjetas adicionales y la portada de la
+caja proceden de las imágenes del mazo físico aportadas para esta integración.
 
 Hecho por [Samuel Pech Ek](https://github.com/SamPechEk).

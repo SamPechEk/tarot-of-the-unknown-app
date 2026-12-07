@@ -126,6 +126,11 @@ const paradas: Parada[] = [
           Si ya la descubriste, seguirá abierta cuando vuelvas ese día.
         </p>
         <p>
+          Antes de descubrirla ves la foto del reverso real del mazo. Al tocarla, gira para
+          mostrarte la carta. Verás ese mismo reverso en las cartas boca abajo de tus tiradas. Más
+          abajo, junto al abanico de cartas, está la foto de la caja del mazo físico.
+        </p>
+        <p>
           Cambia al pasar la medianoche según la fecha de tu celular, sin que tengas que cerrar y
           abrir la app. Si el teléfono estaba en reposo, vuelve a Inicio y dale un momento. Volver a
           abrir la página durante el mismo día no cambia tu carta.
@@ -738,10 +743,27 @@ const paradas: Parada[] = [
           hicieron posible el mazo y la app. También lo encuentras al final de cada pantalla.
         </p>
         <p>
+          Después de las lecciones está <strong>Referencia rápida del mazo</strong>, con las seis
+          tarjetas de consulta del mazo físico: dos de Arcanos Mayores y las de Copas, Hachas,
+          Pentáculos y Bastos. También puedes llegar desde el enlace al final de{' '}
+          <strong>Guía</strong>. Su texto está en inglés, tal como viene impreso.
+        </p>
+        <p>
+          Toca una tarjeta para verla a pantalla completa. Con <strong>Ampliar imagen</strong>
+          puedes acercarte al texto y deslizar la foto. <strong>Ver imagen completa</strong> te
+          permite verla entera otra vez; <strong>Cerrar</strong> te devuelve al mismo lugar. Estas
+          tarjetas también se pueden consultar sin conexión después de abrir la app por primera vez.
+        </p>
+        <p>
           Allí se reconoce a Chris Smith / Quarter Press y su guía{' '}
           <em>Completely Traversing the Unknown</em>; a <em>Over the Garden Wall</em>, de Cartoon
           Network; a Elvi Tarot por las imágenes y los significados de partida; a A. E. Waite y
           Pamela Colman Smith por la tradición Rider-Waite-Smith; y a Samuel Pech Ek por la app.
+        </p>
+        <p>
+          En <strong>El mazo</strong> verás además la tarjeta de agradecimiento a la comunidad y la
+          tarjeta de Chris Smith, el artista. Puedes tocarlas para abrir el mismo visor y leer sus
+          fotos originales en inglés.
         </p>
         <p>
           Sus enlaces se abren en otra pestaña. La app no es oficial. La firma{' '}
