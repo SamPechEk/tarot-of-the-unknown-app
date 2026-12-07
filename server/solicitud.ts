@@ -7,7 +7,17 @@ export const mazo: Carta[] = datos.cartas
 export function validarPeticion(raw: unknown): raw is PeticionIA {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false
   const p = raw as PeticionIA
-  if (Object.keys(p).some((k) => !['tipoTirada', 'modo', 'pregunta', 'cartas'].includes(k)))
+  if (
+    Object.keys(p).some(
+      (k) => !['tipoTirada', 'modo', 'pregunta', 'cartas', 'formato', 'textoOrigen'].includes(k),
+    )
+  )
+    return false
+  if (p.formato !== undefined && p.formato !== 'compartir') return false
+  if (
+    p.textoOrigen !== undefined &&
+    (p.formato !== 'compartir' || typeof p.textoOrigen !== 'string' || p.textoOrigen.length > 6000)
+  )
     return false
   if (
     !['dia', 'tres_cartas', 'cruz_celta', 'escaneo', 'libre'].includes(p.tipoTirada) ||

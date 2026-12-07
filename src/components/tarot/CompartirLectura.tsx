@@ -9,6 +9,7 @@ import {
   modosConRespuesta,
 } from '../../lib/lecturaImagen'
 import { enfocar } from '../../lib/uiContract'
+import { interpretarParaCompartir } from '../../lib/compartirIA'
 import { Button, Sheet } from '../ui'
 import './compartir.css'
 
@@ -40,6 +41,9 @@ export default function CompartirLectura({ lectura }: { lectura: Lectura }) {
       <Button variant="secondary" onClick={() => setAbierta(true)}>
         <Share2 size={18} /> Compartir lectura
       </Button>
+      <p className="privacy-note">
+        Al preparar la imagen, Gemini recibe esta lectura para crear una interpretación corta.
+      </p>
       {abierta && (
         <Sheet title="Comparte tu lectura" onClose={() => setAbierta(false)}>
           <VistaPrevia
@@ -59,6 +63,8 @@ function VistaPrevia({ lectura, onClose }: { lectura: Lectura; onClose: () => vo
   const [intento, setIntento] = useState(0),
     [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
+  const [aviso, setAviso] = useState('')
+  const [consultando, setConsultando] = useState(true)
   const [salida, setSalida] = useState<{ archivo: File; url: string; descripcion: string } | null>(
     null,
   )
@@ -68,9 +74,26 @@ function VistaPrevia({ lectura, onClose }: { lectura: Lectura; onClose: () => vo
   useEffect(() => {
     let activa = true,
       url = ''
-    generarImagenLectura(lectura, modo)
-      .then(({ blob, descripcion }) => {
-        if (!activa) return
+    async function preparar() {
+      let corta = ''
+      setConsultando(true)
+      setAviso('')
+      try {
+        corta = (await interpretarParaCompartir(lectura, modo)).texto
+      } catch {
+        if (activa)
+          setAviso(
+            'La interpretación corta no está disponible. Puedes compartir la imagen sin ella.',
+          )
+      }
+      if (!activa) return
+      setConsultando(false)
+      return generarImagenLectura(lectura, corta)
+    }
+    preparar()
+      .then((imagen) => {
+        if (!activa || !imagen) return
+        const { blob, descripcion } = imagen
         const archivo = new File(
           [blob],
           `tarot-${lectura.tipo}-${lectura.fechaISO.slice(0, 10)}.png`,
@@ -137,7 +160,7 @@ function VistaPrevia({ lectura, onClose }: { lectura: Lectura; onClose: () => vo
       <p className="share-intro">Una imagen de tu lectura, lista para llevarla contigo.</p>
       {modos.length > 1 && (
         <label className="field-label">
-          Cierre de IA
+          Interpretación para resumir
           <select
             value={modo}
             disabled={compartiendo}
@@ -168,7 +191,7 @@ function VistaPrevia({ lectura, onClose }: { lectura: Lectura; onClose: () => vo
         ) : (
           !error && (
             <p className="share-loading" role="status">
-              Preparando tu imagen…
+              {consultando ? 'Preparando tu interpretación corta…' : 'Preparando tu imagen…'}
             </p>
           )
         )}
@@ -178,14 +201,20 @@ function VistaPrevia({ lectura, onClose }: { lectura: Lectura; onClose: () => vo
           </p>
         )}
       </div>
+      {aviso && (
+        <p className="share-fallback" role="status">
+          {aviso}
+        </p>
+      )}
       {salida && !puedeCompartir && (
         <p className="share-fallback">
           En este navegador puedes descargar la imagen y compartirla desde tu galería.
         </p>
       )}
       <p className="privacy-note">
-        La imagen se crea aquí. Nada se sube al prepararla. Solo se envía a la app que tú elijas al
-        compartir.
+        Para crear la interpretación corta se envían tus cartas, tu pregunta si la hay y la
+        interpretación elegida, si existe, a Gemini. La imagen se crea aquí y no se sube. Solo se
+        envía a la app que tú elijas al compartir.
       </p>
       <div className="share-actions">
         {mensaje && (

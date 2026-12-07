@@ -1,5 +1,9 @@
 # Compartir una lectura como imagen
 
+Registro de la primera entrega. El uso del último párrafo y el comportamiento de
+privacidad descritos aquí fueron sustituidos por la interpretación corta; consulta
+[VERIFICACION-COMPARTIR-CORTA.md](VERIFICACION-COMPARTIR-CORTA.md) para el ajuste actual.
+
 Base: `main` en `01103cb`. Build inicial correcto y árbol limpio antes de editar.
 
 ## Implementación

@@ -6,6 +6,16 @@ import { join } from 'node:path'
 import { cartas, type Lectura, type TipoTirada } from '../../data/types'
 import { posiciones, posicionLibre } from '../../lib/baraja'
 
+const cortaControlada =
+  'Puedes explorar lo que estas cartas sugieren sobre tu pregunta. Date espacio para mirar cómo se conectan antes de elegir tu siguiente paso.'
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/interpretar', (route) =>
+    route.fulfill({
+      json: { texto: cortaControlada, modelo: 'prueba-controlada', cached: false },
+    }),
+  )
+})
+
 function lectura(tipo: TipoTirada, n: number, pregunta = '', ia = false): Lectura {
   return {
     id: `compartir-${tipo}`,
@@ -169,7 +179,19 @@ for (const caso of [
     const escrito = textos.map((t) => t.texto).join(' ')
     expect(escrito).toContain('Tarot of the Unknown')
     expect(escrito.includes('Tu pregunta:')).toBe(!!caso.pregunta)
-    expect(escrito.includes('Generada por IA')).toBe(caso.ia)
+    expect(escrito.includes('Generada por IA')).toBe(true)
+    expect(sinSaltos(escrito)).toContain(sinSaltos(cortaControlada))
+    const marca = trazos.findIndex((t) => t.texto === 'Generada por IA')
+    const primeraImagen = trazos.findIndex((t) => t.tipo === 'imagen')
+    const lineasCortas = trazos.slice(marca + 1, primeraImagen).filter((t) => t.tipo === 'texto')
+    expect(lineasCortas.length).toBeGreaterThanOrEqual(2)
+    expect(lineasCortas.length).toBeLessThanOrEqual(3)
+    expect(
+      lineasCortas
+        .map((t) => t.texto)
+        .join(' ')
+        .split(/\s+/u).length,
+    ).toBeLessThanOrEqual(60)
     expect(escrito).not.toContain('Párrafo inicial')
     expect(escrito).not.toContain('Samuel')
     const sinEspacios = (s: string) => s.replace(/\s+/gu, '')
@@ -339,32 +361,68 @@ test('descarga en escritorio sin Web Share y ante rechazo; salir no comparte nad
   expect((await descarga).suggestedFilename()).toMatch(/\.png$/)
 })
 
-test('permite elegir un cierre guardado y no exporta el párrafo completo', async ({ page }) => {
+test('resume la interpretación elegida, reutiliza la corta y no copia su último párrafo', async ({
+  page,
+}) => {
   const l = lectura('tres_cartas', 3, '', true)
   l.ia.consejo = {
     texto: 'Inicio privado de prueba.\n\nCierre alternativo guardado.',
     modelo: 'prueba-controlada',
   }
+  const peticiones: Record<string, unknown>[] = []
+  await page.route('**/api/interpretar', (route) => {
+    const p = route.request().postDataJSON()
+    peticiones.push(p)
+    return route.fulfill({
+      json: {
+        texto:
+          p.modo === 'consejo' ? 'Puedes leer este resumen nuevo de consejo.' : cortaControlada,
+        modelo: 'prueba-controlada',
+      },
+    })
+  })
   await guardar(page, l)
   const dialog = await abrir(page)
-  await dialog.getByLabel('Cierre de IA').selectOption('consejo')
+  await dialog.getByLabel('Interpretación para resumir').selectOption('consejo')
   await expect(dialog.locator('.share-image')).toHaveAttribute(
     'alt',
-    /Generada por IA: Cierre alternativo guardado\./,
+    /Generada por IA: Puedes leer este resumen nuevo de consejo\./,
   )
   await expect(dialog.locator('.share-image')).not.toHaveAttribute('alt', /Inicio privado/)
+  await expect(dialog.locator('.share-image')).not.toHaveAttribute('alt', /Cierre alternativo/)
+  expect(peticiones).toHaveLength(2)
+  expect(peticiones[1]).toMatchObject({
+    formato: 'compartir',
+    modo: 'consejo',
+    textoOrigen: l.ia.consejo.texto,
+  })
+  await dialog.getByRole('button', { name: 'Volver a mi lectura', exact: true }).click()
+  const reabierta = await abrir(page)
+  await reabierta.getByLabel('Interpretación para resumir').selectOption('consejo')
+  await expect(reabierta.locator('.share-image')).toHaveAttribute('alt', /resumen nuevo/)
+  expect(peticiones).toHaveLength(2)
 })
 
 test('el error al cargar una carta ofrece reintentar sin exportar una imagen vacía', async ({
   page,
 }) => {
   await guardar(page, lectura('dia', 1))
-  await page.route(`**/cartas/${cartas[30].id}.jpg`, (route) => route.abort())
+  // La carta puede estar ya en memoria o en el modo sin conexión; interceptar
+  // otra petición no garantiza un fallo. Se provoca una única decodificación fallida.
+  await page.evaluate((id) => {
+    const original = HTMLImageElement.prototype.decode
+    HTMLImageElement.prototype.decode = function () {
+      if (this.src.endsWith(`/cartas/${id}.jpg`)) {
+        HTMLImageElement.prototype.decode = original
+        return Promise.reject(new DOMException('Imagen no disponible', 'EncodingError'))
+      }
+      return original.call(this)
+    }
+  }, cartas[30].id)
   await page.getByRole('button', { name: 'Compartir lectura', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: 'Comparte tu lectura', exact: true })
   await expect(dialog.getByRole('button', { name: 'Intentar de nuevo', exact: true })).toBeVisible()
   await expect(dialog.getByRole('button', { name: 'Descargar imagen', exact: true })).toHaveCount(0)
-  await page.unroute(`**/cartas/${cartas[30].id}.jpg`)
   await dialog.getByRole('button', { name: 'Intentar de nuevo', exact: true }).click()
   await expect(dialog.locator('.share-image')).toBeVisible()
 })
@@ -386,9 +444,65 @@ test('funciona sin conexión; no envía la lectura ni guarda una imagen al prepa
   })
   await context.setOffline(true)
   const dialog = await abrir(page)
+  await expect(dialog.locator('.share-image')).not.toHaveAttribute('alt', /Generada por IA/)
+  await expect(dialog).toContainText('Puedes compartir la imagen sin ella')
   const descarga = page.waitForEvent('download')
   await dialog.getByRole('button', { name: 'Descargar imagen', exact: true }).click()
   await descarga
   expect(peticiones).toEqual([])
   expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(antes)
+})
+
+function sinSaltos(s: string) {
+  return s.replace(/\s+/gu, '')
+}
+
+test('sin IA previa genera una corta nueva; la caché no modifica ni duplica el Historial', async ({
+  page,
+}) => {
+  const l = lectura('tres_cartas', 3, '¿Qué necesito entender sobre mi trabajo?')
+  let llamadas = 0
+  await page.route('**/api/interpretar', (route) => {
+    llamadas++
+    const p = route.request().postDataJSON()
+    expect(p).toMatchObject({ formato: 'compartir', tipoTirada: l.tipo, pregunta: l.pregunta })
+    expect(p.textoOrigen).toBeUndefined()
+    expect(p.cartas).toHaveLength(3)
+    expect(Object.keys(p).sort()).toEqual(['cartas', 'formato', 'modo', 'pregunta', 'tipoTirada'])
+    return route.fulfill({ json: { texto: cortaControlada, modelo: 'prueba-controlada' } })
+  })
+  await guardar(page, l)
+  let dialog = await abrir(page)
+  await expect(dialog.locator('.share-image')).toHaveAttribute('alt', /Generada por IA/)
+  await dialog.getByRole('button', { name: 'Volver a mi lectura', exact: true }).click()
+  dialog = await abrir(page)
+  expect(llamadas).toBe(1)
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('totu:v1:historial')!))).toEqual(
+    [{ ...l, origen: l.origen }],
+  )
+})
+
+test('cuota agotada y fallo de red permiten descargar sin interpretación ni hueco', async ({
+  page,
+}) => {
+  const l = lectura('tres_cartas', 3, '', true)
+  await guardar(page, l)
+  await page.route('**/api/interpretar', (route) =>
+    route.fulfill({ status: 503, json: { codigo: 'cuota' } }),
+  )
+  let dialog = await abrir(page)
+  await expect(dialog).toContainText('Puedes compartir la imagen sin ella')
+  await expect(dialog.locator('.share-image')).not.toHaveAttribute('alt', /Generada por IA/)
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    dialog.getByRole('button', { name: 'Descargar imagen', exact: true }).click(),
+  ])
+  expect(await sharp(await readFile((await download.path())!)).metadata()).toMatchObject({
+    width: 1080,
+    height: 1350,
+  })
+  await dialog.getByRole('button', { name: 'Volver a mi lectura', exact: true }).click()
+  await page.route('**/api/interpretar', (route) => route.abort())
+  dialog = await abrir(page)
+  await expect(dialog.locator('.share-image')).not.toHaveAttribute('alt', /Generada por IA/)
 })

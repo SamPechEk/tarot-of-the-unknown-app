@@ -6,6 +6,7 @@ import {
   type Lectura,
   type Modo,
 } from '../data/types'
+import { limitarTextoCompartir } from './textoCompartir'
 
 export const TAMANO_LECTURA = { ancho: 1080, alto: 1350 } as const
 export function lecturaCompleta(lectura: Lectura): boolean {
@@ -42,23 +43,6 @@ export function modosConRespuesta(lectura: Lectura): Modo[] {
         typeof lectura.ia?.[value]?.texto === 'string' && lectura.ia[value]!.texto.trim(),
     )
     .map((e) => e.value)
-}
-export function cierreLectura(lectura: Lectura, modo?: Modo): string {
-  const elegido =
-    modo && modosConRespuesta(lectura).includes(modo) ? modo : modosConRespuesta(lectura)[0]
-  const texto = elegido ? lectura.ia[elegido]!.texto : ''
-  const parrafo =
-    texto
-      .trim()
-      .split(/\r?\n\s*\r?\n/)
-      .at(-1)
-      ?.replace(/\s+/gu, ' ')
-      .trim() || ''
-  const letras = Array.from(parrafo)
-  if (letras.length <= 200) return parrafo
-  const inicio = letras.slice(0, 199).join('')
-  const corte = inicio.lastIndexOf(' ')
-  return (corte > 160 ? inicio.slice(0, corte) : inicio).trimEnd() + '…'
 }
 
 type Contexto = CanvasRenderingContext2D
@@ -143,7 +127,7 @@ async function cargarImagen(url: string): Promise<HTMLImageElement> {
 
 export async function generarImagenLectura(
   lectura: Lectura,
-  modo?: Modo,
+  interpretacionCorta = '',
 ): Promise<{ blob: Blob; descripcion: string }> {
   if (!lecturaCompleta(lectura))
     throw new Error('Completa y guarda tu lectura antes de compartirla.')
@@ -207,11 +191,24 @@ export async function generarImagenLectura(
     texto(ctx, pregunta, 540, 238, 29)
     inicioCartas = 238 + pregunta.length * 29 + 20
   }
-  const cierre = cierreLectura(lectura, modo)
+  let cierre = limitarTextoCompartir(interpretacionCorta)
   let finCartas = 1244
   if (cierre) {
-    ctx.font = fuente(24)
-    const renglones = lineas(ctx, cierre, ancho - margen * 2 - 24)
+    let tamano = 24
+    ctx.font = fuente(tamano)
+    let renglones = lineas(ctx, cierre, ancho - margen * 2 - 24)
+    while (renglones.length > 3 && tamano > 18) {
+      ctx.font = fuente(--tamano)
+      renglones = lineas(ctx, cierre, ancho - margen * 2 - 24)
+    }
+    if (renglones.length > 3) {
+      renglones = renglones.slice(0, 3)
+      let ultima = renglones[2]
+      while (ctx.measureText(ultima + '…').width > ancho - margen * 2 - 24)
+        ultima = Array.from(ultima).slice(0, -1).join('')
+      renglones[2] = ultima.trimEnd() + '…'
+      cierre = renglones.join(' ')
+    }
     const inicio = 1244 - (renglones.length * 30 + 58)
     finCartas = inicio - 24
     ctx.strokeStyle = '#d99a3d80'
@@ -224,7 +221,7 @@ export async function generarImagenLectura(
     ctx.font = fuente(18, false, 500)
     ctx.fillText('Generada por IA', 540, inicio + 30)
     ctx.fillStyle = colores.crema
-    ctx.font = fuente(24)
+    ctx.font = fuente(tamano)
     texto(ctx, renglones, 540, inicio + 66, 30)
   }
   const n = lectura.cartas.length

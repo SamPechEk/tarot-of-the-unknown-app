@@ -18,7 +18,7 @@ export function mensajeErrorIA(codigo?: string) {
     typeof codigo === 'string' && Object.hasOwn(detallesIA, codigo) ? detallesIA[codigo] : ''
   return `${avisoIA}${detalle ? ` ${detalle}` : ''}`
 }
-export async function interpretarIA(peticion: PeticionIA): Promise<RespuestaIA> {
+export async function interpretarIA(peticion: PeticionIA, timeoutMs = 65000): Promise<RespuestaIA> {
   const clave = claveIA(peticion)
   const raw = leer<Record<string, { fecha: number; respuesta: RespuestaIA }> | null>('ia', {})
   const cache = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
@@ -36,7 +36,7 @@ export async function interpretarIA(peticion: PeticionIA): Promise<RespuestaIA> 
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(peticion),
-      signal: AbortSignal.timeout(65000),
+      signal: AbortSignal.timeout(timeoutMs),
     })
     if (!res.ok) {
       const datos = (await res.json().catch(() => null)) as { codigo?: string } | null

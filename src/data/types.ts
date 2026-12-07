@@ -48,6 +48,8 @@ export type PeticionIA = {
   tipoTirada: TipoTirada
   modo: Modo
   pregunta?: string
+  formato?: 'compartir'
+  textoOrigen?: string
   cartas: { nombre: string; orientacion: Orientacion; posicion: string }[]
 }
 export const cartaPorId = (id: string) => cartas.find((c) => c.id === id)!

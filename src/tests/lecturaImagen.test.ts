@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { cartas, type Lectura, type TipoTirada } from '../data/types'
-import {
-  cierreLectura,
-  lecturaCompleta,
-  mismaLectura,
-  modosConRespuesta,
-} from '../lib/lecturaImagen'
+import { lecturaCompleta, mismaLectura, modosConRespuesta } from '../lib/lecturaImagen'
+import { limitarTextoCompartir } from '../lib/textoCompartir'
 import { posicionLibre, posiciones } from '../lib/baraja'
 
 function ejemplo(
@@ -52,31 +48,30 @@ describe('lecturas que se pueden compartir', () => {
     ).toBe(false)
   })
 })
-describe('cierre de IA para la imagen', () => {
+describe('interpretación corta de IA para la imagen', () => {
   it('no inventa un cierre sin respuesta ni con una respuesta vacía', () => {
     const l = ejemplo()
-    expect(cierreLectura(l)).toBe('')
+    expect(limitarTextoCompartir('')).toBe('')
     l.ia.clasica = { texto: '  ', modelo: 'prueba' }
-    expect(cierreLectura(l)).toBe('')
     expect(modosConRespuesta(l)).toEqual([])
   })
-  it('usa solo el último párrafo y respeta el enfoque elegido', () => {
+  it('enumera las interpretaciones que se pueden resumir y conserva un relato nuevo completo', () => {
     const l = ejemplo()
     l.ia.clasica = {
       texto: 'Esto no se comparte.\r\n\r\nEste es el cierre.\r\nUna segunda línea.',
       modelo: 'prueba',
     }
     l.ia.consejo = { texto: 'Otro inicio.\n\nOtro cierre.', modelo: 'prueba' }
-    expect(cierreLectura(l)).toBe('Este es el cierre. Una segunda línea.')
-    expect(cierreLectura(l, 'consejo')).toBe('Otro cierre.')
+    expect(limitarTextoCompartir('Primera frase.\n\nSegunda frase.')).toBe(
+      'Primera frase. Segunda frase.',
+    )
     expect(modosConRespuesta(l)).toEqual(['clasica', 'consejo'])
   })
-  it('limita a 200 caracteres visibles, con elipsis y sin partir un emoji', () => {
-    const l = ejemplo()
-    l.ia.libre = { texto: '🌿'.repeat(250), modelo: 'prueba' }
-    const cierre = cierreLectura(l)
-    expect(Array.from(cierre)).toHaveLength(200)
+  it('limita a 60 palabras y 300 caracteres sin partir un emoji', () => {
+    const cierre = limitarTextoCompartir('🌿'.repeat(350))
+    expect(Array.from(cierre)).toHaveLength(300)
     expect(cierre.endsWith('…')).toBe(true)
     expect(cierre).not.toContain('�')
+    expect(limitarTextoCompartir('a '.repeat(100)).split(/\s+/u)).toHaveLength(60)
   })
 })

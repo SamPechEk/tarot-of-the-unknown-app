@@ -1,6 +1,8 @@
 import type { PeticionIA, RespuestaIA, Carta } from '../src/data/types.ts'
 import { claveIA } from '../src/lib/claveIA.ts'
 import { instruccionesLectura } from './instruccionesLectura.ts'
+import { instruccionesCompartir } from './instruccionesCompartir.ts'
+import { limitarTextoCompartir } from '../src/lib/textoCompartir.ts'
 
 import { MODELOS, GeminiNoDisponible, consultarGemini, textoGemini } from './geminiTransporte.ts'
 export { MODELOS, GeminiNoDisponible, diagnosticoIA } from './geminiTransporte.ts'
@@ -57,7 +59,16 @@ export function crearGemini({
     const resultado = await consultarGemini(
       { apiKey, modelos, fetcher, ahora, timeoutMs, presupuestoMs },
       {
-        systemInstruction: { parts: [{ text: instruccionesLectura(p, contexto) }] },
+        systemInstruction: {
+          parts: [
+            {
+              text:
+                p.formato === 'compartir'
+                  ? instruccionesCompartir(p)
+                  : instruccionesLectura(p, contexto),
+            },
+          ],
+        },
         contents: [
           {
             role: 'user',
@@ -68,15 +79,20 @@ export function crearGemini({
                   enfoque: p.modo,
                   pregunta: p.pregunta || '',
                   cartas: contexto,
+                  ...(p.formato === 'compartir' ? { textoOrigen: p.textoOrigen || '' } : {}),
                 }),
               },
             ],
           },
         ],
-        generationConfig: { maxOutputTokens: 1800, temperature: 0.3 },
+        generationConfig: {
+          maxOutputTokens: p.formato === 'compartir' ? 600 : 1800,
+          temperature: 0.3,
+        },
       },
       (datos, modelo) => {
-        const texto = textoGemini(datos)
+        const original = textoGemini(datos)
+        const texto = p.formato === 'compartir' ? limitarTextoCompartir(original) : original
         return texto ? { texto, modelo, cached: false } : undefined
       },
     )

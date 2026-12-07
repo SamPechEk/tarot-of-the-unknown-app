@@ -350,21 +350,34 @@ de las cartas, nombres, posiciones y orientación. Una carta queda centrada, tre
 en fila, la libre adapta su cuadrícula y Cruz Celta muestra diez cartas numeradas.
 Usa las fuentes locales y la paleta bosque, ámbar y crema.
 
-Si la lectura tiene IA, se añade solo su último párrafo, hasta 200 caracteres con
-elipsis. Se marca **Generada por IA**; no se exporta el resto de la respuesta.
-Cuando hay varias respuestas guardadas, **Cierre de IA** permite elegir una. Sin
-IA se omite el bloque y su espacio. El pie de la imagen solo lleva la dirección
-de la app; la firma del pie de las pantallas se conserva.
+Al abrir **Compartir lectura** se consulta el mismo `/api/interpretar` con
+`formato: 'compartir'`: crea una interpretación de hasta 60 palabras (también
+limitada a 300 caracteres para la imagen), en 2–3 líneas, marcada **Generada por
+IA**. Si existe una respuesta, se resume completa; con varias, **Interpretación
+para resumir** permite elegir. Sin respuesta anterior se usan las cartas, sus
+orientaciones, posiciones, tipo y pregunta. Los significados se añaden desde el
+dataset del servidor, como en la lectura normal. No se copia el último párrafo.
 
-No hay endpoint de exportación, cargas de imágenes, registros ni copias en el
-servidor. Preparar y descargar no modifica el Historial ni guarda el PNG en
-localStorage. Tras la primera carga de la PWA también funciona sin conexión.
+Reutiliza credenciales, modelos de respaldo, errores y caché de 24 horas, con una
+clave distinta de las lecturas normales que incluye el texto de origen. No hay
+nueva configuración ni se modifica el Historial. Al ampliar una lectura, cambiar
+la pregunta o elegir otra respuesta se usa una entrada diferente. Sin conexión
+(incluso si existe una corta cacheada), al fallar Gemini o tras 20 segundos de
+espera, se prepara el PNG sin ese bloque ni su espacio y se explica en pantalla.
+El pie de la imagen solo lleva la dirección de la app; la firma del pie de las
+pantallas se conserva.
+
+Para la corta se envían únicamente los datos de esa lectura y, si se eligió, su
+interpretación previa a Gemini. El aviso aparece antes de abrir la vista previa.
+No hay cargas de PNG, registros ni copias de la imagen en el servidor. Descargar
+no modifica el Historial ni guarda el PNG en localStorage. Tras la primera carga
+de la PWA la imagen sin corta también funciona sin conexión.
 La entrega a otras aplicaciones usa Web Share con un archivo PNG; compartirlo
 requiere la acción expresa de la persona.
 
 Regresión específica: `npm run test:e2e -- compartir.spec.ts` después del build.
 Casos visuales y alcance de las pruebas en
-[VERIFICACION-COMPARTIR.md](VERIFICACION-COMPARTIR.md).
+[VERIFICACION-COMPARTIR-CORTA.md](VERIFICACION-COMPARTIR-CORTA.md).
 
 ## Manual
 
@@ -410,8 +423,9 @@ No hay cuentas ni base de datos externa. La foto local se procesa en el disposit
 aviso visible y sin guardarla en la app o el servidor. Historial, preferencias y respuestas IA cacheadas usan el espacio
 `totu:v1:*` de localStorage. Borrar los datos del sitio elimina este diario.
 Solo una consulta IA explícita comparte la pregunta y cartas con el servidor y
-Google. Compartir una lectura entrega únicamente el PNG a la app elegida por la
-persona; prepararlo no lo sube a ningún servicio. El almacenamiento offline ocupa aproximadamente 7 MB con las imágenes
+Google. Preparar una imagen para compartir solicita una interpretación corta a
+Gemini con esa lectura y su interpretación anterior si existe. El PNG solo se
+entrega a la app elegida por la persona; no se sube para crearlo. El almacenamiento offline ocupa aproximadamente 7 MB con las imágenes
 aportadas; el tamaño cambia si se descargan imágenes de otra resolución.
 
 ## Pruebas y calidad

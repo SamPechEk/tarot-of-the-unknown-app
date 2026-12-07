@@ -9,5 +9,6 @@ export function claveIA(p: PeticionIA): string {
     p.modo,
     normalizar(p.pregunta || ''),
     p.cartas.map((c) => [normalizar(c.nombre), c.orientacion, normalizar(c.posicion)]),
+    ...(p.formato === 'compartir' ? ['compartir-v1', p.textoOrigen?.trim() || ''] : []),
   ])
 }

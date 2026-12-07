@@ -664,10 +664,16 @@ const paradas: Parada[] = [
             pregunta aparece solo si escribiste una.
           </li>
           <li>
-            Si guardaste una respuesta de IA, la imagen incluye únicamente su último párrafo,
-            abreviado si es largo, con la marca <strong>Generada por IA</strong>. Si tienes varias,
-            elige cuál usar en <strong>Cierre de IA</strong>. Si no hay respuesta de IA, no aparece
-            ese apartado.
+            Al abrir la vista previa, la app pide una interpretación corta para tu imagen. Si ya
+            tienes una respuesta de IA, la resume. Si tienes varias, elige una en{' '}
+            <strong>Interpretación para resumir</strong>. Si no tienes ninguna, la crea a partir de
+            tus cartas y tu pregunta, si la escribiste. Aparece bajo las cartas con la marca{' '}
+            <strong>Generada por IA</strong>.
+          </li>
+          <li>
+            Para crear ese texto necesitas internet. La app lo recuerda durante un día para que
+            puedas volver a compartir sin pedirlo otra vez. Si no tienes conexión o la IA no
+            responde, verás la imagen sin interpretación corta y podrás compartirla igual.
           </li>
           <li>
             Pulsa <strong>Compartir</strong> para elegir dónde enviarla. También puedes usar{' '}
@@ -680,9 +686,10 @@ const paradas: Parada[] = [
           </li>
         </ol>
         <p>
-          La imagen se prepara en tu celular. Nada se sube para crearla ni se guarda una copia fuera
-          de él. Solo se envía a la app que tú elijas al compartir. La lectura completa sigue en tu
-          diario.
+          La interpretación corta se pide a Gemini con tus cartas, tu pregunta si la hay y la
+          respuesta que hayas elegido resumir. La imagen se prepara en tu celular y no se sube ni se
+          guarda una copia fuera de él. Solo se envía a la app que tú elijas al compartir. La
+          lectura completa sigue en tu diario.
         </p>
         <h3>Si quieres borrar una lectura</h3>
         <ol>
@@ -868,8 +875,9 @@ const paradas: Parada[] = [
           <div>
             <dt>Compartir lectura</dt>
             <dd>
-              La imagen se crea en tu celular con esa lectura. No se sube nada para prepararla.
-              Puedes mirar la vista previa y volver sin enviar nada, descargarla o elegir con qué
+              Para la interpretación corta se mandan a Gemini tus cartas, tu pregunta si la hay y la
+              respuesta que elijas resumir. La imagen se crea en tu celular y no se sube. Puedes
+              mirar la vista previa y volver sin compartir la imagen, descargarla o elegir con qué
               app compartirla.
             </dd>
           </div>
