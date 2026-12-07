@@ -1,5 +1,80 @@
 # Manual: un mapa para andar el Bosque
 
+## Reescritura en lenguaje sencillo
+
+Esta revisión parte de `main` en `5c8c4a4`. Se reescribieron los textos para una
+persona que quiere leer sus cartas, sin conocimientos de programación. Se
+conservan los 14 capítulos, sus títulos, el recorrido por el Bosque, las cartas
+reales y los nombres exactos de los botones. Ningún capítulo quedó vacío.
+
+Solo cambia el contenido del Manual y se refuerza su comprobación de lenguaje.
+No cambian rutas, índice, enlaces, estilos, ilustraciones ni acciones de la app.
+Se compararon los 14 nombres, lugares, cartas e hilos y la parte que presenta
+el recorrido con la versión anterior. La hoja de estilos permanece idéntica.
+
+### Antes y después
+
+| Antes                                                      | Ahora                                                                                                                     |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| «El barajado Fisher–Yates mezcla las 78 cartas…»           | «La app baraja las 78 cartas sin repetir ninguna dentro de esa lectura.»                                                  |
+| Explicaciones de PWA, HTTPS, recursos y primera carga      | «Agrégala a tu pantalla de inicio desde el menú de tu navegador» y espera a que se vean las imágenes.                     |
+| JPG, PNG, WebP, JPEG, 20 MB y reducción a 1024 px          | «Usa una foto normal de tu galería, con una sola carta centrada y bien iluminada.»                                        |
+| Stream y firmas numéricas del reconocimiento               | La cámara puede seguir encendida entre cartas; la app puede recordar una corrección, sin guardar la foto.                 |
+| Servidor, proxy, configuración y cuota de Gemini           | «Necesitas internet. Si la IA no responde, inténtalo más tarde.» Con salida para elegir a mano.                           |
+| Caché, modelo utilizado y reglas internas de generación    | Cómo pedir otra mirada, reconocer «Generada por IA» y volver a una respuesta guardada.                                    |
+| Sincronización, base de datos y detalles de almacenamiento | «Tu diario vive en este celular y este navegador. No aparece por sí solo en otro.» Se explica qué ocurre al borrar datos. |
+| Sección «Clave de Gemini»                                  | Eliminada. Su lugar en Privacidad explica cómo borrar una lectura y qué puedes perder si borras los datos del navegador.  |
+| Párrafo de desarrollo local, compilación y `npm run dev`   | Eliminado. Sin conexión conserva únicamente los pasos útiles para abrir y usar la app.                                    |
+| «Palabras clave»                                           | «Las palabras que acompañan a la carta», también en Guía e interpretación.                                                |
+| Comprobaciones por segundo, enfocar la ventana y UTC       | La carta cambia a medianoche según la fecha del celular; vuelve a Inicio si el teléfono estaba en reposo.                 |
+| Consejos para quien administra la app                      | Eliminados de las preguntas frecuentes. La solución es revisar internet, probar más tarde o seguir con la Guía.           |
+
+Se mantienen los pasos numerados, los nombres de botones, los momentos de
+guardado, las soluciones de las preguntas frecuentes y la explicación de qué
+compartes al pedir ayuda a la IA. La identificación automática se presenta como
+una sugerencia y se pide confirmar siempre la carta antes de interpretarla.
+Las descripciones de los cuatro enfoques y las seis lecciones compartidas también
+se releyeron: no contienen palabras de la lista prohibida.
+
+### Revisión de lenguaje
+
+**El texto que se lee en el Manual no contiene ninguna palabra ni expresión de
+la lista prohibida.** La búsqueda por palabras completas, sin distinguir
+mayúsculas ni acentos y contemplando plurales, pasó de **38 apariciones a 0**.
+Se revisó además cada frase para quitar explicaciones que solo interesan a quien
+programa, aunque no usaran una de esas palabras.
+
+La prueba de navegador revisa todo el texto del Manual y sus descripciones
+accesibles, incluidos capítulos, tablas, ilustraciones y contenido compartido.
+También exige conservar la advertencia de confirmar la identificación.
+
+La única presencia de `https` en el archivo de la pantalla es parte de la
+dirección del enlace de autoría ya existente. No se muestra como texto del
+manual ni como requisito explicado a la lectora; se conserva para no cambiar
+ese enlace. La comprobación de lenguaje no examina el código, los destinos de
+enlaces ni este reporte, que cita expresamente las frases anteriores.
+
+### Validación de la reescritura
+
+| Comprobación                             | Resultado                                                                                                                        |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Lista de lenguaje prohibido              | **38 apariciones antes, 0 después** en el texto del Manual. La prueba incluye las descripciones accesibles.                      |
+| Build final                              | Correcto, sin errores.                                                                                                           |
+| `npm test`                               | **80/80 correctas**.                                                                                                             |
+| Suite completa de navegador              | **68 correctas y 1 omitida**. Incluye las siete del Manual.                                                                      |
+| Repetición del Manual con el texto final | **7/7 correctas**.                                                                                                               |
+| Móvil                                    | 360 y 430 px, temas claro y oscuro; sin scroll horizontal, objetivos táctiles de al menos 44 px y navegación inferior accesible. |
+| Sin conexión y anclas                    | Correctos, incluidos los 14 capítulos y sus ilustraciones.                                                                       |
+| Impresión                                | PDF actualizado de 24 páginas A4, texto completo, firma al cierre y **0 términos prohibidos** en su texto extraído.              |
+| Lint, formato y auditoría de secretos    | Correctos.                                                                                                                       |
+| Alcance                                  | Solo `ManualPage.tsx`, su prueba de lenguaje y este reporte. Estilos, navegación y datos del mazo sin cambios.                   |
+
+La prueba omitida es la opcional que usa una fotografía y Gemini real; necesita
+sus variables explícitas. No se llamó a Gemini para este cambio de texto.
+La revisión móvil se hizo con tamaños de teléfono en Chromium.
+
+## Entrega anterior: creación del Manual
+
 Base: `main` en `eb0b576`. Instalación y build inicial correctos antes de editar.
 El trabajo incorpora `/manual`, enlaces en Aprende y pie común, contenido estático,
 estilos propios de lectura e impresión y pruebas de navegador. No cambia el

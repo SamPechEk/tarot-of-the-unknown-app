@@ -40,6 +40,23 @@ test('Manual: ruta directa, mapa completo, anclas con foco e imágenes del datas
     capitulos.map((c) => `#${c}`),
   )
   await expect(page.locator('.manual-chapter')).toHaveCount(14)
+  const textoLectora = await page
+    .locator('.manual')
+    .evaluate((manual) =>
+      [
+        (manual as HTMLElement).innerText,
+        ...Array.from(manual.querySelectorAll('[alt],[aria-label],[title]'), (el) =>
+          ['alt', 'aria-label', 'title'].map((a) => el.getAttribute(a) || '').join(' '),
+        ),
+      ].join(' '),
+    )
+  const sinAcentos = textoLectora.normalize('NFD').replace(/\p{M}/gu, '')
+  const jerga =
+    /(?<![\p{L}\p{N}_])(?:servidor(?:es)?|proxy|\.env|claves?|api|endpoints?|modelos?|fisher\s*[-–—]\s*yates|pwa|localstorage|caches?|https|npm|base\s+de\s+datos|desarrollo\s+local|compilacion(?:es)?|tokens?|json|cliente\s*\/\s*servidor)(?![\p{L}\p{N}_])/giu
+  expect(sinAcentos.match(jerga) || []).toEqual([])
+  await expect(page.locator('#escanear')).toContainText(
+    'La identificación automática es una sugerencia. Confirma siempre tu carta antes de interpretarla.',
+  )
   await expect(page.locator('#escanear .manual-prose ol').first()).toHaveCSS(
     'list-style-type',
     'decimal',

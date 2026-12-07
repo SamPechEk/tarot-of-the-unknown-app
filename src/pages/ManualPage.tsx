@@ -25,24 +25,24 @@ const paradas: Parada[] = [
     contenido: (
       <>
         <p>
-          Este manual te acompaña por la app como un paseo junto a Greg y Wirt por lo Desconocido.
-          Cada parada tiene una carta real del mazo como compañera. El recorrido es una metáfora
-          para orientarte; no añade historias ni significados a las cartas.
+          Bienvenida. Vamos a dar un paseo por el Bosque junto a Greg y Wirt. Cada parada te enseña
+          una parte de la app y te acompaña con una carta del mazo. Puedes ir en orden o volver a la
+          que necesites.
         </p>
         <p>
           <em>Tarot of the Unknown</em> es el mazo de Chris Smith / Quarter Press, inspirado en{' '}
-          <em>Over the Garden Wall</em>. Sus 78 cartas siguen la estructura Rider-Waite-Smith: 22
-          Arcanos Mayores y 56 Menores. Los cuatro palos son Bastos, Copas, Hachas y Oros. Aquí las
+          <em>Over the Garden Wall</em>. Tiene 78 cartas: 22 Arcanos Mayores y 56 Menores. Sigue la
+          tradición Rider-Waite-Smith. Sus cuatro palos son Bastos, Copas, Hachas y Oros. Aquí las
           Hachas ocupan el lugar de las Espadas clásicas.
         </p>
         <p>
-          La app reúne la guía del mazo, tiradas, identificación de cartas y un diario en tu
-          dispositivo. Puedes leer con cartas digitales o con las que tienes sobre la mesa. La
-          interpretación es una invitación a reflexionar, sin promesas sobre el futuro.
+          En la app puedes conocer las cartas, hacer tiradas y volver a tus lecturas. Puedes dejar
+          que la app baraje o usar tu mazo de papel. No necesitas saber tarot para empezar: mira la
+          imagen, lee con calma y piensa qué te dice a ti.
         </p>
         <p>
-          Es una app no oficial, sin afiliación con Quarter Press, Cartoon Network ni Elvi Tarot.
-          Las imágenes y los significados pertenecen a sus autores. Encontrarás las atribuciones en{' '}
+          Esta es una app no oficial. Las cartas invitan a reflexionar; no prometen lo que va a
+          ocurrir. Las imágenes y los significados pertenecen a sus autores. Puedes conocerlos en{' '}
           <Link to="/creditos">Créditos y atribuciones</Link>.
         </p>
       </>
@@ -56,47 +56,44 @@ const paradas: Parada[] = [
     hilo: 'El Mago, The Wirt, habla de acción y confianza. Antes de avanzar, reconoce las herramientas que ya tienes a mano.',
     contenido: (
       <>
-        <h3>Abre e instala la app</h3>
+        <h3>Lleva la app contigo</h3>
         <ol>
           <li>
-            Entra a <strong>https://totuapp.netlify.app</strong> con conexión y deja que termine la
-            primera carga. No añadas un puerto al dominio.
+            Abre <strong>totuapp.netlify.app</strong> con internet. Espera a que aparezcan las
+            imágenes y el resto de la pantalla.
           </li>
           <li>
-            En Android, busca en el menú del navegador la opción de instalar la app o añadirla a la
-            pantalla de inicio. En iPhone o iPad, abre el sitio en Safari y busca la opción de
-            añadir a la pantalla de inicio en Compartir. El nombre y la disponibilidad dependen del
-            navegador; no hay un botón de instalación dentro de esta app.
+            Para tenerla a mano, agrégala a tu pantalla de inicio desde el menú de tu navegador. En
+            iPhone o iPad, abre la página en Safari y busca esa opción en Compartir. El nombre puede
+            variar según el teléfono.
           </li>
           <li>
-            Abre el icono instalado. Puedes usarla también como página web sin instalar nada. La
-            versión publicada usa HTTPS, necesario para la instalación y el acceso a la cámara.
+            Después podrás abrirla desde su icono. También puedes seguir usándola en el navegador,
+            sin añadir nada.
           </li>
         </ol>
         <h3>Encuentra cada sendero</h3>
         <p>
-          La barra inferior siempre ofrece <strong>Inicio</strong>, <strong>Tiradas</strong>,{' '}
-          <strong>Escanear</strong>, <strong>Guía</strong> e <strong>Historial</strong>. Arriba está{' '}
-          <strong>Aprende</strong>. Al final de todas las pantallas están{' '}
-          <strong>Créditos y atribuciones</strong> y <strong>Manual</strong>.
+          Abajo tienes <strong>Inicio</strong>, <strong>Tiradas</strong>, <strong>Escanear</strong>,{' '}
+          <strong>Guía</strong> e <strong>Historial</strong>. Arriba está <strong>Aprende</strong>.
+          Al final de cada pantalla encontrarás <strong>Créditos y atribuciones</strong> y{' '}
+          <strong>Manual</strong>.
         </p>
         <p>
-          El botón de sol o luna de la cabecera cambia el aspecto. Su nombre accesible es{' '}
-          <strong>Activar tema claro</strong> o <strong>Activar tema oscuro</strong>, según el tema
-          actual. La app recuerda tu elección.
+          Toca el sol o la luna de arriba para cambiar el aspecto. El botón se llama{' '}
+          <strong>Activar tema claro</strong> o <strong>Activar tema oscuro</strong>. La app
+          recuerda cuál elegiste.
         </p>
-        <h3>Lo que llevas contigo</h3>
+        <h3>Tu pequeño equipaje</h3>
         <p>
-          No necesitas cuenta. En este navegador se guardan el Historial, la pregunta y las
-          respuestas de IA de las lecturas guardadas, las preferencias de tema, modo de tirada,
-          invertidas y captura automática, y el estado de tu carta diaria. También hay caché de
-          consultas de IA y firmas personales del reconocimiento local.
+          No necesitas crear una cuenta. Tus lecturas viven en tu celular, en este navegador.
+          También se recuerdan tus preguntas, las respuestas de IA que guardaste y tus elecciones,
+          como el tema y las cartas invertidas.
         </p>
         <p>
-          La PWA guarda los recursos de la app para trabajar sin conexión. Un borrador de tirada en
-          curso no es una lectura guardada: recargar o cerrar la app puede perderlo. El diario no se
-          sincroniza con otros dispositivos ni navegadores. Borrar los datos del sitio puede
-          eliminarlo.
+          Si cambias de celular o de navegador, tu diario no aparecerá allí. Si borras los datos del
+          navegador, puedes perderlo. Una tirada que aún no terminaste tampoco está guardada: si
+          cierras la app antes de acabar, puedes perder esas cartas.
         </p>
       </>
     ),
@@ -111,34 +108,32 @@ const paradas: Parada[] = [
       <>
         <ol>
           <li>
-            En <strong>Inicio</strong>, busca <strong>Tu carta del día</strong> y comprueba la fecha
-            que aparece junto a ella.
+            Abre <strong>Inicio</strong> y busca <strong>Tu carta del día</strong>. Junto a ella
+            verás la fecha.
           </li>
           <li>
-            Pulsa <strong>Descubrir mi carta</strong> o toca el reverso. La carta se revela y
-            muestra nombre, personaje cuando lo tiene, palabras clave y significado al derecho.
+            Pulsa <strong>Descubrir mi carta</strong> o toca la carta boca abajo. Aparecerán su
+            nombre, su personaje cuando lo tenga, unas palabras para orientarte y su significado al
+            derecho.
           </li>
           <li>
-            Pulsa <strong>Ver ficha completa</strong> si quieres consultar también el significado
-            invertido.
+            Si quieres conocerla mejor, pulsa <strong>Ver ficha completa</strong>. Allí también
+            puedes leer su significado invertido.
           </li>
         </ol>
         <p>
-          La carta se calcula a partir de la fecha local del dispositivo: no se vuelve a sortear al
-          recargar. Siempre sale <strong>al derecho</strong>. Una vez revelada, sigue descubierta al
-          volver durante ese día.
+          La misma carta te acompaña durante todo el día. Siempre está <strong>al derecho</strong>.
+          Si ya la descubriste, seguirá abierta cuando vuelvas ese día.
         </p>
         <p>
-          Al cruzar la medianoche local cambia a la carta del nuevo día, sin recargar. Mientras
-          Inicio está abierto, la app comprueba la fecha cada segundo; también lo hace al volver a
-          enfocar la ventana. Si tu teléfono suspendió la página, vuelve a abrirla para que pueda
-          comprobarla.
+          Cambia al pasar la medianoche según la fecha de tu celular, sin que tengas que cerrar y
+          abrir la app. Si el teléfono estaba en reposo, vuelve a Inicio y dale un momento. Volver a
+          abrir la página durante el mismo día no cambia tu carta.
         </p>
         <p className="manual-note">
-          <strong>Dos usos del mismo nombre.</strong> Esta carta diaria de Inicio no crea una
-          entrada en Historial. La opción <strong>Carta del día</strong> dentro de Tiradas es una
-          lectura nueva de una carta: en digital se baraja y puede incluir invertidas; en físico tú
-          asignas la carta.
+          <strong>Dos pausas distintas.</strong> La carta diaria de Inicio no se añade a Historial.
+          En Tiradas también hay una opción llamada <strong>Carta del día</strong>: allí empiezas
+          una lectura nueva de una carta, que sí puedes guardar al completarla.
         </p>
       </>
     ),
@@ -153,34 +148,34 @@ const paradas: Parada[] = [
       <>
         <ol>
           <li>
-            Abre <strong>Guía</strong> en la barra inferior. La pantalla se titula{' '}
-            <strong>La guía de lo Desconocido.</strong>
+            Abre <strong>Guía</strong>. Verás <strong>La guía de lo Desconocido.</strong>, con las
+            78 cartas.
           </li>
           <li>
-            Escribe en <strong>Busca una carta, un personaje, una palabra…</strong>. Se busca por
-            nombre, personaje y palabras clave, sin distinguir acentos ni mayúsculas. Por ejemplo,
-            «MAGo» encuentra El Mago.
+            Escribe en <strong>Busca una carta, un personaje, una palabra…</strong>. Puedes buscar
+            por nombre, personaje o las palabras que acompañan a la carta. No importa si usas
+            mayúsculas o si olvidas un acento.
           </li>
           <li>
-            Combina la búsqueda con <strong>Todas</strong>, <strong>Arcanos Mayores</strong>,{' '}
+            Para ver una familia de cartas, toca <strong>Arcanos Mayores</strong>,{' '}
             <strong>Bastos</strong>, <strong>Copas</strong>, <strong>Hachas</strong> u{' '}
-            <strong>Oros</strong>. El contador indica cuántas cartas coinciden.
+            <strong>Oros</strong>. <strong>Todas</strong> vuelve a mostrar el mazo completo. Puedes
+            combinar esto con tu búsqueda.
           </li>
           <li>
-            Toca una carta para abrir su ficha. Verás su imagen, número, palo, personaje y elemento
-            cuando están disponibles, palabras clave y los apartados <strong>Al derecho</strong> e{' '}
-            <strong>Invertida</strong>.
+            Toca una carta para abrir su ficha. Allí están su imagen, nombre, número y palo. También
+            verás el personaje y el elemento cuando los tenga, las palabras que la acompañan y los
+            apartados <strong>Al derecho</strong> e <strong>Invertida</strong>.
           </li>
           <li>
-            Pulsa <strong>Girar 180°</strong> para rotar la imagen. Los dos textos siguen visibles;
-            girarla no cambia ninguna carta de una lectura. Cierra la ficha con{' '}
-            <strong>Cerrar</strong> o Escape si usas teclado.
+            Pulsa <strong>Girar 180°</strong> para ver la imagen girada media vuelta. Esto no cambia
+            ninguna carta de tu lectura. Para salir, pulsa <strong>Cerrar</strong>.
           </li>
         </ol>
         <p>
-          Si no hay coincidencias aparece <strong>Aquí no hay cartas todavía</strong>. Usa{' '}
-          <strong>Limpiar búsqueda</strong> para vaciar el texto y volver a Todas. Buscar «Espadas»
-          no cambia el nombre del palo: en esta guía debes elegir <strong>Hachas</strong>.
+          Si no encuentras lo que buscas, prueba otra palabra o pulsa{' '}
+          <strong>Limpiar búsqueda</strong>. Recuerda que en este mazo debes buscar{' '}
+          <strong>Hachas</strong>, aunque en otros se llamen Espadas.
         </p>
       </>
     ),
@@ -197,19 +192,18 @@ const paradas: Parada[] = [
         <ol>
           <li>
             Abre <strong>Tiradas</strong>. En <strong>Origen de las cartas</strong>, elige{' '}
-            <strong>Barajar en la app</strong> o <strong>Usar mi mazo físico</strong>. La elección
-            se recuerda.
+            <strong>Barajar en la app</strong> o <strong>Usar mi mazo físico</strong>. La app
+            recuerda tu elección.
           </li>
-          <li>Selecciona uno de los cuatro tipos que se explican abajo.</li>
+          <li>Elige uno de los cuatro recorridos que encontrarás abajo.</li>
           <li>
-            Escribe <strong>Tu pregunta</strong> si quieres, hasta 300 caracteres, o déjala vacía
-            para una lectura abierta.
+            Escribe <strong>Tu pregunta</strong> si quieres. Puede ser algo como «¿Qué necesito
+            entender de este momento?». También puedes dejarla en blanco.
           </li>
           <li>
-            Ajusta <strong>Incluir cartas invertidas</strong>. En digital, cada carta tiene un 30 %
-            de probabilidad de salir invertida si lo activas; no significa que cada tirada tendrá
-            exactamente un 30 %. En físico tú confirmas la orientación. Apagado, todas quedan al
-            derecho.
+            Decide si quieres <strong>Incluir cartas invertidas</strong>. Al activarlo, algunas
+            cartas de la app pueden salir giradas. Con tu mazo físico, tú dices cómo está cada
+            carta. Si lo apagas, todas se leen al derecho.
           </li>
         </ol>
         <h3>Los cuatro recorridos</h3>
@@ -217,24 +211,23 @@ const paradas: Parada[] = [
           <div>
             <dt>Carta del día · 1 carta</dt>
             <dd>
-              <strong>Mensaje principal</strong>: una sola carta para centrar tu reflexión. Es una
-              tirada nueva, distinta de la carta diaria de Inicio.
+              <strong>Mensaje principal</strong>: una sola carta para hacer una pausa y mirar tu
+              pregunta. Es una lectura nueva, distinta de la carta diaria de Inicio.
             </dd>
           </div>
           <div>
             <dt>Pasado · Presente · Futuro · 3 cartas</dt>
             <dd>
               <strong>1. Pasado</strong>: lo que te trajo aquí. <strong>2. Presente</strong>: lo que
-              puedes observar ahora. <strong>3. Futuro</strong>: una posibilidad para reflexionar,
-              sin tomarla como una predicción.
+              puedes observar ahora. <strong>3. Futuro</strong>: una posibilidad para pensar, no
+              algo que deba ocurrir.
             </dd>
           </div>
           <div>
             <dt>Cruz Celta · 10 cartas</dt>
             <dd>
-              Una mirada amplia a tu situación. El mapa numerado de la lectura permite tocar una
-              posición para ir a su carta. Este esquema reproduce su distribución en la app; el 2
-              aparece junto al 1.
+              Te ayuda a mirar tu pregunta desde varios lados. En la lectura puedes tocar un número
+              del mapa para ir a su carta. El 2 aparece junto al 1, como ves aquí.
             </dd>
           </div>
         </dl>
@@ -254,16 +247,16 @@ const paradas: Parada[] = [
         </figure>
         <ol className="manual-positions">
           {[
-            'El punto de partida de tu pregunta.',
-            'La tensión o dificultad que se cruza.',
-            'Lo que puede estar sosteniendo la situación sin ser tan visible.',
-            'El contexto cercano que quedó atrás.',
-            'La dirección o aspiración que tienes en mente.',
-            'Una posibilidad del camino inmediato.',
-            'Tu manera de situarte ante lo que ocurre.',
-            'Lo que te rodea e influye.',
-            'Los deseos y las inquietudes presentes.',
-            'Una síntesis posible del recorrido, sin certeza sobre el futuro.',
+            'Desde dónde empiezas a mirar tu pregunta.',
+            'Lo que se cruza en tu camino.',
+            'Lo que puede estar influyendo sin que lo veas tan claro.',
+            'Lo que acaba de quedar atrás.',
+            'Lo que te gustaría alcanzar.',
+            'Una posibilidad para tus próximos pasos.',
+            'Cómo te colocas ante lo que ocurre.',
+            'Lo que te rodea y te influye.',
+            'Lo que deseas y lo que te inquieta.',
+            'Lo que te llevas del recorrido, sin dar el futuro por escrito.',
           ].map((texto, i) => (
             <li key={i}>
               <strong>{posiciones.cruz_celta[i]}</strong>
@@ -273,100 +266,101 @@ const paradas: Parada[] = [
         </ol>
         <h3>Tirada libre · de 1 a 10 cartas</h3>
         <p>
-          No tiene posiciones fijas. <strong>Carta 1</strong>, <strong>Carta 2</strong> y las
-          siguientes forman una secuencia que se lee como una historia. Saca cartas hasta que
-          sientas que tienes tu respuesta. Puedes parar cuando quieras, desde la primera; el máximo
-          es diez.
+          Aquí no hay un lugar con un significado fijo para cada carta. <strong>Carta 1</strong>,{' '}
+          <strong>Carta 2</strong> y las siguientes cuentan una historia en ese orden. Puedes parar
+          desde la primera carta. El máximo es diez.
         </p>
-        <h3>Con cartas digitales</h3>
+        <h3>Deja que la app baraje</h3>
         <ol>
           <li>
-            Para 1, 3 o 10 cartas, pulsa <strong>Barajar y comenzar</strong>. Durante la espera
-            verás <strong>Barajando…</strong>. El barajado Fisher–Yates mezcla las 78 cartas sin
-            repetir dentro de esa lectura.
+            Para una tirada de 1, 3 o 10 cartas, pulsa <strong>Barajar y comenzar</strong>. Verás{' '}
+            <strong>Barajando…</strong>. La app baraja las 78 cartas sin repetir ninguna dentro de
+            esa lectura.
           </li>
           <li>
-            Toca cada reverso o pulsa <strong>Revelar todas</strong>. Al descubrir todas aparece la
-            interpretación y se guarda la lectura en Historial. <strong>Ver ficha</strong> abre el
-            detalle de una carta.
+            Toca cada carta boca abajo o pulsa <strong>Revelar todas</strong>. Cuando descubres
+            todas, aparece la interpretación y se guarda la lectura en Historial.{' '}
+            <strong>Ver ficha</strong> te permite conocer mejor cada carta.
           </li>
           <li>
-            <strong>Volver a barajar</strong> inicia otra lectura; no modifica la que ya se guardó.
+            Si quieres empezar otra lectura, pulsa <strong>Volver a barajar</strong>. La que ya
+            guardaste seguirá en tu diario.
           </li>
         </ol>
         <ol>
           <li>
-            En Tirada libre, el primer <strong>Sacar una carta</strong> inicia la secuencia con una
-            carta boca abajo. Tócala para revelarla. Cada nuevo <strong>Sacar una carta</strong>{' '}
-            añade la siguiente del mazo restante.
+            En Tirada libre, pulsa <strong>Sacar una carta</strong> para empezar. Tócala para verla.
+            Cada vez que vuelvas a pulsar <strong>Sacar una carta</strong>, sumarás otra a tu
+            historia.
           </li>
           <li>
-            Usa <strong>Deshacer última carta</strong> para retirar la más reciente antes de cerrar.
-            Vuelve al mazo restante, por lo que al sacar de nuevo puede reaparecer esa misma carta.
-            Las cartas de la secuencia no se repiten entre sí.
+            Para retirar la más reciente, pulsa <strong>Deshacer última carta</strong>. Si sacas de
+            nuevo, puede aparecer esa misma carta. Nunca habrá dos iguales a la vez en tu lectura.
           </li>
           <li>
-            Pulsa <strong>Terminar lectura</strong> cuando tengas al menos una carta. Las que sigan
-            boca abajo se revelan entonces, aparece la interpretación y se guarda la lectura.
+            Cuando quieras parar, pulsa <strong>Terminar lectura</strong>. Puedes hacerlo desde una
+            carta. Se descubrirán las que sigan boca abajo, verás la interpretación y la lectura
+            quedará guardada.
           </li>
         </ol>
-        <h3>Con tu mazo físico</h3>
+        <h3>Usa tu mazo de papel</h3>
         <ol>
           <li>
-            Pulsa <strong>Preparar mi tirada</strong>. Baraja tus cartas reales y colócalas en el
-            orden de la tirada. Para 1, 3 y 10 verás ranuras vacías con el nombre de cada posición y
-            un contador.
+            Pulsa <strong>Preparar mi tirada</strong>. Baraja tu mazo y coloca las cartas sobre la
+            mesa en el orden elegido. Para las tiradas de 1, 3 o 10 verás un espacio vacío por carta
+            y cuántas faltan.
           </li>
           <li>
-            Toca <strong>Escanear o elegir</strong> en una ranura o pulsa{' '}
-            <strong>Escanear carta</strong>. En Tirada libre usa <strong>Añadir carta</strong>: cada
-            confirmación crea la siguiente posición.
+            Toca <strong>Escanear o elegir</strong> en uno de esos espacios, o pulsa{' '}
+            <strong>Escanear carta</strong>. En Tirada libre, pulsa <strong>Añadir carta</strong>{' '}
+            para seguir con la siguiente.
           </li>
           <li>
-            En el identificador elige foto local, selección manual u Otro mazo (IA). Comprueba
-            nombre y orientación y pulsa <strong>Asignar a esta posición</strong>. Si desactivaste
-            las invertidas, la orientación será al derecho.
+            Elige <strong>Escanear con foto</strong>, <strong>Selección manual</strong> u{' '}
+            <strong>Otro mazo (IA)</strong>. Comprueba qué carta es y si está al derecho o
+            invertida. Después pulsa <strong>Asignar a esta posición</strong>.
           </li>
           <li>
-            Las cartas ya asignadas a otra posición aparecen atenuadas con{' '}
-            <strong>Ya en la tirada</strong> y no se pueden elegir. Tocarlas explica dónde están. Al
-            reescanear su propia posición sí puedes volver a asignar la misma carta.
+            Una carta que ya pusiste en otro lugar se ve más apagada y dice{' '}
+            <strong>Ya en la tirada</strong>. Tócala para saber dónde está. Puedes volver a elegirla
+            si estás revisando su propio lugar, pero no repetirla en otro.
           </li>
           <li>
-            En una ranura llena, <strong>Volver a escanear</strong> permite reemplazarla. En las
-            tiradas fijas puedes <strong>Quitar</strong> cualquier carta; en la libre solo puedes{' '}
-            <strong>Quitar última carta</strong>, aunque puedes reescanear cualquiera.
+            Para cambiar una carta, pulsa <strong>Volver a escanear</strong>. En las tiradas de 1, 3
+            y 10 puedes <strong>Quitar</strong> cualquiera. En la libre puedes{' '}
+            <strong>Quitar última carta</strong>; las demás se pueden volver a escanear.
           </li>
           <li>
-            Con todas las posiciones completas, pulsa <strong>Ver interpretación</strong> para
-            guardar. En Tirada libre puedes hacerlo desde una carta. Identificar una carta sin
-            terminar la tirada todavía no guarda la lectura.
+            Cuando llenes todos los espacios, pulsa <strong>Ver interpretación</strong>. Así se
+            guarda tu lectura. En Tirada libre puedes hacerlo desde una carta. Elegir cartas sin
+            terminar todavía no guarda la tirada.
           </li>
         </ol>
         <p>
-          Si la cámara sigue activa, el identificador avanza a la siguiente posición y anuncia la
-          carta añadida. Con selección manual se cierra y el foco vuelve a la siguiente ranura.
-          Cerrar el diálogo detiene la cámara.
+          Si dejas la cámara encendida, la app te lleva a la siguiente carta. Si eliges a mano,
+          vuelves a los espacios de la tirada. La cámara se apaga al cerrar esa ventana.
         </p>
         <h3>Parar, abandonar o seguir la historia</h3>
         <p>
-          En una tirada física o libre, <strong>Abandonar tirada</strong> descarta el borrador. Si
-          ya hay cartas aparece <strong>¿Abandonar esta tirada?</strong>: elige{' '}
-          <strong>Seguir con mi tirada</strong> para volver o <strong>Descartar tirada</strong> para
-          salir sin guardar.
+          En una tirada física o libre, pulsa <strong>Abandonar tirada</strong> si no quieres
+          seguir. Si ya hay cartas, verás <strong>¿Abandonar esta tirada?</strong>.{' '}
+          <strong>Seguir con mi tirada</strong> te permite volver. <strong>Descartar tirada</strong>{' '}
+          sale sin guardarla.
         </p>
         <p>
-          Después de interpretar una Tirada libre, <strong>Añadir otra carta</strong> reabre su
-          secuencia. En físico abre el identificador de la siguiente carta; en digital vuelve a los
-          controles y debes pulsar <strong>Sacar una carta</strong>. Vuelve a terminar o ver la
-          interpretación para actualizar <strong>la misma entrada</strong> del Historial, con su
-          fecha original. Si cambió la secuencia, se descarta la respuesta de IA anterior y puedes
-          pedir otra. Si abandonas la ampliación se conserva la versión guardada.
+          ¿La Tirada libre todavía tiene algo que decirte? Después de interpretarla, pulsa{' '}
+          <strong>Añadir otra carta</strong>. Con tu mazo físico podrás elegir la siguiente. Con las
+          cartas de la app, vuelve a pulsar <strong>Sacar una carta</strong>. Termina otra vez para
+          guardar los cambios en la misma lectura, con su fecha original.
+        </p>
+        <p>
+          Si añades o cambias cartas, la respuesta de IA anterior se quita. Puedes pedir otra para
+          la historia completa. Si abandonas esa ampliación, la lectura anterior sigue guardada.
         </p>
         <p className="manual-note">
-          Al llegar a diez, los botones para añadir se deshabilitan:{' '}
+          Al llegar a diez no puedes añadir más:{' '}
           <strong>Has sacado las 10 cartas: es momento de cerrar la lectura</strong>. Puedes seguir
-          leyendo y consultando sus fichas.
+          leyendo y mirando sus fichas.
         </p>
       </>
     ),
@@ -380,95 +374,96 @@ const paradas: Parada[] = [
     contenido: (
       <>
         <p>
-          Abre <strong>Escanear</strong> para una lectura individual o entra desde una posición de
-          tu mazo físico. El mismo identificador ofrece <strong>Escanear con foto</strong>,{' '}
-          <strong>Selección manual</strong> y <strong>Otro mazo (IA)</strong>. El modo local compara
-          con las imágenes de Tarot of the Unknown; para un arte diferente consulta la siguiente
-          parada.
+          Abre <strong>Escanear</strong> para leer una sola carta. También puedes entrar desde un
+          espacio de tu tirada física. Tienes tres maneras de elegir:{' '}
+          <strong>Escanear con foto</strong>, <strong>Selección manual</strong> y{' '}
+          <strong>Otro mazo (IA)</strong>.
         </p>
-        <h3>Usar la cámara</h3>
+        <p>
+          Usa Escanear con foto para las imágenes de Tarot of the Unknown. Si tu mazo tiene otros
+          dibujos, sigue hasta la próxima parada.
+        </p>
+        <h3>Usa la cámara</h3>
         <ol>
           <li>
-            En <strong>Escanear con foto</strong>, pulsa <strong>Activar cámara</strong> y permite
-            el acceso en tu navegador. La app solicita preferentemente la cámara trasera, sin audio;
-            el dispositivo decide cuál puede ofrecer.
+            Pulsa <strong>Activar cámara</strong>. Tu navegador te pedirá permiso. La app intenta
+            usar la cámara trasera, sin grabar sonido.
           </li>
           <li>
-            Coloca una sola carta de frente dentro del marco. Llena la guía, busca luz uniforme y
-            evita reflejos. El marco no forma parte de la foto capturada.
+            Coloca una sola carta dentro del marco. Mírala de frente, busca buena luz y evita
+            reflejos. El marco te ayuda a colocarla; no sale en la foto.
           </li>
           <li>
-            <strong>Captura automática</strong> está activada inicialmente y recuerda si la apagas.
-            Si la imagen tiene suficiente detalle y luz, al mantenerla estable alrededor de un
-            segundo la barra avanza con <strong>Mantén la carta quieta…</strong> y se toma la foto.
-            Puedes pulsar <strong>Capturar foto</strong> sin esperar.
+            Con <strong>Captura automática</strong> encendida, mantén la carta quieta alrededor de
+            un segundo. Verás avanzar una barra y el texto <strong>Mantén la carta quieta…</strong>.
+            Si prefieres hacerlo tú, apágala o pulsa <strong>Capturar foto</strong> sin esperar. La
+            app recuerda tu elección.
           </li>
           <li>
-            Revisa la foto. <strong>Volver a tomar</strong> regresa al visor.{' '}
-            <strong>Usar esta foto</strong> inicia el análisis; solo capturar no lo inicia. Verás{' '}
-            <strong>Analizando tu carta…</strong>.
+            Mira la foto antes de seguir. <strong>Usar esta foto</strong> empieza a buscar tu carta
+            y muestra <strong>Analizando tu carta…</strong>. <strong>Volver a tomar</strong> te deja
+            intentarlo otra vez.
           </li>
           <li>
-            Si la cámara detecta una imagen poco clara aparece{' '}
-            <strong>Se ve oscura o borrosa, intenta con más luz</strong>. Puedes volver a tomarla o
-            pulsar <strong>Analizarla de todos modos</strong>. La captura puede dar un destello y
-            una vibración breve si tu móvil la admite.
+            Si aparece <strong>Se ve oscura o borrosa, intenta con más luz</strong>, puedes repetir
+            la foto o pulsar <strong>Analizarla de todos modos</strong>. Al tomarla puede verse un
+            destello y sentirse una vibración breve.
           </li>
         </ol>
         <p>
-          <strong>Apagar cámara</strong> detiene el stream. En una tirada puede continuar entre
-          posiciones mientras siga abierto el diálogo. Al cerrar o salir se detiene. Si niegas el
-          permiso, la app te ofrece subir una foto o seleccionar manualmente; revisa el permiso del
-          sitio si quieres volver a usar la cámara.
+          <strong>Apagar cámara</strong> la apaga. Mientras eliges varias cartas puede seguir
+          encendida entre una y otra. Al cerrar o salir se detiene. Si no das permiso, puedes subir
+          una foto o elegir tu carta a mano.
         </p>
-        <h3>Subir desde la galería</h3>
+        <h3>Elige una foto de tu galería</h3>
         <ol>
           <li>
-            Pulsa <strong>Subir foto</strong>. Elige JPG, PNG o WebP, hasta 20 MB, con una sola
-            carta centrada.
+            Pulsa <strong>Subir foto</strong>. Usa una foto normal de tu galería, con una sola carta
+            centrada y bien iluminada.
           </li>
           <li>
-            Al seleccionar el archivo comienza el análisis directamente. La vista previa con{' '}
-            <strong>Usar esta foto</strong> pertenece a la captura con cámara, no es un paso
-            adicional de la galería.
+            Al elegirla, la app empieza a buscar la carta. No hace falta pulsar{' '}
+            <strong>Usar esta foto</strong>: ese paso es para las fotos que tomas con la cámara de
+            la app.
           </li>
         </ol>
-        <h3>Revisar las candidatas</h3>
+        <h3>Revisa qué carta encontró</h3>
         <ol>
           <li>
-            Si hay suficiente parecido, verás las tres mejores candidatas locales con imagen, nombre
-            y porcentaje. Ese porcentaje expresa similitud visual, no una garantía de acierto. Si
-            dos se parecen mucho, la app te lo avisa.
+            La app puede mostrarte tres cartas que se parecen a tu foto. Mira sus imágenes y
+            nombres. El porcentaje no asegura que sean la tuya. Si dos se parecen mucho, verás un
+            aviso para revisarlas con cuidado.
           </li>
           <li>
-            Toca la candidata correcta. En <strong>¿Es esta tu carta?</strong>, elige{' '}
-            <strong>Al derecho</strong> o <strong>Invertida</strong> cuando esté permitido. En
+            Toca la que corresponda. En <strong>¿Es esta tu carta?</strong>, elige{' '}
+            <strong>Al derecho</strong> o <strong>Invertida</strong>, si tu tirada lo permite. En
             Escanear también puedes escribir <strong>Tu pregunta (opcional)</strong>.
           </li>
           <li>
-            Pulsa <strong>Confirmar e interpretar</strong> para abrir y guardar la lectura
-            individual como <strong>Carta escaneada</strong>. En una tirada pulsa{' '}
-            <strong>Asignar a esta posición</strong>; todavía tendrás que terminar esa tirada para
-            guardarla.
+            Pulsa <strong>Confirmar e interpretar</strong> para leer una carta sola y guardarla como{' '}
+            <strong>Carta escaneada</strong>. Dentro de una tirada, pulsa{' '}
+            <strong>Asignar a esta posición</strong> y termina la tirada cuando tengas todas.
           </li>
         </ol>
         <p>
-          <strong>Elegir otra carta</strong> vuelve desde la confirmación.{' '}
-          <strong>Ninguna es mi carta</strong> vuelve al visor; <strong>Volver a escanear</strong>{' '}
-          aparece cuando no se identifica con seguridad. <strong>Prefiero elegir mi carta</strong>{' '}
-          abre la selección manual. Puedes repetir sin empezar la tirada de nuevo.
+          <strong>
+            La identificación automática es una sugerencia. Confirma siempre tu carta antes de
+            interpretarla.
+          </strong>{' '}
+          Si no es la tuya, pulsa <strong>Elegir otra carta</strong> en la confirmación. También
+          puedes usar <strong>Ninguna es mi carta</strong> o <strong>Volver a escanear</strong> para
+          repetir la foto, o <strong>Prefiero elegir mi carta</strong> para buscarla a mano.
         </p>
-        <h3>Elegir sin foto</h3>
+        <h3>Elige sin foto</h3>
         <p>
-          En <strong>Selección manual</strong>, busca y filtra igual que en Guía. Toca la carta y
-          confirma su orientación. No se pide permiso de cámara. En Escanear, tras la lectura puedes
-          pulsar <strong>Identificar otra carta</strong>.
+          En <strong>Selección manual</strong>, busca y elige igual que en Guía. Después confirma si
+          la carta está al derecho o invertida. No necesitas encender la cámara. Al terminar una
+          lectura de Escanear, <strong>Identificar otra carta</strong> te deja empezar de nuevo.
         </p>
         <p>
-          Si corriges una identificación local eligiendo una carta distinta de la primera
-          sugerencia, la app puede recordar su firma visual en este dispositivo, hasta tres por
-          carta. Guarda una firma numérica, no la fotografía. Confirma siempre tu carta antes de
-          interpretarla, incluso después de esa mejora.
+          Cuando corriges una sugerencia, la app puede recordar esa corrección en tu celular para
+          ayudarte otra vez. No guarda la foto. Aun así, revisa siempre que el nombre y la imagen
+          sean los que buscabas.
         </p>
       </>
     ),
@@ -482,53 +477,51 @@ const paradas: Parada[] = [
     contenido: (
       <>
         <p>
-          Si tu mazo físico tiene otra ilustración, como Kitten Tarot, las referencias locales no
-          corresponden a su arte. <strong>Otro mazo (IA)</strong> usa Gemini para identificar una de
-          las 78 cartas estándar Rider-Waite-Smith. Los significados siguen siendo los de Tarot of
-          the Unknown; no incorpora el manual ni interpretaciones propias del otro mazo.
+          Si tienes otro mazo, como Kitten Tarot, puedes usar <strong>Otro mazo (IA)</strong>. La
+          app intenta reconocer cuál de las 78 cartas es, aunque el dibujo sea distinto. Después la
+          lees con los significados de Tarot of the Unknown.
         </p>
         <ol>
           <li>
-            En Escanear o en una ranura física, selecciona <strong>Otro mazo (IA)</strong>. Lee el
-            aviso visible:{' '}
+            Elige <strong>Otro mazo (IA)</strong> en Escanear o al colocar una carta de tu tirada
+            física. Verás este aviso:{' '}
             <strong>
               La foto se envía a Gemini solo para identificar la carta y no se guarda.
             </strong>
           </li>
           <li>
-            Pulsa <strong>Activar cámara</strong>, captura y usa la foto, o pulsa{' '}
-            <strong>Subir foto</strong>. El archivo se reduce en el dispositivo a JPEG, con lado
-            mayor de hasta 1024 px, antes de enviarlo. El límite del original es 20 MB.
+            Pulsa <strong>Activar cámara</strong>, toma la foto y úsala. También puedes pulsar{' '}
+            <strong>Subir foto</strong> y elegir una de tu galería. Procura que solo se vea una
+            carta.
           </li>
           <li>
-            Revisa <strong>Tu carta equivalente</strong>. Verás la imagen y el nombre de{' '}
-            <strong>Tarot of the Unknown</strong>, no la ilustración de tu otro mazo. Espadas o
-            Swords se corresponden con Hachas.
+            Revisa <strong>Tu carta equivalente</strong>. Verás la imagen y el nombre que tiene esa
+            carta en <strong>Tarot of the Unknown</strong>. Es normal que el dibujo cambie. Si tu
+            mazo dice Espadas o Swords, aquí verás Hachas.
           </li>
           <li>
-            Toca esa equivalente, comprueba la orientación sugerida y corrígela si hace falta.
-            Finaliza con <strong>Confirmar e interpretar</strong> o{' '}
-            <strong>Asignar a esta posición</strong>. En una tirada con invertidas desactivadas se
-            fuerza al derecho.
+            Toca esa carta y comprueba si está al derecho o invertida. Puedes corregirlo antes de
+            pulsar <strong>Confirmar e interpretar</strong> o{' '}
+            <strong>Asignar a esta posición</strong>. Si apagaste las invertidas en tu tirada, se
+            leerá al derecho.
           </li>
         </ol>
         <p>
-          La confianza de IA es orientativa. Si no distingue la carta o no hay equivalencia segura,
-          aparece <strong>No logré identificarla con seguridad</strong>. Usa{' '}
-          <strong>Volver a escanear</strong>, <strong>Prefiero elegir mi carta</strong> o{' '}
-          <strong>Usar foto local</strong>. El modo local sigue pensado para el arte de Tarot of the
+          La sugerencia puede equivocarse, aunque muestre un número alto. Si no está segura, verás{' '}
+          <strong>No logré identificarla con seguridad</strong>. Puedes{' '}
+          <strong>Volver a escanear</strong> o pulsar <strong>Prefiero elegir mi carta</strong>.{' '}
+          <strong>Usar foto local</strong> vuelve a la búsqueda por imágenes de Tarot of the
           Unknown.
         </p>
         <p>
-          Necesitas internet y Gemini disponible en el servidor. Si falla la conexión, la cuota o el
-          servicio, la app conserva una salida: <strong>Usar foto local</strong> o{' '}
-          <strong>Elegir manualmente</strong>. Durante la espera puedes{' '}
-          <strong>Cancelar análisis</strong> o cambiar de método.
+          Necesitas internet. Si la IA no responde, inténtalo más tarde. Mientras tanto, puedes usar{' '}
+          <strong>Elegir manualmente</strong>. También puedes <strong>Cancelar análisis</strong> o
+          cambiar la manera de elegir tu carta.
         </p>
         <p>
-          Solo confirmar la sugerencia de IA conserva esa procedencia. En Historial, la lectura
-          mostrará <strong>Otro mazo · IA</strong>, incluso si mezcla cartas elegidas por otros
-          métodos. El bloqueo de cartas repetidas sigue siendo el mismo.
+          Si confirmaste una carta con esta ayuda, la lectura llevará la marca{' '}
+          <strong>Otro mazo · IA</strong> en Historial. Sigue sin poder repetirse una carta que ya
+          esté en otro lugar de tu tirada.
         </p>
       </>
     ),
@@ -542,15 +535,14 @@ const paradas: Parada[] = [
     contenido: (
       <>
         <p>
-          Al completar una lectura aparece <strong>Un momento para reflexionar.</strong> Arriba
-          verás <strong>Tu pregunta:</strong> y lo que escribiste. Si no escribiste nada, verás{' '}
-          <strong>Lectura abierta</strong>. El Historial conserva esa misma pregunta.
+          Al terminar verás <strong>Un momento para reflexionar.</strong> Si escribiste una
+          pregunta, aparecerá arriba como <strong>Tu pregunta:</strong>. Si la dejaste vacía, verás{' '}
+          <strong>Lectura abierta</strong>. Puedes volver a leerla igual desde Historial.
         </p>
-        <h3>Cuatro enfoques, también sin conexión</h3>
+        <h3>Elige cómo mirar las cartas</h3>
         <p>
-          En <strong>Enfoque de interpretación</strong>, toca una opción. La descripción cambia
-          debajo. Estos mismos cuatro enfoques están en el selector <strong>Enfoque</strong> de la
-          sección <strong>Interpretación por IA</strong>; ambos controles se eligen por separado.
+          En <strong>Enfoque de interpretación</strong>, toca la mirada que te ayude hoy. Debajo
+          verás una explicación breve. Puedes probar las cuatro sin conexión.
         </p>
         <dl className="manual-definitions manual-modes">
           {enfoquesInterpretacion.map(({ value, label }) => (
@@ -561,56 +553,51 @@ const paradas: Parada[] = [
           ))}
         </dl>
         <p>
-          <strong>Clásica</strong> muestra el significado correspondiente a la orientación.{' '}
-          <strong>Sombra</strong> presenta los textos al derecho e invertido y pregunta por lo que
-          podrías evitar. <strong>Consejo</strong> parte del significado y propone pensar una acción
-          pequeña desde sus palabras clave. <strong>Lectura libre</strong> muestra palabras clave,
-          significado y una pregunta abierta sobre esa carta en su posición.
+          <strong>Clásica</strong> te muestra el significado de cada carta tal como salió.{' '}
+          <strong>Sombra</strong> te invita a comparar lo que dice al derecho e invertida y a mirar
+          lo que quizá evitas. <strong>Consejo</strong> te ayuda a pensar un paso pequeño.{' '}
+          <strong>Lectura libre</strong> deja espacio para lo que esa carta te diga a ti.
         </p>
         <p>
-          En lecturas de varias cartas, y en Tirada libre incluso con una, aparece una síntesis con
-          elementos, Mayores y Menores, invertidas y un recorrido de palabras clave. En la libre se
-          sigue de Carta 1 hasta la última, sin imponer pasado o futuro.
+          También encontrarás una mirada al conjunto: cuántos Mayores y Menores aparecieron, sus
+          elementos y las cartas invertidas. Lee las palabras que acompañan a cada carta y busca el
+          hilo entre ellas. En Tirada libre, sigue el orden de Carta 1 hasta la última, como una
+          historia.
         </p>
         <p className="manual-note">
-          <strong>No confundas los nombres:</strong> <strong>Tirada libre</strong> es el tipo de
-          lectura sin posiciones fijas. <strong>Lectura libre</strong> es un enfoque que puedes
-          elegir en cualquier tipo de tirada.
+          <strong>Dos nombres parecidos.</strong> <strong>Tirada libre</strong> es la forma de sacar
+          cartas una por una. <strong>Lectura libre</strong> es una manera de interpretarlas y
+          puedes elegirla en cualquier tirada.
         </p>
-        <h3>Pedir una mirada de IA</h3>
+        <h3>Pide otra mirada con IA</h3>
         <ol>
           <li>
-            En <strong>Interpretación por IA</strong>, elige <strong>Enfoque</strong> y lee su
-            descripción.
+            Busca <strong>Interpretación por IA</strong>. Elige <strong>Enfoque</strong> y lee su
+            explicación. Esta elección es aparte de la que hiciste arriba.
           </li>
           <li>
-            Pulsa <strong>Interpretar con IA</strong>. Mientras trabaja verás{' '}
-            <strong>Consultando IA…</strong>. Si falla, la interpretación de la guía permanece
-            disponible.
+            Pulsa <strong>Interpretar con IA</strong>. Verás <strong>Consultando IA…</strong>{' '}
+            mientras esperas. Necesitas internet; si no responde, inténtalo más tarde. Puedes seguir
+            leyendo los significados de la Guía.
           </li>
           <li>
-            La respuesta lleva <strong>Generada por IA</strong> y el modelo utilizado. Puede mostrar{' '}
-            <strong>Desde caché</strong> si reutiliza una respuesta. Cada enfoque mantiene su propia
-            respuesta.
+            La respuesta lleva la marca <strong>Generada por IA</strong>. Si pruebas otra mirada, su
+            respuesta se guarda por separado. Puedes volver a las que ya tengas en esa lectura.
           </li>
         </ol>
         <p>
-          A Gemini se envían tu pregunta, tipo de tirada, enfoque, nombres de cartas, orientaciones
-          y posiciones. El servidor añade sus personajes, elementos, palabras clave y significados
-          de la guía. Para esta interpretación{' '}
-          <strong>no se envían fotos ni todo tu Historial</strong>.
+          Para darte esa lectura se comparten tu pregunta, las cartas que salieron, su orden, si
+          están al derecho o invertidas y sus significados.{' '}
+          <strong>No se mandan fotos ni el resto de tu Historial</strong>.
         </p>
         <p>
-          La instrucción pide un relato conectado, en segunda persona, con párrafos cortos y hasta
-          450 palabras. Si hay pregunta, debe retomarla al inicio y responderla de forma reflexiva
-          al cerrar; si no, se trata como lectura abierta. Sombra explora lo evitado con cuidado,
-          Consejo busca pasos pequeños y Lectura libre deja guiarse por las cartas. La IA puede
-          equivocarse: contrasta siempre con las fichas.
+          Si hiciste una pregunta, la lectura intenta responder a ese tema. Si no, te ofrece una
+          mirada general a este momento. Tómala como otra forma de reflexionar: puede equivocarse y
+          no es una promesa sobre el futuro.
         </p>
         <p>
-          Una consulta nueva requiere conexión y una clave configurada solo en el servidor. Sin ella
-          la IA no está disponible; la guía offline sigue completa. Las respuestas ya guardadas en
-          una lectura pueden volver a leerse sin conexión.
+          Las respuestas que ya guardaste con una lectura se pueden volver a leer sin internet. No
+          necesitas pedirlas otra vez para verlas.
         </p>
       </>
     ),
@@ -625,64 +612,62 @@ const paradas: Parada[] = [
       <>
         <ol>
           <li>
-            Abre <strong>Historial</strong>. En <strong>Tu pequeño diario.</strong> verás fecha,
-            tipo, miniaturas y pregunta de cada lectura guardada, o los nombres de las cartas si no
-            hubo pregunta.
+            Abre <strong>Historial</strong>. En <strong>Tu pequeño diario.</strong> verás la fecha,
+            las cartas y la pregunta de cada lectura guardada.
           </li>
           <li>
-            Toca la entrada o <strong>Volver a la lectura</strong>. Se abre completa, con sus
-            posiciones y orientaciones. Puedes consultar <strong>Ver ficha</strong>, cambiar de
-            enfoque offline y volver a ver la respuesta de IA guardada al elegir su enfoque.
+            Toca una lectura o <strong>Volver a la lectura</strong>. La encontrarás completa, con
+            cada carta en su lugar. <strong>Ver ficha</strong> abre sus detalles. Si guardaste una
+            respuesta de IA, elige la misma mirada en <strong>Enfoque</strong>, dentro de{' '}
+            <strong>Interpretación por IA</strong>, para volver a verla.
           </li>
           <li>
-            Si se trata de una Tirada libre con menos de diez cartas, también puedes ampliarla desde
-            aquí con <strong>Añadir otra carta</strong>.
+            Si tu Tirada libre tiene menos de diez cartas, puedes seguir desde aquí con{' '}
+            <strong>Añadir otra carta</strong>.
           </li>
         </ol>
         <p>
-          <strong>Mazo físico</strong> indica una tirada preparada con tus cartas reales.{' '}
-          <strong>Otro mazo · IA</strong> indica que al menos una carta se confirmó mediante ese
-          identificador. El título de la libre incluye su tamaño:{' '}
-          <strong>Tirada libre (1 carta)</strong> o, por ejemplo,{' '}
-          <strong>Tirada libre (3 cartas)</strong>.
+          <strong>Mazo físico</strong> señala una lectura hecha con tus cartas de papel.{' '}
+          <strong>Otro mazo · IA</strong> indica que elegiste al menos una carta con esa ayuda. La
+          Tirada libre te dice cuántas tiene: <strong>Tirada libre (1 carta)</strong> o, por
+          ejemplo, <strong>Tirada libre (3 cartas)</strong>.
         </p>
-        <h3>Cuándo aparece una lectura</h3>
+        <h3>Cuándo se guarda tu lectura</h3>
         <ul>
-          <li>Digital de 1, 3 o 10 cartas: cuando revelas todas.</li>
+          <li>Con las cartas de la app, en tiradas de 1, 3 o 10: cuando revelas todas.</li>
           <li>
-            Tirada libre digital: al pulsar <strong>Terminar lectura</strong>.
+            En Tirada libre con la app: al pulsar <strong>Terminar lectura</strong>.
           </li>
           <li>
-            Mazo físico: al completar las posiciones y pulsar <strong>Ver interpretación</strong>;
-            en la libre basta una carta para terminar.
+            Con tu mazo físico: al completar los espacios y pulsar{' '}
+            <strong>Ver interpretación</strong>. En la libre puedes terminar desde una carta.
           </li>
           <li>
-            Escanear individual: al pulsar <strong>Confirmar e interpretar</strong>.
+            Al leer una sola carta en Escanear: al pulsar <strong>Confirmar e interpretar</strong>.
           </li>
         </ul>
         <p>
-          La carta diaria de Inicio no se añade a este diario. Si abandonas un borrador antes de
-          terminar, tampoco se guarda. Si no hay lecturas aparece{' '}
-          <strong>Todo camino deja una huella</strong> y el acceso{' '}
-          <strong>Hacer mi primera tirada</strong>.
+          La carta diaria de Inicio no se añade al diario. Tampoco aparece una tirada que
+          abandonaste sin terminar. Si aún no guardaste ninguna, verás{' '}
+          <strong>Todo camino deja una huella</strong> y <strong>Hacer mi primera tirada</strong>.
         </p>
-        <h3>Eliminar con cuidado</h3>
+        <h3>Si quieres borrar una lectura</h3>
         <ol>
           <li>
-            Para una sola lectura, pulsa su icono de papelera, cuyo nombre empieza por{' '}
-            <strong>Eliminar lectura del</strong> seguido de su fecha. Para todas, pulsa{' '}
+            Pulsa la papelera junto a esa lectura. El botón se llama{' '}
+            <strong>Eliminar lectura del</strong>, seguido de su fecha. Para borrar todas, pulsa{' '}
             <strong>Vaciar historial</strong>.
           </li>
           <li>
-            En <strong>¿Eliminar esta lectura?</strong> o <strong>¿Vaciar tu diario?</strong>, pulsa{' '}
-            <strong>Conservar</strong> para cancelar o <strong>Eliminar</strong> para confirmar. No
-            se puede deshacer.
+            En <strong>¿Eliminar esta lectura?</strong> o <strong>¿Vaciar tu diario?</strong>, elige{' '}
+            <strong>Conservar</strong> para volver o <strong>Eliminar</strong> para borrarla.
+            Después no podrás recuperarla desde la app.
           </li>
         </ol>
         <p>
-          El diario pertenece a este navegador y dispositivo. No hay inicio de sesión,
-          sincronización ni función de exportación del Historial. Vaciarlo borra sus entradas; no
-          equivale a borrar todas las preferencias o cachés del sitio.
+          Tu diario vive en este celular y este navegador. No aparece por sí solo en otro. Vaciar
+          Historial borra las lecturas, pero la app puede seguir recordando otras elecciones, como
+          el tema.
         </p>
       </>
     ),
@@ -696,8 +681,8 @@ const paradas: Parada[] = [
     contenido: (
       <>
         <p>
-          Abre <strong>Aprende</strong> en la cabecera. Toca el título de una lección para abrirla o
-          cerrarla; la primera empieza abierta. Sus seis paradas son:
+          Abre <strong>Aprende</strong> en la parte de arriba. Toca el título de una lección para
+          abrirla o cerrarla. La primera ya está abierta. Encontrarás estas seis paradas:
         </p>
         <dl className="manual-definitions">
           {lecciones.map((l) => (
@@ -709,19 +694,18 @@ const paradas: Parada[] = [
         </dl>
         <p>
           <strong>Mi primera tirada</strong> te lleva a Tiradas. <strong>Manual de la app</strong>{' '}
-          vuelve a este recorrido. El enlace <strong>Créditos y atribuciones</strong>, también en el
-          pie de todas las pantallas, abre las fuentes.
+          vuelve a este paseo. <strong>Créditos y atribuciones</strong> te presenta a quienes
+          hicieron posible el mazo y la app. También lo encuentras al final de cada pantalla.
         </p>
         <p>
-          Créditos reconoce a Chris Smith / Quarter Press y su guía oficial{' '}
-          <em>Completely Traversing the Unknown</em>; a <em>Over the Garden Wall</em> de Cartoon
-          Network como inspiración; a Elvi Tarot por imágenes y significados base; a la tradición
-          Rider-Waite-Smith de A. E. Waite y Pamela Colman Smith; y a Samuel Pech Ek por la app. Sus
-          enlaces externos se abren en una pestaña nueva.
+          Allí se reconoce a Chris Smith / Quarter Press y su guía{' '}
+          <em>Completely Traversing the Unknown</em>; a <em>Over the Garden Wall</em>, de Cartoon
+          Network; a Elvi Tarot por las imágenes y los significados de partida; a A. E. Waite y
+          Pamela Colman Smith por la tradición Rider-Waite-Smith; y a Samuel Pech Ek por la app.
         </p>
         <p>
-          La pantalla repite el aviso de app no oficial. La firma{' '}
-          <strong>Hecho por Samuel Pech Ek</strong> sigue en el pie de todo el recorrido.
+          Sus enlaces se abren en otra pestaña. La app no es oficial. La firma{' '}
+          <strong>Hecho por Samuel Pech Ek</strong> te acompaña al final de todas las pantallas.
         </p>
       </>
     ),
@@ -736,66 +720,68 @@ const paradas: Parada[] = [
       <>
         <ol>
           <li>
-            Abre la versión publicada con internet y deja que termine su primera carga. Se guardan
-            los recursos, fuentes, datos, imágenes y el motor local. La instalación por sí sola no
-            garantiza que la descarga haya terminado.
+            Abre la app con internet y espera a que se vean bien las pantallas y sus imágenes.
           </li>
           <li>
-            Para comprobarlo, desconecta la red y vuelve a abrir la app. Verás{' '}
+            Después prueba a abrirla sin internet. Verás{' '}
             <strong>Estás sin conexión. Tu guía y tus lecturas siguen aquí.</strong>
           </li>
           <li>
-            Consulta una ficha y vuelve a tu Historial. Este Manual y sus ilustraciones también
-            deben seguir disponibles.
+            Puedes seguir consultando las cartas, hacer tiradas y volver a tu diario. Este Manual y
+            sus ilustraciones también te acompañan.
           </li>
         </ol>
         <div className="manual-table-wrap">
           <table>
-            <caption>Qué puedes hacer en cada caso</caption>
+            <caption>Qué puedes hacer sin internet</caption>
             <thead>
               <tr>
-                <th scope="col">Función</th>
-                <th scope="col">Sin conexión, tras la primera carga</th>
+                <th scope="col">Qué quieres hacer</th>
+                <th scope="col">Después de abrir la app con internet</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Inicio, carta diaria y Guía</th>
-                <td>Sí, incluida búsqueda, filtros y fichas.</td>
+                <td>Puedes usarlos sin conexión, buscar cartas y abrir sus fichas.</td>
               </tr>
               <tr>
-                <th scope="row">Tiradas digitales y físicas</th>
+                <th scope="row">Tiradas con la app o con tu mazo</th>
                 <td>
-                  Sí, con interpretación de la guía y selección manual o reconocimiento local.
+                  Puedes hacerlas y leer los significados de la Guía. Elige las cartas a mano o con
+                  Escanear con foto.
                 </td>
               </tr>
               <tr>
                 <th scope="row">Escanear con foto</th>
-                <td>Sí, en el dispositivo, si el navegador admite cámara y análisis local.</td>
+                <td>
+                  Puede buscar las imágenes de Tarot of the Unknown sin internet. También tienes
+                  Selección manual.
+                </td>
               </tr>
               <tr>
                 <th scope="row">Historial, Aprende, Créditos y Manual</th>
                 <td>
-                  Sí. Los enlaces externos de Créditos necesitan conexión para abrir sus sitios.
+                  Puedes abrirlos. Para visitar otras páginas desde Créditos sí necesitas internet.
                 </td>
               </tr>
               <tr>
-                <th scope="row">Interpretación por IA nueva</th>
+                <th scope="row">Interpretación por IA</th>
                 <td>
-                  Requiere internet. Puedes leer respuestas que ya estén guardadas en tu Historial.
+                  Necesitas internet para pedir una nueva. Las respuestas que ya guardaste se pueden
+                  volver a leer.
                 </td>
               </tr>
               <tr>
                 <th scope="row">Otro mazo (IA)</th>
-                <td>Requiere internet para enviar la foto e identificarla.</td>
+                <td>Necesitas internet para identificar la carta de tu foto.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p>
-          En desarrollo local, la caché PWA se genera al compilar la versión de producción; no está
-          activa en <strong>npm run dev</strong>. Si borras los datos del sitio o el navegador
-          libera su almacenamiento, necesitarás cargar de nuevo con conexión.
+          Si borraste los datos del navegador y ya no abre sin conexión, vuelve a abrir la app con
+          internet y espera a que se vean sus imágenes. Así podrás llevarla de nuevo contigo.
         </p>
       </>
     ),
@@ -809,59 +795,54 @@ const paradas: Parada[] = [
     contenido: (
       <>
         <p>
-          Tu diario y preferencias viven en el dispositivo, pero las consultas de IA sí salen de él.
-          No hay cuenta de usuario ni una base de datos externa de tu Historial.
+          Tu diario es tuyo. Vive en tu celular, en este navegador. Solo compartes una pregunta o
+          una foto cuando eliges una de las ayudas de IA que se explican aquí.
         </p>
         <dl className="manual-definitions">
           <div>
-            <dt>En este navegador</dt>
+            <dt>Tu diario</dt>
             <dd>
-              Historial con preguntas y respuestas guardadas, preferencias, carta diaria, caché de
-              interpretaciones y firmas personales del escáner local. La PWA conserva los archivos
-              de la app para el uso sin conexión. Son datos distintos: borrar solo el Historial no
-              elimina todas las cachés.
+              Se guardan tus lecturas, preguntas y respuestas de IA, junto con elecciones como el
+              tema. Si cambias de celular o de navegador, no verás ese diario allí. Si borras los
+              datos del navegador, puedes perderlo.
             </dd>
           </div>
           <div>
-            <dt>Foto local o selección manual</dt>
+            <dt>Escanear con foto y Selección manual</dt>
             <dd>
-              Escanear con foto procesa la imagen en el dispositivo. La selección manual no necesita
-              imagen. La app no guarda la fotografía de la cámara o galería; una vista previa existe
-              temporalmente mientras la usas. Las correcciones locales guardan firmas numéricas, no
-              fotos.
+              Con Escanear con foto, la imagen se revisa en tu celular y no se manda fuera. Para
+              elegir a mano no hace falta una foto. La app no guarda tus fotografías. Puede recordar
+              una corrección para ayudarte a reconocer mejor una carta la próxima vez.
             </dd>
           </div>
           <div>
             <dt>Otro mazo (IA)</dt>
             <dd>
-              Solo este modo envía tu foto comprimida al proxy y a Gemini, después de usar la
-              captura o elegir un archivo. La app y su proxy no la guardan ni la cachean. El
-              procesamiento externo se realiza en Gemini; esta afirmación no describe las políticas
-              de retención del proveedor.
+              En esta opción, la foto solo se manda para identificar la carta y no se guarda en la
+              app. Se manda cuando pulsas Usar esta foto o eliges una de tu galería. Tú decides si
+              quieres usar esta ayuda.
             </dd>
           </div>
           <div>
             <dt>Interpretación por IA</dt>
             <dd>
-              Al pulsar Interpretar con IA se comparten la pregunta y los datos de esa lectura
-              descritos en la parada 8. No se adjuntan fotos ni el diario completo. La respuesta se
-              guarda con la lectura y hay caché de consultas en cliente y servidor.
+              Cuando pulsas Interpretar con IA, compartes tu pregunta y las cartas de esa lectura
+              con sus significados. No se manda la foto ni todo tu diario. La respuesta queda
+              guardada con tu lectura para que puedas volver a ella.
             </dd>
           </div>
           <div>
-            <dt>Clave de Gemini</dt>
+            <dt>Antes de borrar</dt>
             <dd>
-              Se configura solo en el servidor: archivo .env en local o variable del alojamiento.
-              Nunca debes escribirla en el celular, en una pregunta ni en el almacenamiento del
-              navegador. La app no tiene un campo para pedirte esa clave.
+              Para quitar una lectura, usa la papelera en Historial. Para borrar el diario entero,
+              usa Vaciar historial. Si borras todos los datos del navegador, también puedes perder
+              tus otras elecciones. Hazlo solo si quieres empezar de nuevo.
             </dd>
           </div>
         </dl>
         <p>
-          Para eliminar una lectura o el diario usa Historial. Para borrar todos los datos locales
-          usa los ajustes de almacenamiento del sitio de tu navegador; perderás también preferencias
-          y recursos offline. La navegación privada o la falta de espacio pueden impedir que el
-          diario se conserve.
+          Puedes usar la Guía, elegir tus cartas a mano y leer sus significados sin pedir ayuda a la
+          IA. Si no quieres compartir tu pregunta o una foto, sigue por ese sendero.
         </p>
       </>
     ),
@@ -877,70 +858,68 @@ const paradas: Parada[] = [
         <h3>La cámara no identifica mi carta</h3>
         <ol>
           <li>
-            Comprueba el método. Para el arte de Tarot of the Unknown usa{' '}
-            <strong>Escanear con foto</strong>; para otro mazo estándar,{' '}
-            <strong>Otro mazo (IA)</strong>.
+            Si tienes Tarot of the Unknown, elige <strong>Escanear con foto</strong>. Para otro mazo
+            con dibujos distintos, prueba <strong>Otro mazo (IA)</strong>.
           </li>
           <li>
-            Encuadra una sola carta, con el título visible, de frente, sin reflejos y con más luz.
-            Usa <strong>Volver a tomar</strong> antes de analizar, o{' '}
-            <strong>Ninguna es mi carta</strong> / <strong>Volver a escanear</strong> después.
+            Fotografía una sola carta, de frente y con el nombre visible. Llena el marco y busca más
+            luz, sin reflejos. Usa <strong>Volver a tomar</strong>,{' '}
+            <strong>Ninguna es mi carta</strong> o <strong>Volver a escanear</strong> para repetir.
           </li>
           <li>
-            Si la captura automática no dispara, pulsa <strong>Capturar foto</strong>. Si no puedes
-            abrir la cámara, revisa su permiso en el navegador o usa <strong>Subir foto</strong> o{' '}
+            Si no toma la foto sola, pulsa <strong>Capturar foto</strong>. Si la cámara no abre,
+            dale permiso en tu navegador o usa <strong>Subir foto</strong> o{' '}
             <strong>Selección manual</strong>.
           </li>
         </ol>
         <h3>La IA dice que no está disponible</h3>
         <p>
-          Revisa tu conexión y el detalle del aviso: puede faltar configuración, cuota o
-          disponibilidad del servicio. Como visitante no tienes que pegar ninguna clave. Sigue con
-          la interpretación de la guía. En Otro mazo (IA), usa <strong>Elegir manualmente</strong> o{' '}
-          <strong>Usar foto local</strong>. Quien administra el servidor puede revisar la
-          configuración y la cuota de Gemini.
+          Comprueba que tienes internet. Si sigue sin responder, inténtalo más tarde. Mientras tanto
+          puedes leer la interpretación de la Guía. Para elegir una carta, usa{' '}
+          <strong>Elegir manualmente</strong> o vuelve con <strong>Usar foto local</strong>.
         </p>
         <h3>Mi lectura no apareció en Historial</h3>
         <p>
-          ¿Revelaste todas las cartas digitales? ¿Pulsaste <strong>Terminar lectura</strong> en la
-          libre o <strong>Ver interpretación</strong> en la física? En Escanear debes{' '}
+          Comprueba si terminaste. Con las cartas de la app tienes que revelarlas todas; en la
+          libre, pulsa <strong>Terminar lectura</strong>. Con tu mazo físico, pulsa{' '}
+          <strong>Ver interpretación</strong>. En Escanear, pulsa{' '}
           <strong>Confirmar e interpretar</strong>. La carta diaria de Inicio no se guarda allí.
-          Abre el mismo navegador y dispositivo: otro no comparte el diario. Si apareció un aviso de
-          que no se pudo guardar, revisa espacio y permisos de almacenamiento antes de cerrar la
-          lectura.
+        </p>
+        <p>
+          Vuelve al mismo celular y navegador donde hiciste la lectura. Si la app avisó que no pudo
+          guardarla, revisa si tu celular tiene espacio libre antes de cerrarla.
         </p>
         <h3>La carta del día no cambió</h3>
         <p>
-          Comprueba la fecha y zona horaria del teléfono. La carta sigue la fecha local, no una hora
-          UTC. Vuelve a Inicio y enfoca la app después de medianoche; si estuvo suspendida, dale un
-          momento para comprobarlo. Recargar no vuelve a sortear la carta del mismo día.
+          Mira si la fecha y la hora de tu celular son correctas. Después de medianoche, vuelve a
+          Inicio y espera un momento. Si todavía es el mismo día para tu teléfono, te seguirá
+          acompañando la misma carta.
         </p>
         <h3>La app no se instala</h3>
         <p>
-          Usa el sitio HTTPS en un navegador compatible y su menú de instalación o pantalla de
-          inicio. La disponibilidad y el nombre de esa opción dependen del navegador. Si abriste un
-          enlace dentro de otra app, prueba el navegador del sistema. No necesitas instalarla para
-          usar la web.
+          Abre la página en el navegador de tu teléfono y busca en su menú la opción de añadirla a
+          la pantalla de inicio. En iPhone o iPad, búscala en Compartir dentro de Safari. Si abriste
+          el enlace desde otra app, prueba abrirlo directamente en tu navegador. También puedes
+          usarla allí sin instalarla.
         </p>
         <h3>Una carta ya está en la tirada</h3>
         <p>
-          <strong>Ya en la tirada</strong> significa que está asignada a otra posición. Tócala para
-          ver cuál. Escanea o elige otra carta, o quítala de su ranura original si corresponde.
-          Puedes volver a asignarla al reescanear su propia ranura. En Tirada libre solo se puede
-          quitar la última.
+          <strong>Ya en la tirada</strong> te dice que esa carta está en otro lugar. Tócala para
+          saber cuál y elige otra. Puedes quitarla de su lugar original si quieres cambiarla. En la
+          libre solo puedes quitar la última. Si estás revisando el lugar de esa misma carta, sí
+          puedes elegirla de nuevo.
         </p>
         <h3>La galería funciona, pero la cámara sigue fallando</h3>
         <p>
-          Vuelve a abrir la app publicada con conexión para recibir la versión actual y repite con
-          una sola carta. No borres los datos del sitio como primer intento: eso puede borrar tu
-          diario. Si persiste, usa la galería o selección manual y anota el navegador y el mensaje
-          que aparece.
+          Cierra y vuelve a abrir la app con internet. Intenta otra foto con buena luz. Si sigue
+          fallando, usa la galería o elige a mano. No borres los datos del navegador como primer
+          intento: podrías perder tu diario.
         </p>
         <h3>Quiero una copia de este manual</h3>
         <p>
-          Pulsa <strong>Imprimir / Guardar PDF</strong> al inicio del recorrido, o usa la opción de
-          imprimir del navegador. Elige guardar como PDF si está disponible. La versión impresa
-          conserva el contenido y las cartas, y oculta los controles de navegación.
+          Pulsa <strong>Imprimir / Guardar PDF</strong> al inicio del recorrido. Tu navegador te
+          dejará imprimirlo o guardarlo si ofrece esa opción. La copia conserva las cartas y el
+          texto, sin la barra de navegación.
         </p>
       </>
     ),
@@ -957,65 +936,66 @@ const paradas: Parada[] = [
           <div>
             <dt>Arcanos Mayores</dt>
             <dd>
-              Las 22 cartas mayores, del Loco al Mundo. En este mazo están encarnadas por personajes
-              de Over the Garden Wall.
+              Son las 22 cartas que van del Loco al Mundo. En este mazo las acompañan personajes de
+              Over the Garden Wall.
             </dd>
           </div>
           <div>
             <dt>Arcanos Menores</dt>
             <dd>
-              Las otras 56 cartas: cuatro palos de catorce cartas, del As al Diez y las figuras
-              Paje, Caballero, Reina y Rey.
+              Son las otras 56 cartas. Se reparten en cuatro familias de catorce cartas: del As al
+              Diez y las figuras Paje, Caballero, Reina y Rey.
             </dd>
           </div>
           <div>
             <dt>Palos</dt>
             <dd>
-              Bastos: fuego y acción. Copas: agua y emoción. Hachas: aire y claridad mental, en
-              lugar de las Espadas clásicas. Oros: tierra y práctica material.
+              Son esas cuatro familias. Bastos se relaciona con el fuego y la acción; Copas, con el
+              agua y la emoción; Hachas, con el aire y la claridad mental; Oros, con la tierra y las
+              cosas prácticas. Aquí las Hachas reemplazan a las Espadas clásicas.
             </dd>
           </div>
           <div>
             <dt>Al derecho e invertida</dt>
             <dd>
-              La orientación de la carta. Invertida se ve girada 180°. Consulta el texto específico
-              de esa carta; no implica por sí sola una sentencia negativa.
+              Indican cómo está colocada la carta. Invertida tiene el dibujo girado media vuelta.
+              Lee su significado propio: no quiere decir por sí sola que algo malo vaya a pasar.
             </dd>
           </div>
           <div>
             <dt>Tirada</dt>
             <dd>
-              Una disposición de cartas para explorar un tema, con posiciones definidas o en una
-              secuencia libre.
+              Es el conjunto de cartas que sacas para mirar una pregunta o un momento. Puede seguir
+              un orden con lugares definidos o crecer como una historia libre.
             </dd>
           </div>
           <div>
             <dt>Posición</dt>
             <dd>
-              El lugar y la función de una carta en una tirada, como 1. Pasado. En la libre, Carta 1
-              y Carta 2 indican el orden del relato, sin una función fija de pasado o futuro.
+              Es el lugar que ocupa una carta y lo que miras desde allí, como 1. Pasado. En la
+              libre, Carta 1 y Carta 2 solo te dicen en qué orden salieron.
             </dd>
           </div>
           <div>
             <dt>Enfoque</dt>
             <dd>
-              La mirada con la que lees las cartas: Clásica, Sombra, Consejo o Lectura libre. No
-              cambia las cartas ni sus posiciones.
+              Es la mirada que eliges para leer: Clásica, Sombra, Consejo o Lectura libre. No cambia
+              tus cartas ni sus lugares.
             </dd>
           </div>
           <div>
             <dt>Candidata y equivalente</dt>
             <dd>
-              Una candidata local es una sugerencia por parecido visual. Una equivalente de Otro
-              mazo (IA) es la carta estándar reconocida, mostrada con el arte de Tarot of the
-              Unknown. En ambos casos tú confirmas.
+              Una candidata es una carta que la app cree que se parece a tu foto. Una equivalente es
+              esa misma carta de otro mazo, mostrada con el dibujo de Tarot of the Unknown. Siempre
+              tienes la última palabra para confirmarla.
             </dd>
           </div>
         </dl>
         <p>
-          Por ahora, basta con un siguiente paso. Puedes volver a <Link to="/">Inicio</Link>,
-          explorar <Link to="/guia">Guía</Link> o preparar una pregunta en{' '}
-          <Link to="/tiradas">Tiradas</Link>.
+          Ya tienes un mapa para seguir a tu ritmo. Puedes volver a <Link to="/">Inicio</Link>,
+          pasear por <Link to="/guia">Guía</Link> o llevar una pregunta a{' '}
+          <Link to="/tiradas">Tiradas</Link>. Con un siguiente paso basta.
         </p>
       </>
     ),
@@ -1049,7 +1029,7 @@ export default function ManualPage() {
             carta y un paso a la vez.
           </p>
           <p className="manual-edition">
-            14 paradas · A tu ritmo · Disponible sin conexión tras la primera carga
+            14 paradas · A tu ritmo · Sin conexión después de abrirla con internet
           </p>
           <div className="manual-tools">
             <a href="#mapa" className="button primary">
