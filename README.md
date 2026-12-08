@@ -611,3 +611,11 @@ Los informes se versionan; las sesiones de navegador y la evidencia completa
 local quedan fuera de Git. La exclusión de Inter en el detector sólo respeta
 la fuente expresamente fijada por el proyecto; no excluye problemas de contraste
 o tamaño. `npm run dev` inicia la web en 3000 y su proxy en 3001.
+
+## Efectos visuales del Bosque
+
+Ambiente ligero con canvas 2D, halo, reparto y giro 3D, progreso de captura y
+miniaturas con inclinación. Sin dependencias nuevas: CSS y animaciones nativas.
+«Reducir movimiento» deja la app estática; los efectos se pausan al ocultar la
+pestaña y el ambiente se detiene detrás de diálogos. Consulta técnicas,
+mediciones y límites en [VERIFICACION-EFECTOS.md](VERIFICACION-EFECTOS.md).

@@ -133,7 +133,8 @@ test('guía: acentos, filtros, vacío y ficha fiel con foco restaurado', async (
   await expect(ficha).toBeFocused()
 })
 test('carta diaria se conserva tras revelar y cambia a medianoche local', async ({ page }) => {
-  await page.clock.install({ time: new Date(2026, 11, 4, 23, 59, 58) })
+  await page.clock.install({ time: new Date(2026, 11, 4, 23, 59, 50) })
+  await page.clock.pauseAt(new Date(2026, 11, 4, 23, 59, 58))
   await page.goto('/')
   await page.getByRole('button', { name: 'Descubrir mi carta' }).click()
   const nombre = await page.locator('.daily-name h2').textContent()

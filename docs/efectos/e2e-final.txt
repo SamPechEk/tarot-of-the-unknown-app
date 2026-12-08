@@ -1,0 +1,31 @@
+
+> tarot-of-the-unknown-app@1.0.0 test:e2e
+> playwright test --workers=2 --grep efectos:|carta diaria se conserva|reverso real en Inicio|cámara automática:|worker real:|PWA precarga
+
+[WebServer] (node:202021) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:202049) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:202062) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 2 workers
+
+(node:202208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:202207) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 src/tests/e2e/app.spec.ts:135:1 › carta diaria se conserva tras revelar y cambia a medianoche local (3.0s)
+  ✓  1 src/tests/e2e/efectos.spec.ts:4:3 › efectos: reducción dinámica, tilt cancelable y navegación en 360px (3.7s)
+  ✓  4 src/tests/e2e/efectos.spec.ts:4:3 › efectos: reducción dinámica, tilt cancelable y navegación en 430px (3.3s)
+  ✓  3 src/tests/e2e/app.spec.ts:193:1 › worker real: foto, tres candidatas, confirmación obligatoria y selección manual (4.0s)
+  ✓  6 src/tests/e2e/mejoras.spec.ts:251:1 › cámara automática: guía, estabilidad, vista previa, reintento, foco suave y mismo stream (6.9s)
+  ✓  5 src/tests/e2e/app.spec.ts:258:1 › PWA precarga 78 imágenes y navega, baraja y escanea sin conexión (10.2s)
+  ✓  7 src/tests/e2e/recursos-mazo.spec.ts:95:1 › reverso real en Inicio y tiradas digitales sin alterar el giro ni exponer el frente (6.4s)
+
+  7 passed (23.6s)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

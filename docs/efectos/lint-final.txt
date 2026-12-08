@@ -1,0 +1,4 @@
+
+> tarot-of-the-unknown-app@1.0.0 lint
+> oxlint
+

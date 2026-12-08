@@ -1,0 +1,29 @@
+{
+  "method": "Chromium headless con la regresi\u00f3n E2E ejecut\u00e1ndose en paralelo; no es una medici\u00f3n aislada",
+  "results": [
+    {
+      "reduced": true,
+      "width": 430,
+      "height": 900,
+      "DPR": 2,
+      "cpuSlowdown": 4,
+      "frames": 120,
+      "meanMs": 16.805,
+      "p95Ms": 16.800000000000182,
+      "fps": 59.506099375185954,
+      "canvasWidth": 430
+    },
+    {
+      "reduced": false,
+      "width": 430,
+      "height": 900,
+      "DPR": 2,
+      "cpuSlowdown": 4,
+      "frames": 120,
+      "meanMs": 21.249166666666664,
+      "p95Ms": 49.90000000000009,
+      "fps": 47.06066904584494,
+      "canvasWidth": 430
+    }
+  ]
+}

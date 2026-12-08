@@ -31,12 +31,15 @@ export default function CartaVisual({
       </span>
     </span>
   )
-  return onReveal && !revelada ? (
+  return onReveal ? (
     <button
       type="button"
       className={`tarot-card ${className}`}
-      onClick={onReveal}
-      aria-label="Revelar carta"
+      onClick={revelada ? onSelect : onReveal}
+      disabled={revelada && !onSelect}
+      aria-label={
+        revelada ? (onSelect ? `Ver ficha de ${carta.nombre}` : carta.nombre) : 'Revelar carta'
+      }
     >
       {contenido}
     </button>

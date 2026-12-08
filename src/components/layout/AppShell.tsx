@@ -12,6 +12,7 @@ import {
 import type { MouseEvent, ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { leer, guardar } from '../../lib/storage'
+import BosqueVisual from '../effects/BosqueVisual'
 import { navegar } from '../../lib/navegacion'
 
 export function Link({
@@ -65,6 +66,7 @@ export default function AppShell({ path, children }: { path: string; children: R
   }, [])
   return (
     <>
+      <BosqueVisual path={path} />
       <a href="#contenido" className="skip-link">
         Saltar al contenido
       </a>

@@ -1,0 +1,245 @@
+{
+  "states": [
+    {
+      "width": 360,
+      "reduced": false,
+      "route": "/",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": false,
+      "route": "/guia",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": false,
+      "route": "/tiradas",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": false,
+      "route": "/escanear",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": false,
+      "route": "/historial",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": false,
+      "route": "/aprende",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": false,
+      "route": "/creditos",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": false,
+      "route": "/manual",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": true,
+      "route": "/",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": true,
+      "route": "/guia",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": true,
+      "route": "/tiradas",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": true,
+      "route": "/escanear",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": true,
+      "route": "/historial",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": true,
+      "route": "/aprende",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": true,
+      "route": "/creditos",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "reduced": true,
+      "route": "/manual",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": false,
+      "route": "/",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": false,
+      "route": "/guia",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": false,
+      "route": "/tiradas",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": false,
+      "route": "/escanear",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": false,
+      "route": "/historial",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": false,
+      "route": "/aprende",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": false,
+      "route": "/creditos",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": false,
+      "route": "/manual",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": true,
+      "route": "/",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": true,
+      "route": "/guia",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": true,
+      "route": "/tiradas",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": true,
+      "route": "/escanear",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": true,
+      "route": "/historial",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": true,
+      "route": "/aprende",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": true,
+      "route": "/creditos",
+      "overflow": false,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "reduced": true,
+      "route": "/manual",
+      "overflow": false,
+      "small": 0
+    }
+  ],
+  "motion": [
+    {
+      "reduced": false,
+      "animations": 2,
+      "canvasAlpha": 378
+    },
+    {
+      "reduced": true,
+      "animations": 0,
+      "canvasAlpha": 0
+    }
+  ],
+  "performance": {
+    "frames": 120,
+    "meanMs": 40.55416666666667,
+    "p95Ms": 83.39999999999964
+  }
+}

@@ -313,6 +313,16 @@ export default function CamaraScanner({
       </label>
       {encendida && auto && !foto && (
         <div className="capture-progress">
+          <svg className="capture-ring" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="18" opacity="0.2" />
+            <circle
+              cx="22"
+              cy="22"
+              r="18"
+              strokeDasharray={113.1}
+              strokeDashoffset={113.1 * (1 - progreso)}
+            />
+          </svg>
           <progress max={1} value={progreso} aria-label="Estabilidad de la carta" />
           <span>{progreso > 0 ? 'Mantén la carta quieta…' : 'Alinea la carta para empezar'}</span>
         </div>

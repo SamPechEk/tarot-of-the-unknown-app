@@ -1,0 +1,55 @@
+{
+  "reducedMotion": false,
+  "action": "click .daily-card-wrap button",
+  "region": ".daily-card-wrap",
+  "clip": {
+    "x": 73.78450775146484,
+    "y": 452.38043212890625,
+    "width": 212.43097686767578,
+    "height": 337.7078857421875
+  },
+  "durationMs": 800,
+  "method": "CSS transform and reverse sheen paused together and seeked at exact playback times; 1000ms settled frame",
+  "timings": [
+    {
+      "file": "paso-0.png",
+      "syntheticTimeMs": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    {
+      "file": "paso-1.png",
+      "syntheticTimeMs": 80,
+      "transform": "matrix3d(0.995805, 0, -0.0915016, 0, 0, 1, 0, 0, 0.0915016, 0, 0.995805, 0, 0, 0, 0, 1)"
+    },
+    {
+      "file": "paso-2.png",
+      "syntheticTimeMs": 250,
+      "transform": "matrix3d(0.781657, 0, -0.623709, 0, 0, 1, 0, 0, 0.623709, 0, 0.781657, 0, 0, 0, 0, 1)"
+    },
+    {
+      "file": "paso-3.png",
+      "syntheticTimeMs": 400,
+      "transform": "matrix3d(0.0174524, 0, -0.999848, 0, 0, 1, 0, 0, 0.999848, 0, 0.0174524, 0, 0, 0, 0, 1)"
+    },
+    {
+      "file": "paso-4.png",
+      "syntheticTimeMs": 650,
+      "transform": "matrix3d(-0.919404, 0, -0.393315, 0, 0, 1, 0, 0, 0.393315, 0, -0.919404, 0, 0, 0, 0, 1)"
+    },
+    {
+      "file": "paso-5.png",
+      "syntheticTimeMs": 800,
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)"
+    },
+    {
+      "file": "paso-6.png",
+      "syntheticTimeMs": 1000,
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)"
+    }
+  ],
+  "limitations": [
+    "Discrete phase inspection, not a real-time smoothness recording",
+    "No physical Android hardware",
+    "Only daily reveal, no exit capture"
+  ]
+}

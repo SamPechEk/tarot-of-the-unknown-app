@@ -1,0 +1,21 @@
+
+> tarot-of-the-unknown-app@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/tarot-of-the-unknown-app
+
+
+ Test Files  12 passed (12)
+      Tests  99 passed (99)
+   Start at  16:47:57
+   Duration  3.43s (tests 73%, import 22%, transform 4%, worker 1%)
+
+    Isolate  12 workers spawned · ~132ms startup each (spawn + environment, per file)
+             at least ~396ms faster with isolate: false — reuses workers across files instead of one per file
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
