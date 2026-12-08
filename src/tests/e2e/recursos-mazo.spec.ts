@@ -71,7 +71,13 @@ test('recursos originales, iconos conservados tras build, manifiesto y portada s
     '/icons/icon-maskable-512.png',
   )
   const sw = await readFile('dist/sw.js', 'utf8')
-  for (const path of recursos) expect(sw).toContain(path.slice(1))
+  for (const path of [
+    '/images/reverso-carta.jpg',
+    '/images/portada-caja.jpg',
+    ...iconos.map(([f]) => `/icons/${f}`),
+  ])
+    expect(sw).toContain(path.slice(1))
+  for (const path of [...extras, '/images/og-portada.jpg']) expect(sw).not.toContain(path.slice(1))
   await page.goto('/')
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
     'content',
@@ -227,14 +233,15 @@ test('Créditos muestra las dos tarjetas adicionales con el mismo visor y sitio 
   await expect(page.locator('footer')).toContainText('Hecho por Samuel Pech Ek')
 })
 
-test('primera visita precarga los 15 recursos; reverso y ocho tarjetas funcionan sin conexión', async ({
-  page,
-  context,
-}) => {
+test('recursos esenciales y extras visitados funcionan sin conexión', async ({ page, context }) => {
   await page.goto('/')
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  // Los extras entran en la caché acotada cuando se consultan, no al instalar.
+  await page.evaluate(async (paths) => {
+    for (const p of paths) await (await fetch(p)).blob()
+  }, recursos)
   await context.setOffline(true)
   const estados = await page.evaluate(
     async (paths) =>

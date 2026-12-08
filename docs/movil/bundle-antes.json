@@ -1,0 +1,32 @@
+[
+  {
+    "archivo": "sw.js",
+    "bytes": 9461,
+    "gzip": 3833
+  },
+  {
+    "archivo": "workbox-dcde9eb3.js",
+    "bytes": 21434,
+    "gzip": 7310
+  },
+  {
+    "archivo": "assets/workbox-window.prod.es5-Bd17z0YL.js",
+    "bytes": 5653,
+    "gzip": 2214
+  },
+  {
+    "archivo": "assets/index-3PCxNDie.css",
+    "bytes": 80393,
+    "gzip": 16989
+  },
+  {
+    "archivo": "assets/scanner.worker-DsCayCoh.js",
+    "bytes": 1159467,
+    "gzip": 200195
+  },
+  {
+    "archivo": "assets/index-Be41l9YU.js",
+    "bytes": 430532,
+    "gzip": 129494
+  }
+]

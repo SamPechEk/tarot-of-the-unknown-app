@@ -2,6 +2,8 @@ import { defineConfig } from '@playwright/test'
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:4173'
 export default defineConfig({
   testDir: './src/tests/e2e',
+  testIgnore: '**/mobile.spec.ts',
+  outputDir: 'test-results/regression',
   timeout: 60000,
   expect: { timeout: 10000 },
   workers: 2,

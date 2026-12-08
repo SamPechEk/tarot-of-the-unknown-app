@@ -1,0 +1,29 @@
+{
+  "method": "Chromium headless, idle host after e2e; RAF cadence, not physical Android or GPU paint certification",
+  "results": [
+    {
+      "reduced": true,
+      "width": 430,
+      "height": 900,
+      "DPR": 2,
+      "cpuSlowdown": 4,
+      "frames": 120,
+      "meanMs": 16.944166666666668,
+      "p95Ms": 16.799999999999727,
+      "fps": 59.01736094034328,
+      "canvasWidth": 430
+    },
+    {
+      "reduced": false,
+      "width": 430,
+      "height": 900,
+      "DPR": 2,
+      "cpuSlowdown": 4,
+      "frames": 120,
+      "meanMs": 16.665833333333335,
+      "p95Ms": 16.799999999999727,
+      "fps": 60.003000150007495,
+      "canvasWidth": 430
+    }
+  ]
+}

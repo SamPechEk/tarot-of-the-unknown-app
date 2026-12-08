@@ -1,0 +1,82 @@
+/* Insets laterales también en landscape; conserva la escala y la navegación. */
+:root {
+  --page-gutter: 40px;
+  --header-gutter: 40px;
+}
+.main-content {
+  padding-inline: max(var(--page-gutter), env(safe-area-inset-left, 0px))
+    max(var(--page-gutter), env(safe-area-inset-right, 0px));
+}
+.topbar-inner {
+  padding-inline: max(var(--header-gutter), env(safe-area-inset-left, 0px))
+    max(var(--header-gutter), env(safe-area-inset-right, 0px));
+}
+.bottom-nav {
+  padding-inline: max(16px, env(safe-area-inset-left, 0px))
+    max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet:not(.image-viewer) .sheet-inner {
+  padding-inline: max(var(--sheet-gutter), env(safe-area-inset-left, 0px))
+    max(var(--sheet-gutter), env(safe-area-inset-right, 0px));
+}
+.sheet:not(.image-viewer) .sheet-header {
+  margin-inline: calc(-1 * max(var(--sheet-gutter), env(safe-area-inset-left, 0px)))
+    calc(-1 * max(var(--sheet-gutter), env(safe-area-inset-right, 0px)));
+  padding-inline: max(var(--sheet-gutter), env(safe-area-inset-left, 0px))
+    max(var(--sheet-gutter), env(safe-area-inset-right, 0px));
+}
+input,
+textarea,
+select {
+  font-size: max(16px, 1rem);
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.sheet,
+.image-viewer-stage {
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 700px) {
+  :root {
+    --page-gutter: 22px;
+    --header-gutter: 22px;
+  }
+}
+@media (max-width: 374px) {
+  :root {
+    --page-gutter: 18px;
+    --header-gutter: 16px;
+  }
+}
+
+/* WebKit mantiene las dos caras separadas durante el volteo. */
+.card-flipper {
+  -webkit-transform-style: preserve-3d;
+}
+.card-front,
+.card-back {
+  -webkit-backface-visibility: hidden;
+}
+
+/* Respaldo para WebKit sin composición 3D: cambia las caras en la pausa del giro. */
+.card-front,
+.card-back {
+  transition: visibility 0s 400ms;
+}
+.card-front {
+  visibility: hidden;
+}
+.card-flipper.revealed .card-front {
+  visibility: visible;
+}
+.card-flipper.revealed .card-back {
+  visibility: hidden;
+}
+
+/* Los halos y destellos usan pseudoelementos: también se pausan en segundo plano. */
+[data-effects-paused] *::before,
+[data-effects-paused] *::after {
+  animation-play-state: paused !important;
+}

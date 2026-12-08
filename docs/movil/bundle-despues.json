@@ -1,0 +1,44 @@
+{
+  "referenciaAntes": "adfa51689c532cb5131c59b70ca79e43b2b37c97",
+  "antes": {
+    "bytes": 1706940,
+    "gzip": 360035
+  },
+  "despues": {
+    "bytes": 1705667,
+    "gzip": 358152
+  },
+  "archivos": [
+    {
+      "archivo": "assets/index-B4Q6w_O0.css",
+      "bytes": 82016,
+      "gzip": 17267
+    },
+    {
+      "archivo": "assets/index-Cv1iWy1o.js",
+      "bytes": 432198,
+      "gzip": 130170
+    },
+    {
+      "archivo": "assets/scanner.worker-DsCayCoh.js",
+      "bytes": 1159467,
+      "gzip": 199837
+    },
+    {
+      "archivo": "assets/workbox-window.prod.es5-Bd17z0YL.js",
+      "bytes": 5653,
+      "gzip": 2199
+    },
+    {
+      "archivo": "sw.js",
+      "bytes": 26333,
+      "gzip": 8679
+    }
+  ],
+  "precache": {
+    "entradas": 20,
+    "bytes": 2924646,
+    "cartas": 0,
+    "splash": 0
+  }
+}

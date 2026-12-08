@@ -255,7 +255,7 @@ test('permiso denegado y error de IA conservan la alternativa offline', async ({
     ),
   ).toBe(false)
 })
-test('PWA precarga 78 imágenes y navega, baraja y escanea sin conexión', async ({
+test('PWA descarga el mazo fuera del precache y navega, baraja y escanea sin conexión', async ({
   page,
   context,
 }) => {
@@ -268,6 +268,12 @@ test('PWA precarga 78 imágenes y navega, baraja y escanea sin conexión', async
     .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
     .toBe(true)
   expect(await page.evaluate(async () => (await caches.keys()).length)).toBeGreaterThan(0)
+  await expect
+    .poll(
+      () => page.evaluate(async () => (await (await caches.open('totu-cartas-v1')).keys()).length),
+      { timeout: 45000 },
+    )
+    .toBe(78)
   await context.setOffline(true)
   for (const ruta of rutas) {
     await page.goto(ruta)

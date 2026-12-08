@@ -22,7 +22,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeManifestIcons: false,
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
       manifest: {
+        id: '/',
         name: 'Tarot of the Unknown',
         short_name: 'Lo Desconocido',
         description: 'Tu guía de las 78 cartas, tiradas y diario personal, también sin conexión.',
@@ -33,7 +37,12 @@ export default defineConfig({
         background_color: '#101f19',
         theme_color: '#101f19',
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          {
+            src: '/icons/icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           {
             src: '/icons/icon-maskable-512.png',
@@ -43,21 +52,15 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,json,jpg,png,svg}'],
-        maximumFileSizeToCacheInBytes: 3000000,
-        navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api/],
-        runtimeCaching: [
-          {
-            urlPattern: /\/cartas\/.*\.jpg$/,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'totu-cartas-v1',
-              expiration: { maxEntries: 78, maxAgeSeconds: 31536000 },
-            },
-          },
+      injectManifest: {
+        // Solo el shell: las cartas y extras entran al abrirlos, no al instalar.
+        globPatterns: [
+          '**/*.{js,css,html,woff2,json}',
+          'icons/*.png',
+          'images/reverso-carta.jpg',
+          'images/portada-caja.jpg',
         ],
+        maximumFileSizeToCacheInBytes: 3000000,
       },
     }),
   ],

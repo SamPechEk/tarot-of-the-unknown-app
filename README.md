@@ -440,9 +440,14 @@ npm start
 
 En producción, Express sirve `dist/` y `/api` desde el mismo origen.
 El service worker se genera **en el build**, no en desarrollo. Workbox precarga
-el shell, las fuentes locales, los datos, el Worker, los iconos y las 78 imágenes;
-usa `CacheFirst` para las cartas. Espera a que termine la primera carga con
-conexión antes de desconectarte. La instalación depende del menú del navegador
+el shell, las fuentes locales, los datos, el Worker, los iconos, el reverso y la portada.
+Las 78 cartas se descargan después, una por una cuando la app queda en reposo y
+visible, fuera del precache inicial. La descarga se pausa al ocultar la app o
+perder conexión y continúa con las que faltan al volver. Espera a que termine
+esta primera descarga con conexión antes de usar todo el mazo en modo avión.
+Las cartas usan `CacheFirst` con un máximo de 78 entradas; extras y splash se
+conservan al consultarlos, con límites y vencimiento. Al actualizar se rescatan
+las cartas del antiguo precache para evitar descargarlas de nuevo. La instalación depende del menú del navegador
 y requiere HTTPS, salvo la excepción local de localhost.
 
 No hay cuentas ni base de datos externa. La foto local se procesa en el dispositivo;
@@ -452,8 +457,11 @@ aviso visible y sin guardarla en la app o el servidor. Historial, preferencias y
 Solo una consulta IA explícita comparte la pregunta y cartas con el servidor y
 Google. Preparar una imagen para compartir solicita una interpretación corta a
 Gemini con esa lectura y su interpretación anterior si existe. El PNG solo se
-entrega a la app elegida por la persona; no se sube para crearlo. El almacenamiento offline ocupa aproximadamente 8 MB con las imágenes
-aportadas; el tamaño cambia si se descargan imágenes de otra resolución.
+entrega a la app elegida por la persona; no se sube para crearlo. El tamaño medido del almacenamiento y la matriz de compatibilidad están en
+[VERIFICACION-MOVIL.md](VERIFICACION-MOVIL.md). iOS puede retirar el almacenamiento
+de un sitio por falta de espacio o inactividad: ninguna web puede garantizar
+que el sistema lo conserve para siempre. Borrar los datos del navegador elimina
+también las descargas.
 
 ## Pruebas y calidad
 

@@ -1,0 +1,37 @@
+{
+  "build": "pasa",
+  "dev": {
+    "frontend": 3000,
+    "proxy": 3001,
+    "http": 200
+  },
+  "unitarias": {
+    "aprobadas": 99,
+    "archivos": 12
+  },
+  "e2e": {
+    "aprobadas": 97,
+    "omitidas": 1,
+    "motivo": "Gemini real sin credenciales"
+  },
+  "moviles": {
+    "aprobadas": 39,
+    "omitidas": 3,
+    "motores": [
+      "Chromium",
+      "WebKit WPE"
+    ],
+    "anchos": [
+      360,
+      390,
+      430
+    ],
+    "motivoOmision": "canvas.captureStream bloquea WebKit WPE en este host; cámara física pendiente"
+  },
+  "hardware": "iPhone/Android físicos no disponibles; instalación, cámara, gestos, batería y lectores de pantalla pendientes",
+  "impeccable": {
+    "puntaje": 17,
+    "maximo": 20,
+    "hallazgosDetector": 0
+  }
+}

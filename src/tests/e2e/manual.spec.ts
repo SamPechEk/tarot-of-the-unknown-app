@@ -143,7 +143,7 @@ for (const width of [360, 430])
     }
   })
 
-test('Manual: primera visita directa sin red conserva capítulos, anclas e ilustraciones tras precarga', async ({
+test('Manual: primera visita directa sin red conserva capítulos, anclas e ilustraciones tras descarga del mazo', async ({
   page,
   context,
 }) => {
@@ -153,7 +153,13 @@ test('Manual: primera visita directa sin red conserva capítulos, anclas e ilust
   await expect
     .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
     .toBe(true)
-  // No se visita el manual en línea: todo debe llegar de la precarga de la PWA.
+  // Shell precargado e ilustraciones descargadas en reposo, sin visitar el manual.
+  await expect
+    .poll(
+      () => page.evaluate(async () => (await (await caches.open('totu-cartas-v1')).keys()).length),
+      { timeout: 45000 },
+    )
+    .toBe(78)
   await context.setOffline(true)
   await page.goto('/manual#escanear')
   await expect(page.locator('#escanear')).toBeFocused()
