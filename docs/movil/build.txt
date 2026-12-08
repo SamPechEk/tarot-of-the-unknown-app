@@ -1,0 +1,78 @@
+
+> tarot-of-the-unknown-app@1.0.0 build
+> npm run preparar-datos && npm run generar-firmas && tsc -b && vite build
+
+
+> tarot-of-the-unknown-app@1.0.0 preparar-datos
+> tsx scripts/preparar-datos.ts
+
+Integridad: 78/78 cartas y 78/78 imágenes válidas. SHA-256 original: 82615bd4d9abab2c9132d61245d3b5864e586a5b5a1da149bc6c64e98848beb8
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> tarot-of-the-unknown-app@1.0.0 generar-firmas
+> tsx scripts/generar-firmas.ts
+
+78 referencias a 144×252, orientación doble y tres variantes generadas.
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 2261 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/manifest.webmanifest                                           0.56 kB
+dist/index.html                                                     7.07 kB │ gzip:   1.06 kB
+dist/assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2     22.87 kB
+dist/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2     23.31 kB
+dist/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2     23.39 kB
+dist/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2     23.66 kB
+dist/assets/inter-latin-400-normal-C38fXH4l.woff2                  23.66 kB
+dist/assets/inter-latin-500-normal-Cerq10X2.woff2                  24.27 kB
+dist/assets/inter-latin-600-normal-LgqL8muc.woff2                  24.45 kB
+dist/assets/inter-latin-400-normal-CyCys3Eg.woff                   30.69 kB
+dist/assets/cormorant-garamond-latin-400-normal-B7YtguxJ.woff      30.98 kB
+dist/assets/inter-latin-600-normal-CiBQ2DWP.woff                   31.26 kB
+dist/assets/inter-latin-500-normal-BL9OpVg8.woff                   31.28 kB
+dist/assets/cormorant-garamond-latin-600-normal-2CBVLo0M.woff      31.30 kB
+dist/assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff      31.37 kB
+dist/assets/cormorant-garamond-latin-400-italic-BLh7T8o8.woff      32.88 kB
+dist/cartas.json                                                   50.31 kB │ gzip:  12.52 kB
+dist/assets/scanner.worker-DsCayCoh.js                          1,159.46 kB
+dist/assets/index-B4Q6w_O0.css                                     82.01 kB │ gzip:  17.43 kB
+dist/assets/workbox-window.prod.es5-Bd17z0YL.js                     5.65 kB │ gzip:   2.20 kB
+dist/assets/index-Cv1iWy1o.js                                     432.19 kB │ gzip: 131.63 kB
+
+✓ built in 528ms
+
+PWA v2.0.0
+Building src/sw.ts service worker ("es" format)...
+vite v8.4.1 building client environment for production...
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+transforming...
+✓ 93 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/sw.mjs  24.87 kB │ gzip: 8.12 kB
+
+✓ built in 31ms
+
+PWA v2.0.0
+mode      injectManifest
+format:   es
+precache  20 entries (2855.55 KiB)
+files generated
+  dist/sw.js
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -142,8 +142,8 @@ físico siguen pendientes de verificación.
 - Integridad: **165 archivos protegidos sin cambios**, incluidas las imágenes
   existentes, la skill y `cartas.json`.
 
-Evidencia: [build](docs/movil/build.log), [unitarias](docs/movil/unitarias.log),
-[regresión](docs/movil/regresion.log), [móviles](docs/movil/moviles.log),
+Evidencia: [build](docs/movil/build.txt), [unitarias](docs/movil/unitarias.txt),
+[regresión](docs/movil/regresion.txt), [móviles](docs/movil/moviles.txt),
 [resumen estructurado](docs/movil/validaciones.json).
 
 ## Matriz de verificación
