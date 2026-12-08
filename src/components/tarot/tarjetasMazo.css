@@ -47,7 +47,7 @@
   gap: 6px;
   margin-top: auto;
   color: var(--accent);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 .credits-deck-extras {
   display: grid;
@@ -109,7 +109,7 @@
 }
 .image-viewer-toolbar p,
 .image-viewer-help {
-  font-size: 0.78rem;
+  font-size: var(--text-label);
   color: var(--muted);
 }
 .image-viewer-help {
@@ -151,7 +151,7 @@
     font-size: 1.25rem;
   }
   .extra-card-hint {
-    font-size: 0.68rem;
+    font-size: var(--text-label);
   }
   .credits-deck-extras {
     grid-template-columns: 1fr;
@@ -159,4 +159,11 @@
   .reference-entry {
     padding: 20px 0;
   }
+}
+
+/* El visor conserva su cabecera fuera de la zona que desplaza la foto. */
+.image-viewer .sheet-header {
+  position: static;
+  margin: 0 0 10px;
+  padding: 0 0 12px;
 }

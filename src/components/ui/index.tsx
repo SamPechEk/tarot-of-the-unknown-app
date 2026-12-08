@@ -145,13 +145,15 @@ export function ToastHost() {
   useEffect(() => {
     const modal = () => {
       const abiertos = document.querySelectorAll<HTMLDialogElement>('dialog[open]')
-      setContenedor(abiertos[abiertos.length - 1] || document.body)
+      const raiz = abiertos[abiertos.length - 1] || document.body
+      setContenedor(raiz.querySelector<HTMLElement>('[data-reading-toast]') || raiz)
     }
     window.addEventListener('totu:modal', modal)
     const escuchar = (e: Event) => {
       const detail = (e as CustomEvent<{ mensaje: string; id: string }>).detail
       if (last.current.id === detail.id && Date.now() - last.current.time < 1500) return
       last.current = { id: detail.id, time: Date.now() }
+      modal()
       setToast(detail)
     }
     window.addEventListener('totu:aviso', escuchar)

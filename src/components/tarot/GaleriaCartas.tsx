@@ -53,7 +53,7 @@ export default function GaleriaCartas({
               cartaId={c.id}
               usada={cartasUsadas?.[c.id]}
               onSelect={() => onSelect(c)}
-              label={`Ver ${c.nombre}`}
+              label={`Ver ${c.numero} · ${c.palo === 'Arcanos Mayores' ? 'Arcano Mayor' : c.palo} ${c.nombre}${c.personaje ? ` ${c.personaje}` : ''}`}
             >
               <span className="gallery-image">
                 <img
@@ -68,8 +68,8 @@ export default function GaleriaCartas({
               </span>
               <span className="gallery-meta">
                 {c.numero} · {c.palo === 'Arcanos Mayores' ? 'Arcano Mayor' : c.palo}
-              </span>
-              <strong>{c.nombre}</strong>
+              </span>{' '}
+              <strong>{c.nombre}</strong>{' '}
               {c.personaje && <span className="gallery-character">{c.personaje}</span>}
             </BotonSeleccionCarta>
           ))}

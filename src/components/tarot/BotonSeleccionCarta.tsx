@@ -22,7 +22,7 @@ export default function BotonSeleccionCarta({
     <button
       type="button"
       className={className}
-      aria-label={label}
+      aria-label={label && usada ? `${label} Ya en la tirada ${usada}` : label}
       aria-disabled={usada ? true : undefined}
       aria-describedby={usada ? descripcion : undefined}
       onClick={() => {
@@ -31,11 +31,10 @@ export default function BotonSeleccionCarta({
         else onSelect()
       }}
     >
-      {children}
+      {children}{' '}
       {usada && (
         <span className="used-card-note" id={descripcion}>
-          <Badge>Ya en la tirada</Badge>
-          <span>{usada}</span>
+          <Badge>Ya en la tirada</Badge> <span>{usada}</span>
         </span>
       )}
     </button>

@@ -583,3 +583,31 @@ del proyecto. El reverso real, las ocho tarjetas adicionales y la portada de la
 caja proceden de las imágenes del mazo físico aportadas para esta integración.
 
 Hecho por [Samuel Pech Ek](https://github.com/SamPechEk).
+
+## Refinamiento con Impeccable
+
+La distribución oficial de [Impeccable](https://github.com/pbakaus/impeccable)
+(4.13.2, motor 0.1.36) está instalada en `.agents/skills/impeccable/`, sin
+modificaciones. Su licencia se conserva en `.agents/IMPECCABLE-LICENSE`.
+
+La revisión conserva el bosque oscuro, la paleta, Cormorant/Inter, todos los
+textos y los recursos originales. Mejora la legibilidad móvil, las etiquetas
+accesibles, la separación de acciones, el cierre de los diálogos y la colocación
+del aviso de guardado. No cambia las tiradas, el reconocimiento ni el guardado.
+
+El [reporte de Impeccable](VERIFICACION-IMPECCABLE.md) incluye puntuaciones por
+heurística, antes/después por pantalla, comprobaciones y límites. Las capturas
+seleccionadas están en `docs/impeccable/`.
+
+Para futuras sesiones, ejecuta una sola vez desde la raíz del repositorio:
+
+```sh
+.agents/skills/impeccable/scripts/impeccable context
+```
+
+Sigue después las referencias `critique`, `layout`, `typeset`, `adapt`, `harden`,
+`audit` y `polish` de la skill. La revisión manual no necesita activar hooks.
+Los informes se versionan; las sesiones de navegador y la evidencia completa
+local quedan fuera de Git. La exclusión de Inter en el detector sólo respeta
+la fuente expresamente fijada por el proyecto; no excluye problemas de contraste
+o tamaño. `npm run dev` inicia la web en 3000 y su proxy en 3001.

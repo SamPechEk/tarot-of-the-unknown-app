@@ -1,0 +1,23 @@
+{
+  "artefactos_de_entrega": [
+    {
+      "archivo": "dist/assets/index-DNQOja0j.css",
+      "bytes": 77015,
+      "gzip_nivel_9": 16094,
+      "sha256": "6f87816c9a0ca4aeebd3a27372f91f8db5c4589b15495529bb8860cde6435432"
+    },
+    {
+      "archivo": "dist/assets/index-BIepUdJ1.js",
+      "bytes": 423842,
+      "gzip_nivel_9": 127109,
+      "sha256": "a1b77ff5370dc6cb04582c05aa552b69ac5cb911f6e2127bec4a53fdd5f89b82"
+    },
+    {
+      "archivo": "dist/assets/scanner.worker-DsCayCoh.js",
+      "bytes": 1159467,
+      "gzip_nivel_9": 200195,
+      "sha256": "a24fca7af2cc701bb091c37b9ab402679d966a47d31f970a67be513bebac99ab"
+    }
+  ],
+  "css_fuente_sha256": "5f147289cb34d2bbde9cce989c5908cba4b013314069f52b7e4bd319a350dd99"
+}

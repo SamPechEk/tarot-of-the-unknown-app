@@ -30,8 +30,9 @@ El texto impreso permanece en inglés y la interfaz alrededor está en español.
 
 Cormorant Garamond 400/500/600 e itálica para títulos; Inter 400/500/600 para
 lectura y controles. Archivos locales de Fontsource, sin peticiones a Google Fonts.
-Títulos fluidos entre 2.5 y 5.1 rem; cuerpo de lectura 0.85–0.9375 rem; campos de
-entrada de 1 rem. La escala mantiene las ayudas subordinadas a los textos del mazo.
+Títulos fluidos entre 2.5 y 5.1 rem; cuerpo de lectura de 1 rem; controles y
+metadatos informativos de 0.875 rem; campos de entrada de 1 rem. Los rótulos
+editoriales usan 0.75 rem. La escala mantiene las ayudas subordinadas a los textos del mazo.
 Espaciado base de 4 px: 8, 12, 16, 20, 24, 32, 40 y 64 px; bordes de 1 px,
 radios de 3–12 px. Ancho máximo de lectura de 800 px y de página de 1200 px.
 
@@ -216,3 +217,24 @@ objetivos táctiles y reglas AA de axe en 360 y 430 px.
 Los puntos restantes reflejan límites de validación: no se ha probado en hardware
 iOS/Android real ni con una persona usuaria de tecnología asistiva. El escáner es
 heurístico y requiere confirmar siempre la carta.
+
+## Refinamiento con la distribución oficial de Impeccable
+
+La revisión de diciembre de 2026 instala la skill oficial sin modificarla y
+separa dos evaluaciones independientes: diseño visual y evidencia técnica.
+El detalle y las puntuaciones están en `VERIFICACION-IMPECCABLE.md`; la
+«autoevaluación histórica» anterior corresponde a otra metodología y no es
+comparable con las diez heurísticas de esta revisión.
+
+La escala se centraliza en `--text-body`, `--text-label` y `--text-eyebrow`.
+`--control-border` da contraste a los límites funcionales en ambos temas;
+`--border` conserva la sutileza de los marcos decorativos. La guía móvil usa dos
+columnas para mantener el arte y las etiquetas legibles. Los diálogos mantienen
+su cabecera al desplazar y el visor de referencias conserva su estructura propia.
+
+La instrucción existente de Inicio precede al reverso en móvil. La acción de
+activar la cámara precede al marco únicamente cuando está inactiva. La captura,
+los permisos y el procesamiento no cambian. El mismo aviso de guardado se
+presenta en un espacio del resultado, con un solo anuncio y el mismo cierre.
+Los nombres accesibles incorporan las etiquetas visibles y los números del mapa.
+La ampliación de texto al 200 % y los colores forzados conservan los controles.

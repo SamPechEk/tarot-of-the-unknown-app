@@ -11,11 +11,11 @@ export default function TarjetaImagen({ titulo, src }: { titulo: string; src: st
       <button
         type="button"
         className="extra-image-card"
-        aria-label={`Ampliar ${titulo}`}
+        aria-label={`Ampliar ${titulo} Toca para ampliar`}
         onClick={() => setAbierta(true)}
       >
         <img src={src} alt="" width="440" height="745" loading="lazy" decoding="async" />
-        <span className="extra-card-title">{titulo}</span>
+        <span className="extra-card-title">{titulo}</span>{' '}
         <span className="extra-card-hint">
           Toca para ampliar <Maximize2 size={14} aria-hidden="true" />
         </span>

@@ -59,7 +59,7 @@ for (const [width, height] of [
           await expect(page.locator('.bottom-nav a[aria-current="page"]')).toHaveCount(1)
         if ([360, 430].includes(width)) {
           const axe = await new AxeBuilder({ page })
-            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
             .analyze()
           expect(
             axe.violations.map((v) => ({ id: v.id, nodos: v.nodes.map((n) => n.target) })),
@@ -120,7 +120,7 @@ test('guía: acentos, filtros, vacío y ficha fiel con foco restaurado', async (
     await page.getByRole('button', { name: new RegExp(`^${nombre} `) }).click()
     await expect(page.locator('.gallery-card')).toHaveCount(n)
   }
-  const ficha = page.getByRole('button', { name: 'Ver El Mago', exact: true })
+  const ficha = page.getByRole('button', { name: new RegExp('El Mago') })
   await ficha.click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
@@ -209,7 +209,7 @@ test('worker real: foto, tres candidatas, confirmación obligatoria y selección
   ).toBeVisible()
   await page.getByRole('button', { name: 'Selección manual', exact: true }).click()
   await page.getByRole('searchbox').fill('El Mago')
-  await page.getByRole('button', { name: 'Ver El Mago', exact: true }).click()
+  await page.getByRole('button', { name: new RegExp('El Mago') }).click()
   await page.getByRole('button', { name: 'Confirmar e interpretar' }).click()
   await expect(
     page.locator('.reading-meaning').getByText(cartas[1].al_derecho, { exact: true }),
@@ -239,7 +239,7 @@ test('permiso denegado y error de IA conservan la alternativa offline', async ({
   await expect(page.getByText('No pudimos acceder a la cámara.', { exact: false })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Subir foto', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Selección manual', exact: true }).click()
-  await page.getByRole('button', { name: 'Ver El Loco', exact: true }).click()
+  await page.getByRole('button', { name: new RegExp('El Loco') }).click()
   await page.getByRole('button', { name: 'Confirmar e interpretar' }).click()
   await page.getByRole('button', { name: 'Interpretar con IA', exact: true }).click()
   await expect(
@@ -313,7 +313,7 @@ test('IA opcional: petición mínima, caché persistente y respuesta reutilizabl
   })
   await page.goto('/escanear')
   await page.getByRole('button', { name: 'Selección manual', exact: true }).click()
-  await page.getByRole('button', { name: 'Ver El Loco', exact: true }).click()
+  await page.getByRole('button', { name: new RegExp('El Loco') }).click()
   await page.getByRole('button', { name: 'Confirmar e interpretar' }).click()
   await page.getByRole('button', { name: 'Interpretar con IA', exact: true }).click()
   await expect(page.getByText('Generada por IA', { exact: true })).toBeVisible()
@@ -364,7 +364,7 @@ test('el error de cuota se explica sin ocultar la interpretación offline', asyn
   )
   await page.goto('/escanear')
   await page.getByRole('button', { name: 'Selección manual', exact: true }).click()
-  await page.getByRole('button', { name: 'Ver El Loco', exact: true }).click()
+  await page.getByRole('button', { name: new RegExp('El Loco') }).click()
   await page.getByRole('button', { name: 'Confirmar e interpretar' }).click()
   await page.getByRole('button', { name: 'Interpretar con IA', exact: true }).click()
   await expect(

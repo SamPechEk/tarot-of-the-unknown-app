@@ -42,7 +42,7 @@ async function confirmar(page: Page, carta: number, invertida = false) {
   await expect(dialog.locator('.scanner-notice')).toContainText('Confirma siempre tu carta')
   await dialog.getByRole('button', { name: 'Selección manual', exact: true }).click()
   await dialog.getByRole('searchbox').fill(cartas[carta].nombre)
-  await dialog.getByRole('button', { name: `Ver ${cartas[carta].nombre}`, exact: true }).click()
+  await dialog.getByRole('button', { name: new RegExp(`${cartas[carta].nombre}`) }).click()
   if (invertida) await dialog.getByRole('button', { name: 'Invertida', exact: true }).click()
   await dialog.getByRole('button', { name: 'Asignar a esta posición', exact: true }).click()
 }
@@ -145,7 +145,7 @@ for (const width of [360, 430]) {
     ).toEqual([])
     expect(
       (
-        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
       ).violations.map((v) => v.id),
     ).toEqual([])
     await page.screenshot({
@@ -210,7 +210,7 @@ for (const width of [360, 430]) {
     await page.getByRole('dialog').getByRole('searchbox').fill(cartas[0].nombre)
     const usada = page
       .getByRole('dialog')
-      .getByRole('button', { name: `Ver ${cartas[0].nombre}`, exact: true })
+      .getByRole('button', { name: new RegExp(`${cartas[0].nombre}`) })
     await expect(usada).toBeDisabled()
     await expect(usada).toContainText('Ya en la tirada')
     await usada.scrollIntoViewIfNeeded()
@@ -224,7 +224,7 @@ for (const width of [360, 430]) {
     await page.getByRole('dialog').getByRole('searchbox').fill(cartas[1].nombre)
     await page
       .getByRole('dialog')
-      .getByRole('button', { name: `Ver ${cartas[1].nombre}`, exact: true })
+      .getByRole('button', { name: new RegExp(`${cartas[1].nombre}`) })
       .click()
     await page
       .getByRole('dialog')
@@ -244,7 +244,7 @@ for (const width of [360, 430]) {
     await sinDesbordar(page)
     expect(
       (
-        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
       ).violations.map((v) => v.id),
     ).toEqual([])
     await page.screenshot({
@@ -280,7 +280,7 @@ test('libre física: máximo diez e invertidas desactivadas en cada confirmació
     await page.getByRole('dialog').getByRole('searchbox').fill(cartas[i].nombre)
     await page
       .getByRole('dialog')
-      .getByRole('button', { name: `Ver ${cartas[i].nombre}`, exact: true })
+      .getByRole('button', { name: new RegExp(`${cartas[i].nombre}`) })
       .click()
     await expect(
       page.getByRole('dialog').getByRole('button', { name: 'Invertida', exact: true }),

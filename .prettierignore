@@ -7,3 +7,7 @@ playwright-report/
 test-results/
 .netlify/
 package-lock.json
+
+# Distribución oficial de Impeccable: conservarla sin reformatear
+.agents/skills/impeccable/
+.impeccable/

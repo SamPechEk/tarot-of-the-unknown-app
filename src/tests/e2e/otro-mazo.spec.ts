@@ -101,7 +101,7 @@ for (const width of [360, 430]) {
     await sinDesbordar(page)
     expect(
       (
-        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
       ).violations.map((v) => v.id),
     ).toEqual([])
     await page.screenshot({
@@ -152,7 +152,7 @@ for (const width of [360, 430]) {
     await expect(dialog.locator('.scanner-confirm')).toHaveCount(0)
     await dialog.getByRole('button', { name: 'Prefiero elegir mi carta', exact: true }).click()
     await dialog.getByRole('searchbox').fill(cartas[1].nombre)
-    await dialog.getByRole('button', { name: `Ver ${cartas[1].nombre}`, exact: true }).click()
+    await dialog.getByRole('button', { name: new RegExp(`${cartas[1].nombre}`) }).click()
     await dialog.getByRole('button', { name: 'Asignar a esta posición', exact: true }).click()
     await page.getByRole('button', { name: 'Volver a escanear posición 1', exact: true }).click()
     dialog = page.getByRole('dialog')

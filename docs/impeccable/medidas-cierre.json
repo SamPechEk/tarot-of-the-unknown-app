@@ -1,0 +1,532 @@
+{
+  "measuredAt": "2026-12-08T17:39:15.887Z",
+  "sourceHashes": {
+    "src/index.css": "6a3b303de4850e8f141cb3b37b9564b8cf468abea8a78a09cb73b827d9dd97c3",
+    "src/components/tarot/tarjetasMazo.css": "6130f24e34d97b4b5cf70774226a742932ce225a8c6c313b5137eb5c6cb85f1c",
+    "src/components/tarot/compartir.css": "4e951f84c20a9e309da041318f7ccfb69d1bf29984525a2af2b11dbe33ee2065",
+    "src/pages/manual.css": "c7fdcfa28cc1868e97e8aeea821f4fd465550fd6d958cc2059346097fe8ce745"
+  },
+  "errors": [],
+  "results": [
+    {
+      "label": "Guía",
+      "width": 360,
+      "theme": "dark",
+      "placeholders": [
+        {
+          "text": "Busca una carta, un personaje, una palabra…",
+          "size": "14px",
+          "opacity": "1",
+          "ratio": 8.095,
+          "bg": [22, 43, 35, 1]
+        }
+      ],
+      "selected": [],
+      "weights": [],
+      "zoom": {
+        "fontSize": "32px",
+        "overflow": false,
+        "doc": 360,
+        "viewport": 360,
+        "dialog": null,
+        "celtic": null,
+        "small": [],
+        "cards": [
+          {
+            "title": "La Sacerdotisa",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 153.828125
+          },
+          {
+            "title": "Caballero de Bastos",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 138.84375
+          },
+          {
+            "title": "Caballero de Copas",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 138.84375
+          },
+          {
+            "title": "Caballero de Hachas",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 138.84375
+          },
+          {
+            "title": "Caballero de Oros",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 138.84375
+          }
+        ]
+      }
+    },
+    {
+      "label": "Tiradas",
+      "width": 360,
+      "theme": "dark",
+      "placeholders": [
+        {
+          "text": "¿Qué me gustaría comprender hoy?",
+          "size": "16px",
+          "opacity": "1",
+          "ratio": 9.224,
+          "bg": [16, 31, 25, 1]
+        }
+      ],
+      "selected": [
+        {
+          "text": "Barajar en la app",
+          "textRatio": 6.046,
+          "borderRatio": 6.046,
+          "borderColor": "rgb(230, 185, 111)"
+        }
+      ],
+      "weights": [
+        {
+          "label": "Barajar en la app",
+          "fontWeight": "600",
+          "borderColor": "rgb(230, 185, 111)"
+        }
+      ],
+      "zoom": null
+    },
+    {
+      "label": "Cruz Celta",
+      "width": 360,
+      "theme": "dark",
+      "placeholders": [],
+      "selected": [
+        {
+          "text": "Clásica",
+          "textRatio": 6.046,
+          "borderRatio": 6.046,
+          "borderColor": "rgb(230, 185, 111)"
+        }
+      ],
+      "zoom": {
+        "fontSize": "32px",
+        "overflow": false,
+        "doc": 360,
+        "viewport": 360,
+        "dialog": {
+          "x": 0,
+          "y": 64,
+          "w": 360,
+          "h": 736,
+          "scrollWidth": 358,
+          "clientWidth": 358
+        },
+        "celtic": {
+          "x": 26,
+          "y": 704.8125,
+          "w": 308,
+          "h": 198,
+          "scrollWidth": 308,
+          "clientWidth": 308
+        },
+        "small": [],
+        "cards": []
+      }
+    },
+    {
+      "label": "Guía",
+      "width": 360,
+      "theme": "light",
+      "placeholders": [
+        {
+          "text": "Busca una carta, un personaje, una palabra…",
+          "size": "14px",
+          "opacity": "1",
+          "ratio": 5.478,
+          "bg": [238, 231, 214, 1]
+        }
+      ],
+      "selected": [],
+      "weights": [],
+      "zoom": {
+        "fontSize": "32px",
+        "overflow": false,
+        "doc": 360,
+        "viewport": 360,
+        "dialog": null,
+        "celtic": null,
+        "small": [],
+        "cards": [
+          {
+            "title": "La Sacerdotisa",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 153.828125
+          },
+          {
+            "title": "Caballero de Bastos",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 138.84375
+          },
+          {
+            "title": "Caballero de Copas",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 138.84375
+          },
+          {
+            "title": "Caballero de Hachas",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 138.84375
+          },
+          {
+            "title": "Caballero de Oros",
+            "scroll": 154,
+            "client": 154,
+            "wrap": "anywhere",
+            "maxTextWidth": 138.84375
+          }
+        ]
+      }
+    },
+    {
+      "label": "Tiradas",
+      "width": 360,
+      "theme": "light",
+      "placeholders": [
+        {
+          "text": "¿Qué me gustaría comprender hoy?",
+          "size": "16px",
+          "opacity": "1",
+          "ratio": 5.996,
+          "bg": [247, 241, 227, 1]
+        }
+      ],
+      "selected": [
+        {
+          "text": "Barajar en la app",
+          "textRatio": 5.008,
+          "borderRatio": 5.008,
+          "borderColor": "rgb(119, 80, 28)"
+        }
+      ],
+      "weights": [
+        {
+          "label": "Barajar en la app",
+          "fontWeight": "600",
+          "borderColor": "rgb(119, 80, 28)"
+        }
+      ],
+      "zoom": null
+    },
+    {
+      "label": "Cruz Celta",
+      "width": 360,
+      "theme": "light",
+      "placeholders": [],
+      "selected": [
+        {
+          "text": "Clásica",
+          "textRatio": 5.008,
+          "borderRatio": 5.008,
+          "borderColor": "rgb(119, 80, 28)"
+        }
+      ],
+      "zoom": {
+        "fontSize": "32px",
+        "overflow": false,
+        "doc": 360,
+        "viewport": 360,
+        "dialog": {
+          "x": 0,
+          "y": 64,
+          "w": 360,
+          "h": 736,
+          "scrollWidth": 358,
+          "clientWidth": 358
+        },
+        "celtic": {
+          "x": 26,
+          "y": 704.8125,
+          "w": 308,
+          "h": 198,
+          "scrollWidth": 308,
+          "clientWidth": 308
+        },
+        "small": [],
+        "cards": []
+      }
+    },
+    {
+      "label": "Guía",
+      "width": 430,
+      "theme": "dark",
+      "placeholders": [
+        {
+          "text": "Busca una carta, un personaje, una palabra…",
+          "size": "14px",
+          "opacity": "1",
+          "ratio": 8.095,
+          "bg": [22, 43, 35, 1]
+        }
+      ],
+      "selected": [],
+      "weights": [],
+      "zoom": {
+        "fontSize": "32px",
+        "overflow": false,
+        "doc": 430,
+        "viewport": 430,
+        "dialog": null,
+        "celtic": null,
+        "small": [],
+        "cards": [
+          {
+            "title": "La Sacerdotisa",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 163.96875
+          },
+          {
+            "title": "Caballero de Bastos",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 182.703125
+          },
+          {
+            "title": "Caballero de Copas",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 182.703125
+          },
+          {
+            "title": "Caballero de Hachas",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 182.703125
+          },
+          {
+            "title": "Caballero de Oros",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 182.703125
+          }
+        ]
+      }
+    },
+    {
+      "label": "Tiradas",
+      "width": 430,
+      "theme": "dark",
+      "placeholders": [
+        {
+          "text": "¿Qué me gustaría comprender hoy?",
+          "size": "16px",
+          "opacity": "1",
+          "ratio": 9.224,
+          "bg": [16, 31, 25, 1]
+        }
+      ],
+      "selected": [
+        {
+          "text": "Barajar en la app",
+          "textRatio": 6.046,
+          "borderRatio": 6.046,
+          "borderColor": "rgb(230, 185, 111)"
+        }
+      ],
+      "weights": [
+        {
+          "label": "Barajar en la app",
+          "fontWeight": "600",
+          "borderColor": "rgb(230, 185, 111)"
+        }
+      ],
+      "zoom": null
+    },
+    {
+      "label": "Cruz Celta",
+      "width": 430,
+      "theme": "dark",
+      "placeholders": [],
+      "selected": [
+        {
+          "text": "Clásica",
+          "textRatio": 6.046,
+          "borderRatio": 6.046,
+          "borderColor": "rgb(230, 185, 111)"
+        }
+      ],
+      "zoom": {
+        "fontSize": "32px",
+        "overflow": false,
+        "doc": 430,
+        "viewport": 430,
+        "dialog": {
+          "x": 0,
+          "y": 74.5625,
+          "w": 430,
+          "h": 857.4375,
+          "scrollWidth": 428,
+          "clientWidth": 428
+        },
+        "celtic": {
+          "x": 45,
+          "y": 662.578125,
+          "w": 340,
+          "h": 201,
+          "scrollWidth": 340,
+          "clientWidth": 340
+        },
+        "small": [],
+        "cards": []
+      }
+    },
+    {
+      "label": "Guía",
+      "width": 430,
+      "theme": "light",
+      "placeholders": [
+        {
+          "text": "Busca una carta, un personaje, una palabra…",
+          "size": "14px",
+          "opacity": "1",
+          "ratio": 5.478,
+          "bg": [238, 231, 214, 1]
+        }
+      ],
+      "selected": [],
+      "weights": [],
+      "zoom": {
+        "fontSize": "32px",
+        "overflow": false,
+        "doc": 430,
+        "viewport": 430,
+        "dialog": null,
+        "celtic": null,
+        "small": [],
+        "cards": [
+          {
+            "title": "La Sacerdotisa",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 163.96875
+          },
+          {
+            "title": "Caballero de Bastos",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 182.703125
+          },
+          {
+            "title": "Caballero de Copas",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 182.703125
+          },
+          {
+            "title": "Caballero de Hachas",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 182.703125
+          },
+          {
+            "title": "Caballero de Oros",
+            "scroll": 184,
+            "client": 184,
+            "wrap": "anywhere",
+            "maxTextWidth": 182.703125
+          }
+        ]
+      }
+    },
+    {
+      "label": "Tiradas",
+      "width": 430,
+      "theme": "light",
+      "placeholders": [
+        {
+          "text": "¿Qué me gustaría comprender hoy?",
+          "size": "16px",
+          "opacity": "1",
+          "ratio": 5.996,
+          "bg": [247, 241, 227, 1]
+        }
+      ],
+      "selected": [
+        {
+          "text": "Barajar en la app",
+          "textRatio": 5.008,
+          "borderRatio": 5.008,
+          "borderColor": "rgb(119, 80, 28)"
+        }
+      ],
+      "weights": [
+        {
+          "label": "Barajar en la app",
+          "fontWeight": "600",
+          "borderColor": "rgb(119, 80, 28)"
+        }
+      ],
+      "zoom": null
+    },
+    {
+      "label": "Cruz Celta",
+      "width": 430,
+      "theme": "light",
+      "placeholders": [],
+      "selected": [
+        {
+          "text": "Clásica",
+          "textRatio": 5.008,
+          "borderRatio": 5.008,
+          "borderColor": "rgb(119, 80, 28)"
+        }
+      ],
+      "zoom": {
+        "fontSize": "32px",
+        "overflow": false,
+        "doc": 430,
+        "viewport": 430,
+        "dialog": {
+          "x": 0,
+          "y": 74.5625,
+          "w": 430,
+          "h": 857.4375,
+          "scrollWidth": 428,
+          "clientWidth": 428
+        },
+        "celtic": {
+          "x": 45,
+          "y": 662.578125,
+          "w": 340,
+          "h": 201,
+          "scrollWidth": 340,
+          "clientWidth": 340
+        },
+        "small": [],
+        "cards": []
+      }
+    }
+  ]
+}

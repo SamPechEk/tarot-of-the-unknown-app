@@ -31,3 +31,8 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 .netlify/
+
+# Evidencia completa y sesiones locales de revisión (selección versionada en docs/impeccable)
+/evidencia/impeccable/
+.impeccable/live/
+.impeccable/config.local.json

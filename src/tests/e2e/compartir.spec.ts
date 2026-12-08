@@ -302,7 +302,7 @@ for (const width of [360, 430])
     const dialog = await abrir(page)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     expect(
-      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze())
+      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze())
         .violations,
     ).toEqual([])
     for (const b of await dialog.getByRole('button').all()) {

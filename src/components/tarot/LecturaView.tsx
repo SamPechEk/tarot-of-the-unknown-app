@@ -121,13 +121,13 @@ function LecturaContenido({
         <section className="celtic-section">
           <h3>El mapa de tu Cruz Celta</h3>
           <p className="muted">Toca una posición para ir a su carta.</p>
-          <div className="celtic-diagram" aria-label="Posiciones de la Cruz Celta">
+          <div className="celtic-diagram" role="group" aria-label="Posiciones de la Cruz Celta">
             {lectura.cartas.map((c, i) => (
               <button
                 type="button"
                 className={`celtic-pos pos-${i + 1}`}
                 key={c.cartaId}
-                aria-label={c.posicion}
+                aria-label={`${i + 1}. ${c.posicion}`}
                 onClick={() => {
                   const destino = document.getElementById(`pos-${lectura.id}-${i}`)
                   destino?.scrollIntoView({
@@ -200,6 +200,7 @@ function LecturaContenido({
       )}
       {todas && (
         <div ref={panel} tabIndex={-1}>
+          <div className="reading-status" data-reading-toast />
           <CompartirLectura lectura={lectura} />
           <PanelInterpretacion
             lectura={lectura}

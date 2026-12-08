@@ -13,7 +13,7 @@ async function manual(page: Page, posicion: number, carta: number, invertida = f
   const dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: 'Selección manual', exact: true }).click()
   await dialog.getByRole('searchbox').fill(cartas[carta].nombre)
-  await dialog.getByRole('button', { name: `Ver ${cartas[carta].nombre}`, exact: true }).click()
+  await dialog.getByRole('button', { name: new RegExp(`${cartas[carta].nombre}`) }).click()
   if (invertida) await dialog.getByRole('button', { name: 'Invertida', exact: true }).click()
   await dialog.getByRole('button', { name: 'Asignar a esta posición', exact: true }).click()
 }
@@ -59,21 +59,21 @@ for (const width of [360, 430]) {
     await expect(dialog.locator('.candidates-grid button[aria-disabled="true"]')).toHaveCount(1)
     expect(
       (
-        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
       ).violations.map((v) => v.id),
     ).toEqual([])
     await dialog.getByRole('button', { name: 'Selección manual', exact: true }).click()
     await dialog.getByRole('searchbox').fill(cartas[0].nombre)
     await bloqueada(
       page,
-      dialog.getByRole('button', { name: `Ver ${cartas[0].nombre}`, exact: true }),
+      dialog.getByRole('button', { name: new RegExp(`${cartas[0].nombre}`) }),
       true,
     )
     // Los intentos seguidos conservan un único aviso con el mismo ID.
     await page.locator('.toast').getByRole('button').click()
     expect(
       (
-        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+        await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
       ).violations.map((v) => v.id),
     ).toEqual([])
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -109,7 +109,7 @@ for (const width of [360, 430]) {
     await page.locator('.bottom-nav').getByRole('link', { name: 'Escanear' }).click()
     await page.getByRole('button', { name: 'Selección manual', exact: true }).click()
     await page.getByRole('searchbox').fill(cartas[0].nombre)
-    const individual = page.getByRole('button', { name: `Ver ${cartas[0].nombre}`, exact: true })
+    const individual = page.getByRole('button', { name: new RegExp(`${cartas[0].nombre}`) })
     await expect(individual).toBeEnabled()
     await expect(page.locator('.used-card-note')).toHaveCount(0)
     await individual.click()

@@ -1,0 +1,23 @@
+{
+  "telemetry": false,
+  "reports": {
+    "commit": true
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      ".agents/skills/impeccable/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-12-08T17:33:11.694Z",
+        "reason": "Inter es la tipografía de lectura y controles fijada expresamente por el usuario y DESIGN.md; este refinamiento conserva la identidad."
+      }
+    ]
+  }
+}

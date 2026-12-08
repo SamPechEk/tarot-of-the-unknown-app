@@ -89,7 +89,7 @@ for (const width of [360, 430])
       await expect(panel.locator('.ai-mode-description')).toHaveText(descripcionesModo.consejo)
       expect(
         (
-          await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+          await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
         ).violations.map((v) => v.id),
       ).toEqual([])
       expect(

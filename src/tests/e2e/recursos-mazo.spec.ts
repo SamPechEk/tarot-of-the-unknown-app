@@ -16,13 +16,13 @@ const extras = [...referencias.map(([f]) => f), 'gracias', 'artista'].map(
   (f) => `/images/extras/extras-${f}.jpg`,
 )
 const iconos = [
-  ['apple-touch-icon.png', 180, 'a846a96ad1d17b3e8f4e0eaa1254031e54ff421e01eba1c3dc1301c9c804f9b3'],
-  ['icon-192.png', 192, '095b33d4b97d1eeb859c71ad4f628011e7f015ee85bcc7db8beaf0a84786b3ed'],
-  ['icon-512.png', 512, '8fa7467045e93f87d9cccc4cec8d3ad4c1dad2f65e35caf31e35b298b77f45e9'],
+  ['apple-touch-icon.png', 180, '2bd4b10d14559d0c3f21267b1409c97bd28957eac7dc0cec032d7bb82d47b40d'],
+  ['icon-192.png', 192, 'e37b4046eb5b15c47d756152814c3f5e160083bcc9162c34fdbafc3b7d36b219'],
+  ['icon-512.png', 512, '6bd2c092dfc7ddfe2e2267f25003a0a645274ae4339ccb7e9a825c64969ae4f3'],
   [
     'icon-maskable-512.png',
     512,
-    'afd7e588e190dd74c7e7fa978c3818d8ba55358ecd9aeb1cb290bea61621af1c',
+    'f46570f0a68e9585a1c2e22059145d08b79cdab7fab499d917eb143d696eaa09',
   ],
 ] as const
 const recursos = [
@@ -158,7 +158,10 @@ for (const width of [360, 430])
       referencias.map(([, t]) => t),
     )
     for (const [i, [f, t]] of referencias.entries()) {
-      const boton = page.getByRole('button', { name: `Ampliar ${t}`, exact: true })
+      const boton = page.getByRole('button', {
+        name: `Ampliar ${t} Toca para ampliar`,
+        exact: true,
+      })
       await boton.scrollIntoViewIfNeeded()
       const antes = await page.evaluate(() => scrollY)
       await boton.click()
@@ -176,8 +179,11 @@ for (const width of [360, 430])
       )
       if (i === 0) {
         expect(
-          (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze())
-            .violations,
+          (
+            await new AxeBuilder({ page })
+              .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+              .analyze()
+          ).violations,
         ).toEqual([])
         await page.screenshot({ path: info.outputPath(`visor-${width}.png`) })
         await page.getByRole('button', { name: 'Ampliar imagen', exact: true }).click()
@@ -203,13 +209,17 @@ test('Créditos muestra las dos tarjetas adicionales con el mismo visor y sitio 
 }) => {
   await page.goto('/creditos')
   for (const titulo of ['Agradecimiento a la comunidad', 'Sobre el artista: Chris Smith']) {
-    await page.getByRole('button', { name: `Ampliar ${titulo}`, exact: true }).click()
+    await page
+      .getByRole('button', { name: `Ampliar ${titulo} Toca para ampliar`, exact: true })
+      .click()
     await imagenLista(page)
     await page
       .getByRole('dialog', { name: titulo, exact: true })
       .getByRole('button', { name: 'Cerrar', exact: true })
       .click()
-    await expect(page.getByRole('button', { name: `Ampliar ${titulo}`, exact: true })).toBeFocused()
+    await expect(
+      page.getByRole('button', { name: `Ampliar ${titulo} Toca para ampliar`, exact: true }),
+    ).toBeFocused()
   }
   await expect(
     page.getByRole('link', { name: 'Sitio de Chris Smith en Quarter Press', exact: true }),
@@ -239,16 +249,16 @@ test('primera visita precarga los 15 recursos; reverso y ocho tarjetas funcionan
         .first()
         .evaluate((i) => (i as HTMLImageElement).naturalWidth),
     )
-    .toBe(480)
+    .toBe(800)
   await page.goto('/aprende#referencia-rapida')
   for (const [, t] of referencias) {
-    await page.getByRole('button', { name: `Ampliar ${t}`, exact: true }).click()
+    await page.getByRole('button', { name: `Ampliar ${t} Toca para ampliar`, exact: true }).click()
     await imagenLista(page)
     await page.getByRole('button', { name: 'Cerrar', exact: true }).click()
   }
   await page.goto('/creditos')
   for (const t of ['Agradecimiento a la comunidad', 'Sobre el artista: Chris Smith']) {
-    await page.getByRole('button', { name: `Ampliar ${t}`, exact: true }).click()
+    await page.getByRole('button', { name: `Ampliar ${t} Toca para ampliar`, exact: true }).click()
     await imagenLista(page)
     await page.getByRole('button', { name: 'Cerrar', exact: true }).click()
   }
@@ -259,7 +269,7 @@ test.describe('error de imagen', () => {
   test('el visor permite reintentar y cerrar si una foto no carga', async ({ page }) => {
     await page.route('**/images/extras/extras-copas.jpg', (route) => route.abort())
     await page.goto('/aprende')
-    await page.getByRole('button', { name: 'Ampliar Copas', exact: true }).click()
+    await page.getByRole('button', { name: 'Ampliar Copas Toca para ampliar', exact: true }).click()
     await expect(
       page.getByText('No pudimos abrir esta imagen. Puedes intentarlo otra vez.', { exact: true }),
     ).toBeVisible()
@@ -267,6 +277,8 @@ test.describe('error de imagen', () => {
     await page.getByRole('button', { name: 'Reintentar', exact: true }).click()
     await imagenLista(page)
     await page.getByRole('button', { name: 'Cerrar', exact: true }).click()
-    await expect(page.getByRole('button', { name: 'Ampliar Copas', exact: true })).toBeFocused()
+    await expect(
+      page.getByRole('button', { name: 'Ampliar Copas Toca para ampliar', exact: true }),
+    ).toBeFocused()
   })
 })

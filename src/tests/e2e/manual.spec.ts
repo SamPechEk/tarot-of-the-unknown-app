@@ -125,7 +125,7 @@ for (const width of [360, 430])
         )
       expect(pequenos).toEqual([])
       const axe = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze()
       expect(
         axe.violations.map((v) => ({ id: v.id, nodos: v.nodes.map((n) => n.target) })),
@@ -243,7 +243,7 @@ test('Manual: contraste de los pasos con pantallas reales de Inicio, Guía, Tira
   await expect(page.getByRole('button', { name: 'Otro mazo (IA)', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Selección manual', exact: true }).click()
   await page.getByRole('searchbox').fill('El Loco')
-  await page.getByRole('button', { name: 'Ver El Loco', exact: true }).click()
+  await page.getByRole('button', { name: new RegExp('El Loco') }).click()
   await page.getByRole('button', { name: 'Confirmar e interpretar', exact: true }).click()
   await page.goto('/historial')
   await expect(page.getByRole('heading', { name: 'Carta escaneada', exact: true })).toBeVisible()

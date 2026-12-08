@@ -13,7 +13,7 @@ async function elegir(page: Page, i: number, abierta = false) {
   const dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: 'Selección manual', exact: true }).click()
   await dialog.getByRole('searchbox').fill(cartas[i].nombre)
-  await dialog.getByRole('button', { name: `Ver ${cartas[i].nombre}`, exact: true }).click()
+  await dialog.getByRole('button', { name: new RegExp(`${cartas[i].nombre}`) }).click()
   await dialog.getByRole('button', { name: 'Asignar a esta posición', exact: true }).click()
 }
 for (const fisico of [false, true])
@@ -289,7 +289,7 @@ test('cámara automática: guía, estabilidad, vista previa, reintento, foco sua
   await expect(page.locator('.candidates-grid button')).toHaveCount(3)
   expect(
     (
-      await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+      await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
     ).violations.map((v) => v.id),
   ).toEqual([])
   await page.screenshot({ path: 'test-results/scanner-candidatas-360.png', fullPage: true })
@@ -374,7 +374,7 @@ test('reconoce ángulo, poca luz e invertida; una corrección personal mejora el
   await expect(page.locator('.candidates-grid button').first()).toContainText(cartas[0].nombre)
   await page.getByRole('button', { name: 'Prefiero elegir mi carta', exact: true }).click()
   await page.getByRole('searchbox').fill(cartas[1].nombre)
-  await page.getByRole('button', { name: `Ver ${cartas[1].nombre}`, exact: true }).click()
+  await page.getByRole('button', { name: new RegExp(`${cartas[1].nombre}`) }).click()
   await page.getByRole('button', { name: 'Confirmar e interpretar', exact: true }).click()
   const personal = await page.evaluate(() =>
     JSON.parse(localStorage.getItem('totu:v1:scanner-personales') || '[]'),

@@ -32,11 +32,11 @@
 .manual-lead {
   max-width: 490px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--text-body);
 }
 .manual-edition {
   color: var(--accent);
-  font-size: 0.7rem;
+  font-size: var(--text-label);
   margin-top: 24px;
 }
 .manual-tools {
@@ -47,7 +47,7 @@
   margin-top: 28px;
 }
 .manual-tools .button {
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 .manual-cover-cards {
   position: relative;
@@ -92,7 +92,7 @@
 .manual-map > p:not(.eyebrow) {
   color: var(--muted);
   max-width: 620px;
-  font-size: 0.85rem;
+  font-size: var(--text-body);
 }
 .manual-map ol {
   display: grid;
@@ -112,7 +112,7 @@
   gap: 14px;
   min-height: 62px;
   padding: 10px 2px;
-  font-size: 0.85rem;
+  font-size: var(--text-label);
 }
 .manual-map a > span:first-child {
   color: var(--accent);
@@ -129,6 +129,7 @@
 }
 .manual-chapters {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
   margin-top: 48px;
 }
@@ -151,6 +152,7 @@
   box-shadow: 0 4px 12px #0003;
 }
 .manual-chapter-header figcaption {
+  overflow-wrap: anywhere;
   font: italic 1rem/1.3 var(--font-display);
   color: var(--accent);
   text-align: center;
@@ -169,7 +171,7 @@
 .manual-prose {
   max-width: 700px;
   margin: auto;
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   line-height: 1.85;
   overflow-wrap: break-word;
 }
@@ -242,7 +244,7 @@
 }
 .manual-celtic figcaption {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--text-label);
   text-align: center;
 }
 .manual-celtic .celtic-pos {
@@ -269,7 +271,7 @@
 .manual table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: var(--text-label);
   table-layout: fixed;
 }
 .manual caption {
@@ -300,7 +302,7 @@
   gap: 8px;
   min-height: 44px;
   margin-top: 26px;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--accent);
 }
 .manual-colophon {
@@ -345,7 +347,7 @@
     font-size: 1rem;
   }
   .manual-lead {
-    font-size: 0.9rem;
+    font-size: var(--text-body);
   }
   .manual-tools {
     align-items: stretch;
@@ -373,7 +375,7 @@
     margin: 10px 0;
   }
   .manual-chapter-header .eyebrow {
-    font-size: 0.55rem;
+    font-size: var(--text-eyebrow);
     letter-spacing: 0.09em;
   }
   .manual-thread {
@@ -383,7 +385,7 @@
     font-size: 0.9rem;
   }
   .manual-prose {
-    font-size: 0.86rem;
+    font-size: var(--text-body);
     line-height: 1.8;
   }
   .manual-prose h3 {

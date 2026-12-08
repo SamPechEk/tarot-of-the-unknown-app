@@ -57,11 +57,7 @@ export default function HistorialPage({ onFicha }: { onFicha: (c: Carta) => void
           <div className="history-list">
             {lecturas.map((l) => (
               <article className="history-card" key={l.id}>
-                <button
-                  className="history-open"
-                  onClick={() => setAbierta(l)}
-                  aria-label={`Reabrir ${tituloLectura(l)} del ${new Date(l.fechaISO).toLocaleDateString('es-MX')}`}
-                >
+                <button className="history-open" onClick={() => setAbierta(l)}>
                   <div className="history-thumbs">
                     {l.cartas.slice(0, 3).map((c) => (
                       <img
