@@ -1,0 +1,68 @@
+
+Running 42 tests using 2 workers
+
+(node:250483) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:250484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium-360] › src/tests/e2e/mobile.spec.ts:16:1 › móvil: rutas, tacto, inputs, resize, áreas seguras y reducción de movimiento (9.4s)
+  ✓   2 [chromium-390] › src/tests/e2e/mobile.spec.ts:16:1 › móvil: rutas, tacto, inputs, resize, áreas seguras y reducción de movimiento (9.4s)
+  ✓   4 [chromium-390] › src/tests/e2e/mobile.spec.ts:100:1 › móvil: instalación ligera, mazo reanudable completo y modo avión (14.3s)
+  ✓   3 [chromium-360] › src/tests/e2e/mobile.spec.ts:100:1 › móvil: instalación ligera, mazo reanudable completo y modo avión (14.4s)
+  ✓   6 [chromium-360] › src/tests/e2e/mobile.spec.ts:144:1 › móvil: permiso explícito, cámara denegada y alternativa de galería (2.1s)
+  ✓   5 [chromium-390] › src/tests/e2e/mobile.spec.ts:144:1 › móvil: permiso explícito, cámara denegada y alternativa de galería (2.1s)
+  ✓   8 [chromium-390] › src/tests/e2e/mobile.spec.ts:172:1 › móvil: cámara con stream controlado captura, interpreta y limpia las pistas (3.8s)
+  ✓   7 [chromium-360] › src/tests/e2e/mobile.spec.ts:172:1 › móvil: cámara con stream controlado captura, interpreta y limpia las pistas (4.6s)
+  ✓   9 [chromium-390] › src/tests/e2e/mobile.spec.ts:232:1 › móvil: metadatos iOS, splash por tamaño e iconos Android (837ms)
+  ✓  10 [chromium-360] › src/tests/e2e/mobile.spec.ts:232:1 › móvil: metadatos iOS, splash por tamaño e iconos Android (1.2s)
+  ✓  11 [chromium-390] › src/tests/e2e/mobile.spec.ts:257:1 › móvil: migra las cartas del precache anterior sin perderlas al actualizar (1.5s)
+  ✓  12 [chromium-360] › src/tests/e2e/mobile.spec.ts:257:1 › móvil: migra las cartas del precache anterior sin perderlas al actualizar (1.3s)
+  ✓  13 [chromium-390] › src/tests/e2e/mobile.spec.ts:288:1 › móvil: descarga pausada en segundo plano y reanudada sin volver a bajar lo guardado (10.3s)
+(node:251480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [chromium-360] › src/tests/e2e/mobile.spec.ts:288:1 › móvil: descarga pausada en segundo plano y reanudada sin volver a bajar lo guardado (10.2s)
+(node:251524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  ✓  15 [chromium-430] › src/tests/e2e/mobile.spec.ts:16:1 › móvil: rutas, tacto, inputs, resize, áreas seguras y reducción de movimiento (8.6s)
+  ✓  16 [webkit-360] › src/tests/e2e/mobile.spec.ts:16:1 › móvil: rutas, tacto, inputs, resize, áreas seguras y reducción de movimiento (19.2s)
+  ✓  17 [chromium-430] › src/tests/e2e/mobile.spec.ts:100:1 › móvil: instalación ligera, mazo reanudable completo y modo avión (13.0s)
+  ✓  19 [chromium-430] › src/tests/e2e/mobile.spec.ts:144:1 › móvil: permiso explícito, cámara denegada y alternativa de galería (1.5s)
+  ✓  20 [chromium-430] › src/tests/e2e/mobile.spec.ts:172:1 › móvil: cámara con stream controlado captura, interpreta y limpia las pistas (3.0s)
+  ✓  21 [chromium-430] › src/tests/e2e/mobile.spec.ts:232:1 › móvil: metadatos iOS, splash por tamaño e iconos Android (905ms)
+  ✓  22 [chromium-430] › src/tests/e2e/mobile.spec.ts:257:1 › móvil: migra las cartas del precache anterior sin perderlas al actualizar (1.0s)
+  ✓  23 [chromium-430] › src/tests/e2e/mobile.spec.ts:288:1 › móvil: descarga pausada en segundo plano y reanudada sin volver a bajar lo guardado (10.7s)
+  ✓  18 [webkit-360] › src/tests/e2e/mobile.spec.ts:100:1 › móvil: instalación ligera, mazo reanudable completo y modo avión (18.7s)
+(node:252285) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  ✓  24 [webkit-360] › src/tests/e2e/mobile.spec.ts:144:1 › móvil: permiso explícito, cámara denegada y alternativa de galería (3.7s)
+  -  26 [webkit-360] › src/tests/e2e/mobile.spec.ts:172:1 › móvil: cámara con stream controlado captura, interpreta y limpia las pistas
+  ✓  27 [webkit-360] › src/tests/e2e/mobile.spec.ts:232:1 › móvil: metadatos iOS, splash por tamaño e iconos Android (1.2s)
+  ✓  28 [webkit-360] › src/tests/e2e/mobile.spec.ts:257:1 › móvil: migra las cartas del precache anterior sin perderlas al actualizar (2.4s)
+  ✓  29 [webkit-360] › src/tests/e2e/mobile.spec.ts:288:1 › móvil: descarga pausada en segundo plano y reanudada sin volver a bajar lo guardado (15.9s)
+(node:252818) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  ✓  25 [webkit-390] › src/tests/e2e/mobile.spec.ts:16:1 › móvil: rutas, tacto, inputs, resize, áreas seguras y reducción de movimiento (25.0s)
+  ✓  31 [webkit-390] › src/tests/e2e/mobile.spec.ts:100:1 › móvil: instalación ligera, mazo reanudable completo y modo avión (19.6s)
+  ✓  32 [webkit-390] › src/tests/e2e/mobile.spec.ts:144:1 › móvil: permiso explícito, cámara denegada y alternativa de galería (4.8s)
+  -  33 [webkit-390] › src/tests/e2e/mobile.spec.ts:172:1 › móvil: cámara con stream controlado captura, interpreta y limpia las pistas
+  ✓  30 [webkit-430] › src/tests/e2e/mobile.spec.ts:16:1 › móvil: rutas, tacto, inputs, resize, áreas seguras y reducción de movimiento (26.6s)
+  ✓  34 [webkit-390] › src/tests/e2e/mobile.spec.ts:232:1 › móvil: metadatos iOS, splash por tamaño e iconos Android (1.2s)
+  ✓  36 [webkit-390] › src/tests/e2e/mobile.spec.ts:257:1 › móvil: migra las cartas del precache anterior sin perderlas al actualizar (1.5s)
+  ✓  37 [webkit-390] › src/tests/e2e/mobile.spec.ts:288:1 › móvil: descarga pausada en segundo plano y reanudada sin volver a bajar lo guardado (17.1s)
+  ✓  35 [webkit-430] › src/tests/e2e/mobile.spec.ts:100:1 › móvil: instalación ligera, mazo reanudable completo y modo avión (22.3s)
+  ✓  38 [webkit-430] › src/tests/e2e/mobile.spec.ts:144:1 › móvil: permiso explícito, cámara denegada y alternativa de galería (4.8s)
+  -  39 [webkit-430] › src/tests/e2e/mobile.spec.ts:172:1 › móvil: cámara con stream controlado captura, interpreta y limpia las pistas
+  ✓  40 [webkit-430] › src/tests/e2e/mobile.spec.ts:232:1 › móvil: metadatos iOS, splash por tamaño e iconos Android (1.2s)
+  ✓  41 [webkit-430] › src/tests/e2e/mobile.spec.ts:257:1 › móvil: migra las cartas del precache anterior sin perderlas al actualizar (1.2s)
+  ✓  42 [webkit-430] › src/tests/e2e/mobile.spec.ts:288:1 › móvil: descarga pausada en segundo plano y reanudada sin volver a bajar lo guardado (15.7s)
+
+  3 skipped
+  39 passed (3.0m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

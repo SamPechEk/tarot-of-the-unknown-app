@@ -1,0 +1,13 @@
+[
+  {
+    "antipattern": "bounce-easing",
+    "name": "Bounce or elastic easing",
+    "description": "Bounce and elastic easing feel dated and tacky. Real objects decelerate smoothly — use exponential easing (ease-out-quart/quint/expo) instead.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "/workspace/tarot-of-the-unknown-app/src/components/effects/efectos.css",
+    "line": 242,
+    "snippet": "cubic-bezier(0.2, 1.6, 0.4, 1)",
+    "advisory": true
+  }
+]

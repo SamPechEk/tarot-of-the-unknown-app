@@ -1,0 +1,38 @@
+{
+  "baseline": "11e4bc9",
+  "antes": {
+    "bytes": 1705667,
+    "gzip": 358152
+  },
+  "despues": {
+    "bytes": 1710852,
+    "gzip": 360112
+  },
+  "files": [
+    {
+      "file": "assets/index-BqmnltpE.js",
+      "bytes": 435303,
+      "gzip": 131580
+    },
+    {
+      "file": "assets/index-C-QCBjYH.css",
+      "bytes": 84096,
+      "gzip": 17815
+    },
+    {
+      "file": "assets/scanner.worker-DsCayCoh.js",
+      "bytes": 1159467,
+      "gzip": 199837
+    },
+    {
+      "file": "assets/workbox-window.prod.es5-Bd17z0YL.js",
+      "bytes": 5653,
+      "gzip": 2199
+    },
+    {
+      "file": "sw.js",
+      "bytes": 26333,
+      "gzip": 8681
+    }
+  ]
+}

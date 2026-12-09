@@ -1,0 +1,145 @@
+{
+  "method": "Chromium headless, host sin otras suites; 120 intervalos RAF con CPU 4x. No certifica GPU, Android físico ni batería.",
+  "results": [
+    {
+      "reduced": false,
+      "width": 430,
+      "height": 900,
+      "DPR": 2,
+      "cpuSlowdown": 4,
+      "frames": 120,
+      "meanMs": 16.666666666666668,
+      "p95Ms": 16.799999999999272,
+      "fps": 59.99999999999999,
+      "canvasWidth": 430,
+      "storage": {
+        "caches": [
+          {
+            "name": "totu-cartas-v1",
+            "entries": 78,
+            "bytes": 4630499
+          },
+          {
+            "name": "workbox-precache-v2-http://localhost:4174/",
+            "entries": 20,
+            "bytes": 2924646
+          }
+        ],
+        "estimate": {
+          "quota": 10746385616,
+          "usage": 8967376,
+          "usageDetails": {
+            "caches": 8801779,
+            "indexedDB": 139264,
+            "serviceWorkerRegistrations": 26333
+          }
+        }
+      }
+    },
+    {
+      "reduced": true,
+      "width": 430,
+      "height": 900,
+      "DPR": 2,
+      "cpuSlowdown": 4,
+      "frames": 120,
+      "meanMs": 16.66583333333333,
+      "p95Ms": 16.700000000000728,
+      "fps": 60.00300015000751,
+      "canvasWidth": 430,
+      "storage": {
+        "caches": [
+          {
+            "name": "totu-cartas-v1",
+            "entries": 78,
+            "bytes": 4630499
+          },
+          {
+            "name": "workbox-precache-v2-http://localhost:4174/",
+            "entries": 20,
+            "bytes": 2924646
+          }
+        ],
+        "estimate": {
+          "quota": 10746385616,
+          "usage": 8967376,
+          "usageDetails": {
+            "caches": 8801779,
+            "indexedDB": 139264,
+            "serviceWorkerRegistrations": 26333
+          }
+        }
+      }
+    },
+    {
+      "reduced": false,
+      "width": 430,
+      "height": 900,
+      "DPR": 3,
+      "cpuSlowdown": 4,
+      "frames": 120,
+      "meanMs": 16.666666666666668,
+      "p95Ms": 16.700000000000728,
+      "fps": 59.99999999999999,
+      "canvasWidth": 430,
+      "storage": {
+        "caches": [
+          {
+            "name": "totu-cartas-v1",
+            "entries": 78,
+            "bytes": 4630499
+          },
+          {
+            "name": "workbox-precache-v2-http://localhost:4174/",
+            "entries": 20,
+            "bytes": 2924646
+          }
+        ],
+        "estimate": {
+          "quota": 10746385616,
+          "usage": 8967376,
+          "usageDetails": {
+            "caches": 8801779,
+            "indexedDB": 139264,
+            "serviceWorkerRegistrations": 26333
+          }
+        }
+      }
+    },
+    {
+      "reduced": true,
+      "width": 430,
+      "height": 900,
+      "DPR": 3,
+      "cpuSlowdown": 4,
+      "frames": 120,
+      "meanMs": 16.66583333333333,
+      "p95Ms": 16.700000000000728,
+      "fps": 60.00300015000751,
+      "canvasWidth": 430,
+      "storage": {
+        "caches": [
+          {
+            "name": "totu-cartas-v1",
+            "entries": 78,
+            "bytes": 4630499
+          },
+          {
+            "name": "workbox-precache-v2-http://localhost:4174/",
+            "entries": 20,
+            "bytes": 2924646
+          }
+        ],
+        "estimate": {
+          "quota": 10746385616,
+          "usage": 8967376,
+          "usageDetails": {
+            "caches": 8801779,
+            "indexedDB": 139264,
+            "serviceWorkerRegistrations": 26333
+          }
+        }
+      }
+    }
+  ]
+}

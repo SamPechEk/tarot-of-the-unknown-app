@@ -1,0 +1,78 @@
+{
+  "reducedMotion": false,
+  "viewport": {
+    "width": 390,
+    "height": 900
+  },
+  "region": ".daily-card-wrap",
+  "clip": {
+    "x": 88.78450775146484,
+    "y": 160.2241668701172,
+    "width": 212.43097686767578,
+    "height": 337.70790100097656
+  },
+  "durationMs": 950,
+  "method": "Playwright: transiciones y brillo pausados juntos en tiempos explícitos. Sustituye al capturador de la skill que no inicia Chromium por su sandbox.",
+  "records": [
+    {
+      "file": "paso-0.png",
+      "timeMs": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "front": "hidden",
+      "back": "visible",
+      "running": 5
+    },
+    {
+      "file": "paso-1.png",
+      "timeMs": 95,
+      "transform": "matrix3d(0.995805, 0, -0.0915016, 0, 0, 1, 0, 0, 0.0915016, 0, 0.995805, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "visible",
+      "running": 5
+    },
+    {
+      "file": "paso-2.png",
+      "timeMs": 260,
+      "transform": "matrix3d(0.847335, 0, -0.531059, 0, 0, 1, 0, 0, 0.531059, 0, 0.847335, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "visible",
+      "running": 5
+    },
+    {
+      "file": "paso-3.png",
+      "timeMs": 475,
+      "transform": "matrix3d(0.0174524, 0, -0.999848, 0, 0, 1, 0, 0, 0.999848, 0, 0.0174524, 0, 0, 0, 0, 1)",
+      "front": "hidden",
+      "back": "visible",
+      "running": 5
+    },
+    {
+      "file": "paso-4.png",
+      "timeMs": 650,
+      "transform": "matrix3d(-0.545864, 0, -0.837874, 0, 0, 1, 0, 0, 0.837874, 0, -0.545864, 0, 0, 0, 0, 1)",
+      "front": "visible",
+      "back": "hidden",
+      "running": 5
+    },
+    {
+      "file": "paso-5.png",
+      "timeMs": 950,
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+      "front": "visible",
+      "back": "hidden",
+      "running": 5
+    },
+    {
+      "file": "paso-6.png",
+      "timeMs": 1150,
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+      "front": "visible",
+      "back": "hidden",
+      "running": 4
+    }
+  ],
+  "limitations": [
+    "Inspección de fases, no video de fluidez en tiempo real",
+    "Sin Android/iPhone físicos"
+  ]
+}

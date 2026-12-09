@@ -1,0 +1,44 @@
+{
+  "build": "pasa",
+  "lint": "pasa",
+  "formato": "pasa",
+  "secretos": "pasa",
+  "unitarias": {
+    "aprobadas": 99,
+    "archivos": 12
+  },
+  "e2e": {
+    "casosDistintosAprobados": 104,
+    "omitidas": 1,
+    "primeraEjecucion": {
+      "aprobadas": 103,
+      "fallidas": 1,
+      "omitidas": 1
+    },
+    "correccion": "La prueba antigua exigía 0.8s; el usuario pide 900–1000ms y se actualizó a0.95s.",
+    "repeticionDelCasoActualizado": {
+      "aprobadas": 1
+    }
+  },
+  "matrizMovil": {
+    "aprobadas": 39,
+    "omitidas": 3,
+    "motores": [
+      "Chromium",
+      "WebKit WPE"
+    ],
+    "anchos": [
+      360,
+      390,
+      430
+    ],
+    "motivoOmision": "Cámara simulada por canvas.captureStream bloqueada en WebKit WPE de Linux; hardware pendiente."
+  },
+  "revisionMovimiento": "ship, solo evidencia visual y fases a390px",
+  "detector": {
+    "asesoras": 1,
+    "motivo": "Rebote suave solicitado explícitamente por el usuario."
+  },
+  "public": "Ningún cambio ni archivo nuevo",
+  "hardware": "FPS, cámara e instalación en teléfonos físicos no certificados"
+}

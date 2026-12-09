@@ -1,0 +1,40 @@
+{
+  "reducedMotion": true,
+  "viewport": {
+    "width": 390,
+    "height": 900
+  },
+  "method": "Cruz Celta real; animaciones de entrada pausadas al mismo tiempo de la secuencia.",
+  "records": [
+    {
+      "file": "reparto-0.png",
+      "timeMs": 0,
+      "cards": []
+    },
+    {
+      "file": "reparto-1.png",
+      "timeMs": 120,
+      "cards": []
+    },
+    {
+      "file": "reparto-2.png",
+      "timeMs": 300,
+      "cards": []
+    },
+    {
+      "file": "reparto-3.png",
+      "timeMs": 650,
+      "cards": []
+    },
+    {
+      "file": "reparto-4.png",
+      "timeMs": 1000,
+      "cards": []
+    },
+    {
+      "file": "reparto-5.png",
+      "timeMs": 1450,
+      "cards": []
+    }
+  ]
+}

@@ -2,37 +2,90 @@
   isolation: isolate;
 }
 .forest-atmosphere {
+  --forest-firefly: #efbd62;
+  --forest-leaf: #c57b3c;
+  --forest-far: #426346;
+  --forest-mid: #102b1d;
+  --forest-near: #06170e;
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   overflow: clip;
+  background: radial-gradient(ellipse at 50% 55%, transparent 25%, #153a2538 80%);
 }
 .forest-atmosphere canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
+.forest-trees {
+  position: absolute;
+  inset: 0;
+}
+.forest-layer {
+  position: absolute;
+  inset: -4% -4% -3%;
+  width: 108%;
+  height: 107%;
+  mask-image: linear-gradient(90deg, #000 12%, #0009 30%, #0003 50%, #0009 70%, #000 88%);
+}
+.forest-layer--lejano {
+  fill: var(--forest-far);
+  opacity: 0.5;
+  transform: translate3d(0, calc(var(--forest-scroll, 0px) * 0.25), 0);
+}
+.forest-layer--medio {
+  fill: var(--forest-mid);
+  opacity: 0.8;
+  transform: translate3d(0, calc(var(--forest-scroll, 0px) * 0.55), 0);
+}
+.forest-layer--cercano {
+  fill: var(--forest-near);
+  opacity: 0.95;
+  transform: translate3d(0, var(--forest-scroll, 0px), 0);
+}
 .forest-mist {
   position: absolute;
-  inset: -5%;
+  inset: -10%;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse at 15% 80%, #d99a3d09, transparent 55%),
-    radial-gradient(ellipse at 85% 20%, #f7f1e306, transparent 55%);
-  animation: forest-drift 24s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 15% 74%, #abc49638, transparent 52%),
+    radial-gradient(ellipse at 80% 35%, #d99a3d2e, transparent 55%);
+  animation: forest-drift 18s ease-in-out infinite alternate;
+}
+.forest-mist--front {
+  background:
+    radial-gradient(ellipse at 85% 84%, #e9dbc12e, transparent 54%),
+    radial-gradient(ellipse at 8% 30%, #a5b89b29, transparent 48%);
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
 }
 .forest-atmosphere::after {
   content: '';
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 90px #101f1926;
+  background: radial-gradient(ellipse at 50% 45%, transparent 35%, #07160b80 100%);
 }
 [data-theme='light'] .forest-atmosphere {
-  opacity: 0.5;
+  --forest-firefly: #9b631e;
+  --forest-leaf: #9d4f30;
+  --forest-far: #b5c5a4;
+  --forest-mid: #a9bc97;
+  --forest-near: #9db58c;
+  opacity: 0.92;
+  background: radial-gradient(ellipse at 50% 40%, transparent 30%, #8caa7430 100%);
+}
+[data-theme='light'] .forest-atmosphere::after {
+  background: radial-gradient(ellipse at 50% 45%, transparent 35%, #69894a29 100%);
 }
 @keyframes forest-drift {
+  from {
+    transform: translate3d(-2%, 0, 0);
+  }
   to {
-    transform: translate3d(2%, -2%, 0);
-    opacity: 0.5;
+    transform: translate3d(3%, -3%, 0);
   }
 }
 @keyframes forest-arrive {
@@ -54,20 +107,22 @@
   }
 }
 @keyframes forest-breathe {
-  from {
-    opacity: 0.45;
-    transform: scale(0.96);
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
   }
-  to {
+  50% {
     opacity: 1;
-    transform: scale(1.03);
+    transform: scale(1.06);
   }
 }
 .daily-card-wrap {
   animation: forest-arrive 620ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .daily-stage::before {
-  animation: forest-breathe 7s ease-in-out infinite alternate;
+  background: radial-gradient(ellipse, #d99a3d55, transparent 70%);
+  animation: forest-breathe 4s ease-in-out infinite;
 }
 .daily-reading .daily-name {
   animation: forest-words 420ms 180ms backwards;
@@ -76,6 +131,7 @@
   animation: forest-words 420ms 320ms backwards;
 }
 .card-flipper {
+  transition-duration: 950ms;
   transition-timing-function: linear(
     0,
     0.035 12%,
@@ -103,7 +159,7 @@
     transform: translateX(-35%);
   }
   45% {
-    opacity: 0.5;
+    opacity: 0.7;
   }
   85% {
     opacity: 0;
@@ -111,17 +167,36 @@
   }
 }
 .card-flipper.revealed .card-back::after {
-  animation: forest-sheen 650ms;
+  animation: forest-sheen 900ms;
 }
 .gallery-image,
 .history-thumbs {
-  transition: transform 180ms ease-out;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
   transform-origin: center;
+  animation: forest-idle 5s ease-in-out infinite;
+}
+@keyframes forest-idle {
+  0%,
+  100% {
+    rotate: -1.4deg;
+  }
+  50% {
+    rotate: 1.4deg;
+  }
+}
+[data-fx-active] {
+  animation-play-state: paused !important;
+}
+.gallery-card:nth-child(3n) .gallery-image {
+  animation-delay: -1.7s;
+}
+.gallery-card:nth-child(3n + 1) .gallery-image {
+  animation-delay: -3.2s;
 }
 .forest-mote {
   position: fixed;
-  width: 3px;
-  height: 3px;
+  width: var(--mote-size, 5px);
+  height: var(--mote-size, 5px);
   border-radius: 50%;
   background: #d99a3d;
   pointer-events: none;
@@ -130,14 +205,17 @@
 }
 @keyframes forest-frame {
   from {
-    opacity: 0.55;
+    opacity: 0.35;
+    transform: scale(0.96);
   }
   to {
     opacity: 1;
+    transform: scale(1.08);
   }
 }
 .camera-viewport.on .camera-frame i {
-  animation: forest-frame 1200ms ease-in-out infinite alternate;
+  border-width: 3px;
+  animation: forest-frame 900ms ease-in-out infinite alternate;
 }
 .capture-progress {
   grid-template-columns: 44px minmax(0, 1fr);
@@ -153,23 +231,24 @@
 .capture-ring circle {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 3;
 }
 .capture-ring circle:last-child {
-  stroke-width: 3;
+  stroke-width: 5;
   transition: stroke-dashoffset 200ms linear;
 }
-@media (hover: hover) {
-  .button:not(:disabled):hover {
-    transition:
-      background-color 140ms,
-      box-shadow 140ms;
-  }
+.button:not(:disabled) {
+  transition:
+    transform 260ms cubic-bezier(0.2, 1.6, 0.4, 1),
+    background-color 140ms,
+    box-shadow 140ms;
 }
 .button:not(:disabled):active {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(1px) scale(0.96);
 }
 [data-effects-paused] *,
+[data-effects-paused] *::before,
+[data-effects-paused] *::after,
 [data-fx-offscreen],
 [data-fx-offscreen] *,
 [data-fx-offscreen]::before {
@@ -190,6 +269,7 @@
   .history-thumbs,
   .button:active {
     transform: none !important;
+    rotate: none !important;
   }
 }
 @media print {
@@ -207,9 +287,9 @@
   inset: 0;
   border-radius: 8px;
   pointer-events: none;
-  background: #d99a3d;
+  background: radial-gradient(ellipse, #d99a3d55 15%, #d99a3d 100%);
   opacity: 0;
-  animation: forest-complete 480ms ease-out;
+  animation: forest-complete 900ms ease-out;
 }
 @keyframes forest-complete {
   0%,
@@ -217,7 +297,7 @@
     opacity: 0;
   }
   25% {
-    opacity: 0.07;
+    opacity: 0.3;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -233,4 +313,13 @@
 }
 [data-ambient-paused] .forest-mist {
   animation-play-state: paused;
+}
+
+[data-ambient-paused] .forest-mist--front {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forest-layer {
+    transform: none !important;
+  }
 }

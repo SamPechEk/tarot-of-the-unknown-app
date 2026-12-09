@@ -63,7 +63,7 @@ html {
 /* Respaldo para WebKit sin composición 3D: cambia las caras en la pausa del giro. */
 .card-front,
 .card-back {
-  transition: visibility 0s 400ms;
+  transition: visibility 0s 500ms;
 }
 .card-front {
   visibility: hidden;

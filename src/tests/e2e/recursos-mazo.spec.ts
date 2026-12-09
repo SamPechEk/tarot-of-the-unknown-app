@@ -107,7 +107,7 @@ test('reverso real en Inicio y tiradas digitales sin alterar el giro ni exponer 
   await expect(diario.locator('.card-front')).toHaveAttribute('aria-hidden', 'true')
   expect(
     await diario.locator('.card-flipper').evaluate((el) => getComputedStyle(el).transitionDuration),
-  ).toBe('0.8s')
+  ).toBe('0.95s')
   await diario.getByRole('button', { name: 'Revelar carta', exact: true }).click()
   await expect(diario.locator('.card-front')).toHaveAttribute('aria-hidden', 'false')
   await expect(diario.locator('.card-flipper')).toHaveClass(/revealed/)

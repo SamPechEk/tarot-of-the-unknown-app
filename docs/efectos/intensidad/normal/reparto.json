@@ -1,0 +1,382 @@
+{
+  "reducedMotion": false,
+  "viewport": {
+    "width": 390,
+    "height": 900
+  },
+  "method": "Cruz Celta real; animaciones de entrada pausadas al mismo tiempo de la secuencia.",
+  "records": [
+    {
+      "file": "reparto-0.png",
+      "timeMs": 0,
+      "cards": [
+        {
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.852869, -0.173648, 0.492404, -0.000547115, 0.150384, 0.984808, 0.0868241, -9.64712e-05, -0.5, 0, 0.866025, -0.00096225, -60, 90, -120, 1.13333)",
+          "opacity": "0"
+        },
+        {
+          "timing": {
+            "delay": 66.66666666666667,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.852869, -0.173648, 0.492404, -0.000547115, 0.150384, 0.984808, 0.0868241, -9.64712e-05, -0.5, 0, 0.866025, -0.00096225, -60, 90, -120, 1.13333)",
+          "opacity": "0"
+        },
+        {
+          "timing": {
+            "delay": 133.33333333333334,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.852869, -0.173648, 0.492404, -0.000547115, 0.150384, 0.984808, 0.0868241, -9.64712e-05, -0.5, 0, 0.866025, -0.00096225, -60, 90, -120, 1.13333)",
+          "opacity": "0"
+        },
+        {
+          "timing": {
+            "delay": 200,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.852869, -0.173648, 0.492404, -0.000547115, 0.150384, 0.984808, 0.0868241, -9.64712e-05, -0.5, 0, 0.866025, -0.00096225, -60, 90, -120, 1.13333)",
+          "opacity": "0"
+        }
+      ]
+    },
+    {
+      "file": "reparto-1.png",
+      "timeMs": 120,
+      "cards": [
+        {
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.978504, -0.0656824, 0.195491, -0.000217212, 0.0644095, 0.997841, 0.0128681, -1.42979e-05, -0.195914, 0, 0.980621, -0.00108958, -22.5962, 33.8943, -45.1924, 1.05021)",
+          "opacity": "0.623397"
+        },
+        {
+          "timing": {
+            "delay": 66.66666666666667,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.935013, -0.11461, 0.335582, -0.000372869, 0.107873, 0.993411, 0.0387162, -4.3018e-05, -0.337808, 0, 0.941215, -0.00104579, -39.4868, 59.2302, -78.9736, 1.08775)",
+          "opacity": "0.341887"
+        },
+        {
+          "timing": {
+            "delay": 133.33333333333334,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.852869, -0.173648, 0.492404, -0.000547115, 0.150384, 0.984808, 0.0868241, -9.64712e-05, -0.5, 0, 0.866025, -0.00096225, -60, 90, -120, 1.13333)",
+          "opacity": "0"
+        },
+        {
+          "timing": {
+            "delay": 200,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.852869, -0.173648, 0.492404, -0.000547115, 0.150384, 0.984808, 0.0868241, -9.64712e-05, -0.5, 0, 0.866025, -0.00096225, -60, 90, -120, 1.13333)",
+          "opacity": "0"
+        }
+      ]
+    },
+    {
+      "file": "reparto-2.png",
+      "timeMs": 300,
+      "cards": [
+        {
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.998912, -0.014751, 0.0442353, -4.91503e-05, 0.0147365, 0.999891, 0.000652585, -7.25094e-07, -0.0442401, 0, 0.999021, -0.00111002, -5.0712, 7.6068, -10.1424, 1.01127)",
+          "opacity": "0.91548"
+        },
+        {
+          "timing": {
+            "delay": 66.66666666666667,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.996717, -0.0256292, 0.076795, -8.53278e-05, 0.0255535, 0.999672, 0.00196884, -2.1876e-06, -0.0768203, 0, 0.997045, -0.00110783, -8.81164, 13.2175, -17.6233, 1.01958)",
+          "opacity": "0.853139"
+        },
+        {
+          "timing": {
+            "delay": 133.33333333333334,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.990131, -0.0444634, 0.132907, -0.000147675, 0.0440682, 0.999011, 0.00591536, -6.57262e-06, -0.133039, 0, 0.991111, -0.00110123, -15.2904, 22.9357, -30.5809, 1.03398)",
+          "opacity": "0.745159"
+        },
+        {
+          "timing": {
+            "delay": 200,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.969955, -0.077706, 0.230542, -0.000256158, 0.0755999, 0.996976, 0.0179688, -1.99654e-05, -0.231241, 0, 0.972896, -0.001081, -26.7403, 40.1105, -53.4806, 1.05942)",
+          "opacity": "0.554328"
+        }
+      ]
+    },
+    {
+      "file": "reparto-3.png",
+      "timeMs": 650,
+      "cards": [
+        {
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.999999, -0.000330983, 0.000992949, -1.10328e-06, 0.000330983, 1, 3.28649e-07, -3.65166e-10, -0.000992949, 0, 1, -0.00111111, -0.113784, 0.170675, -0.227567, 1.00025)",
+          "opacity": "0.998104"
+        },
+        {
+          "timing": {
+            "delay": 66.66666666666667,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.999996, -0.00088099, 0.00264297, -2.93663e-06, 0.000880987, 1, 2.32843e-06, -2.58714e-09, -0.00264297, 0, 0.999997, -0.00111111, -0.302862, 0.454293, -0.605724, 1.00067)",
+          "opacity": "0.994952"
+        },
+        {
+          "timing": {
+            "delay": 133.33333333333334,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.999981, -0.00195312, 0.00585933, -6.51037e-06, 0.00195309, 0.999998, 1.1444e-05, -1.27156e-08, -0.00585934, 0, 0.999983, -0.00111109, -0.671435, 1.00715, -1.34287, 1.00149)",
+          "opacity": "0.988809"
+        },
+        {
+          "timing": {
+            "delay": 200,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(0.999925, -0.00388129, 0.0116436, -1.29373e-05, 0.00388103, 0.999992, 4.51923e-05, -5.02137e-08, -0.0116436, 0, 0.999932, -0.00111104, -1.33429, 2.00144, -2.66859, 1.00297)",
+          "opacity": "0.977762"
+        }
+      ]
+    },
+    {
+      "file": "reparto-4.png",
+      "timeMs": 1000,
+      "cards": [
+        {
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "none",
+          "opacity": "1"
+        },
+        {
+          "timing": {
+            "delay": 66.66666666666667,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "none",
+          "opacity": "1"
+        },
+        {
+          "timing": {
+            "delay": 133.33333333333334,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "none",
+          "opacity": "1"
+        },
+        {
+          "timing": {
+            "delay": 200,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "matrix3d(1, -4.10953e-06, 1.23286e-05, -1.36984e-08, 4.10953e-06, 1, 5.06648e-11, -5.62942e-14, -1.23286e-05, 0, 1, -0.00111111, -0.00141275, 0.00211913, -0.00282551, 1)",
+          "opacity": "0.999976"
+        }
+      ]
+    },
+    {
+      "file": "reparto-5.png",
+      "timeMs": 1450,
+      "cards": [
+        {
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "none",
+          "opacity": "1"
+        },
+        {
+          "timing": {
+            "delay": 66.66666666666667,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "none",
+          "opacity": "1"
+        },
+        {
+          "timing": {
+            "delay": 133.33333333333334,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "none",
+          "opacity": "1"
+        },
+        {
+          "timing": {
+            "delay": 200,
+            "direction": "normal",
+            "duration": 850,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1
+          },
+          "transform": "none",
+          "opacity": "1"
+        }
+      ]
+    }
+  ]
+}
